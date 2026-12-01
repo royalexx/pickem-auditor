@@ -7,6 +7,7 @@ rejected/incomplete row and never reconstructing original forecasts.
 from __future__ import annotations
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 import hashlib
 import json
@@ -17,6 +18,7 @@ from v2.p0_integrity.contracts import (
 )
 from v2.p0_integrity.storage import (
     NAMESPACES, attest_project_storage, verify_immutable_record,
+    verify_immutable_record_by_id,
 )
 from .scoring import ScoreError, _utc, paired_differences, digest
 from .workflow import (
@@ -65,28 +67,27 @@ def enumerate_p0(root, kind, *, max_files=100000):
 def recover_frozen_forecasts(root="/work", *, sport=None, max_files=100000):
     """No inferred source/model indexes; all referenced originals must exist."""
     _need(sport in (None,"NBA","NHL"),"UNKNOWN_SPORT")
-    warehouse={}
-    corrupt=[]
-    for kind in ("SourceReceipt","PregameFeatureSnapshot","ModelArtifact",
-                 "ForecastSnapshot","MarketQuote"):
-        warehouse[kind],bad=enumerate_p0(root,kind,max_files=max_files)
-        corrupt.extend({"record_type":kind,**x} for x in bad)
+    forecasts, bad = enumerate_p0(root, "ForecastSnapshot", max_files=max_files)
+    corrupt = [{"record_type": "ForecastSnapshot", **row} for row in bad]
+
+    @lru_cache(maxsize=4096)
+    def reference(kind, logical_id):
+        return verify_immutable_record_by_id(root, kind, logical_id)
+
     checked=[]
     rejected=[]
-    for fid,wrap in sorted(warehouse["ForecastSnapshot"].items()):
+    for fid,wrap in sorted(forecasts.items()):
         f=wrap["record"]
         if sport is not None and f["sport"]!=sport:
             continue
         try:
-            feature=warehouse["PregameFeatureSnapshot"][f["feature_snapshot_id"]]
-            model=warehouse["ModelArtifact"][f["model_artifact_id"]]
-            sources=[warehouse["SourceReceipt"][r] for r in f["source_receipt_ids"]]
-            quote=(warehouse["MarketQuote"][f["quote_id"]]
+            feature=reference("PregameFeatureSnapshot",f["feature_snapshot_id"])
+            model=reference("ModelArtifact",f["model_artifact_id"])
+            sources=[reference("SourceReceipt",r) for r in f["source_receipt_ids"]]
+            quote=(reference("MarketQuote",f["quote_id"])
                    if f["admission_class"]=="B" else None)
-            frozen={"forecast":f,"feature":feature["record"],
-                    "model":model["record"],
-                    "sources":[s["record"] for s in sources],
-                    "quote":quote["record"] if quote else None,
+            frozen={"forecast":f,"feature":feature,
+                    "model":model,"sources":sources,"quote":quote,
                     "original_forecast_sha256":wrap["sha256"]}
             admitted=admit_forecast(frozen["forecast"],frozen["feature"],
                            frozen["model"],frozen["sources"],
@@ -108,12 +109,17 @@ def recover_frozen_forecasts(root="/work", *, sport=None, max_files=100000):
 def recover_official_outcomes(root="/work", *, max_files=100000):
     """Official vault is independent of pregame archive and has own hashes."""
     outcomes,bad=enumerate_p0(root,"OutcomeRecord",max_files=max_files)
-    sources,source_bad=enumerate_p0(root,"SourceReceipt",max_files=max_files)
+    source_bad=[]
+
+    @lru_cache(maxsize=4096)
+    def source(receipt_id):
+        return verify_immutable_record_by_id(root, "SourceReceipt", receipt_id)
+
     valid={}
     for ident,wrapped in sorted(outcomes.items()):
         row=wrapped["record"]
         try:
-            official=sources[row["official_source_receipt_id"]]["record"]
+            official=source(row["official_source_receipt_id"])
             _need(official["source_sha256"]==row["official_source_sha256"],
                   "OFFICIAL_RAW_SHA_MISMATCH")
             verify_source_bytes(official,root)
