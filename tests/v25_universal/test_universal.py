@@ -200,10 +200,12 @@ class NFLForwardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp)/scoring.SOURCE/"2026-11-22"/"event_123"
             base.mkdir(parents=True)
+            (base.parent/"event_123_bounded_execution.json").write_text("{}")
             (base/"FIRST_CAPTURE.json").write_text(json.dumps({"snapshot":"snapshot.json","sha256":"0"*64}))
             (base/"snapshot.json").write_text('{"x":1}')
             audited,rows=scoring._original_contracts(tmp)
             self.assertEqual(len(rows),0)
+            self.assertEqual(len(audited),1)
             self.assertEqual(audited[0]["status"],"ORIGINAL_BLOCKED")
             self.assertIn("FORWARD_ORIGINAL_HASH_CHANGED",audited[0]["reason"])
 

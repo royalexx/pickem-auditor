@@ -13,6 +13,7 @@ from research.v25_morning_validation.score import (
 )
 import json
 import math
+import re
 
 MAX_EVENTS=90
 MAX_DAYS=45
@@ -20,13 +21,18 @@ SOURCE="reports/nfl_forward_original"
 
 
 def _original_contracts(root):
-    directories=sorted((Path(root)/SOURCE).glob("????-??-??/event_*"))
+    directories = sorted(
+        path for path in (Path(root) / SOURCE).glob("????-??-??/event_*")
+        if re.fullmatch(r"event_[0-9]+", path.name)
+    )
     if len(directories)>MAX_EVENTS:
         raise ValueError("FORWARD_EVENT_COUNT_EXCEEDED")
     audit=[]; original=[]
     for directory in directories:
         origin={"path":str(directory.relative_to(root))}
         try:
+            if directory.is_symlink() or not directory.is_dir():
+                raise ValueError("FORWARD_EVENT_DIRECTORY_INVALID")
             first=json.loads((directory/"FIRST_CAPTURE.json").read_text())
             ledger=directory/first["snapshot"]
             if ledger.is_symlink() or not ledger.resolve().is_relative_to(directory.resolve()):
@@ -47,6 +53,7 @@ def _original_contracts(root):
                     raise ValueError("FORWARD_SOURCE_RECEIPT_AFTER_COMPLETION")
             if not doc.get("source_receipts"):
                 raise ValueError("FORWARD_ESPN_SOURCE_EVIDENCE_MISSING")
+            event_contracts = []
             for row in doc["contracts"]:
                 if (row.get("event_id")!=event["event_id"] or not row.get("player_id")
                     or not row.get("original_quote_id") or not row.get("original_offer_source_sha256")
@@ -56,11 +63,12 @@ def _original_contracts(root):
                     raise ValueError("FORWARD_QUOTE_AFTER_CUTOFF")
                 if not isinstance(row.get("line"),(int,float)) or not math.isfinite(row["line"]):
                     raise ValueError("FORWARD_NONNUMERIC_ORIGINAL_LINE")
-                original.append({**row,"original_event_start_at":event["event_start_at"],
+                event_contracts.append({**row,"original_event_start_at":event["event_start_at"],
                                  "original_event_home":event["home"]["abbr"],
                                  "original_event_away":event["away"]["abbr"],
                                  "original_capture_hash":first["sha256"],
                                  "original_quote_source_certification":"source-possession pregame, publication truth unverified"})
+            original.extend(event_contracts)
             audit.append({**origin,"status":"ORIGINAL_HASH_AND_TIME_VERIFIED",
                           "contracts":len(doc["contracts"]),
                           "rejected":len(doc["rejected_quote_candidates"])})
