@@ -1,0 +1,9 @@
+# Hosted V2.5 deadline orchestration
+
+This is the managed runtime for the shadow model defined in [the deadline scheduler ADR](ADR-20261201-v25-freeze-pipeline.md). It uses public official schedule and final-box requests on Basic CPU, with immutable receipts on the attached project. A detached worker and finalizer use separate executions and exchange content-addressed files. SQLite is used only inside a single grading execution on its local temporary disk.
+
+The daily planner publishes one Toronto-date schedule and an independently hashed model artifact. The pregame coordinator schedules its dispatch and close times from the plan. A hash-checked receipt and exclusive claim tie work to each event or NBA slate. A close call runs first when a different event has the same dispatch time. A failed worker, incomplete receipt, missing model, or changed official schedule produces an explicit abstention at close. An event change that invalidates the current hosted plan closes that scope without new forecasts. Late closes are preserved as failures. The next morning reports grades using exact original event, player, team, and stat.
+
+Hosted forecast release is played-conditional research. No opening day without a qualified prior, provider outage, or idle slate implies a forecast. The scheduled daily report remains due. The authoritative batch and model/source material live beneath `/work/reports/v25_deadline_hosted_v1` in the existing private project. Every accepted close links to its integrity receipt. Use the planned and actual clocks when auditing late delivery.
+
+Restore the earlier task definitions if rollback is needed. Keep the hosted evidence archive, existing graded history, paused training, and all cutoff failures. The hosted dispatcher and finalizer depend on automation and Deepnote delivery latency. The two stages use the same approved capacity class and never request paid compute.
