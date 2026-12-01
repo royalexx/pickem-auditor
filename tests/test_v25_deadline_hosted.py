@@ -50,6 +50,23 @@ class HostedDeadlineTests(unittest.TestCase):
         self.at = core.instant(self.plan["deadline"]) + timedelta(seconds=5)
         self.assertEqual(hosted.finalize(self.instance(), self.plan), receipt)
 
+        def official_final(url):
+            self.assertEqual(url, source.box_url("NBA", self.event["id"]))
+            body = {"header": espn_event(self.event, "STATUS_FINAL", True), "boxscore": {
+                "players": [{"team": {"id": "20", "abbreviation": "PHI"}, "statistics": [{
+                    "labels": ["MIN", "PTS", "REB", "AST", "3PT"],
+                    "athletes": [{"athlete": {"id": "42"}, "stats": ["35", "7", "0", "0", "0-1"]}],
+                }]}],
+            }}
+            return source.source(url, json.dumps(body).encode(), self.at)
+
+        self.at = TIP + timedelta(hours=3)
+        next_morning = hosted.Archive(self.root, clock=lambda: self.at, fetch=official_final)
+        grades = hosted.grade(next_morning, [self.plan], DAY)
+        grade = grades[self.plan["key"]]
+        self.assertEqual(grade["rows"], {"SCORED": 1})
+        self.assertEqual(grade["events"], {self.event["id"]: "FINAL"})
+
     def test_missing_and_late_worker_are_visible(self):
         self.at = core.instant(self.plan["seal_at"])
         receipt = hosted.finalize(self.instance(), self.plan)
