@@ -206,3 +206,21 @@ def verify_immutable_record(root,kind,sha):
     if not claim.is_file() or claim.is_symlink() or claim.read_bytes()!=expected:
         _reject("IMMUTABLE_ID_CLAIM_INVALID")
     return data
+
+
+def verify_immutable_record_by_id(root, kind, logical_id):
+    """Resolve a referenced original through its existing immutable claim."""
+    attest_project_storage(root)
+    base = APPROVED_ROOT / "research" / "p0_integrity_store" / NAMESPACES[kind]
+    claim_key = hashlib.sha256((kind + "\x00" + logical_id).encode("utf-8")).hexdigest()
+    claim = base / "_ids" / (claim_key + ".json")
+    _safe_path(claim)
+    if not claim.is_file() or claim.is_symlink():
+        _reject("IMMUTABLE_ID_CLAIM_INVALID")
+    with claim.open(encoding="utf-8") as handle:
+        pointer = json.load(handle)
+    digest = pointer["record_sha256"]
+    data = verify_immutable_record(root, kind, digest)
+    if data[SCHEMAS[kind][0]] != logical_id:
+        _reject("IMMUTABLE_ID_CLAIM_INVALID")
+    return data
