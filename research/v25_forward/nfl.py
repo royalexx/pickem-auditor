@@ -165,6 +165,11 @@ def capture_game(game,day,root,quote,*,fetch=None,at=None):
         current=[g for g in board if g["event_id"]==game["event_id"]]
         if len(current)!=1 or any(current[0][k]!=game[k] for k in ("event_start_at","home","away")):
             raise ValueError("GAME_SCHEDULE_CHANGED_DURING_WINDOW")
+        if current[0]["provider_status_at_capture"] != "STATUS_SCHEDULED":
+            raise ValueError("GAME_NOT_SCHEDULED_AT_ORIGINAL_CAPTURE")
+        # Bind the snapshot to the exact scoreboard archived with its
+        # source receipts. The earlier scoreboard remains in the claim.
+        game = current[0]
         for team in (game["home"],game["away"]):
             tid=team["id"];ab=team["abbr"]
             for kind in ("roster","depthcharts","injuries"):
