@@ -14,8 +14,8 @@ TORONTO = ZoneInfo("America/Toronto")
 MODEL = "PA-V25-FINAL-BOX-EMPIRICAL-1"
 # Offsets from the earliest tip for NBA and the individual start for NFL/NHL.
 WINDOW_MINUTES = {"NBA": (120, 60), "NFL": (60, 30), "NHL": (65, 15)}
-STOP_MARGIN = timedelta(minutes=7)
-SEAL_MARGIN = timedelta(minutes=5)
+STOP_MARGIN = timedelta(minutes=17)
+SEAL_MARGIN = timedelta(minutes=15)
 MIN_GAMES = 4
 MAX_GAMES = 8
 LOOKBACK = timedelta(days=60)
