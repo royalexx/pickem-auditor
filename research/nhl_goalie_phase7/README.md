@@ -45,3 +45,33 @@ precede scoring. The same existing NB/binomial joint law enforces saves at
 most equal to shots faced. Actual starter labels select the retrospective
 scoring population only. Target workload and xG are absent from the predictors.
 Hold the shots-faced ≥30 and saves ≥25 calibration thresholds fixed.
+
+### Paired result
+
+The rule was pinned in `b8f88bd` before scoring. Of 94 archived starters,
+13 had both forecasts across nine games and three dates. Fifty-eight had no
+earlier start for that goalie in this archive. Twenty-three lacked enough
+previous team or opponent games. Proper scores are paired on the identical
+known-starter outcomes.
+
+| Target | Metric | Starter-history control | Matchup |
+|---|---|---:|---:|
+| Shots faced | CRPS | 3.096851 | 3.164286 |
+| Shots faced | Log loss | 3.109695 | 3.123303 |
+| Saves | CRPS | 3.268033 | 3.305012 |
+| Saves | Log loss | 3.181776 | 3.196759 |
+
+Observed shots faced averaged 23.538. The control and matchup means were
+26.278 and 26.118. The observed 30+ rate was 7.69%, versus predictions of
+29.91% and 29.51%. Observed saves averaged 20.769, versus 23.616 and 23.472.
+The observed 25+ rate was 15.38%, versus 42.15% and 41.44%. Both models
+overpredicted the upper thresholds. The matchup lost on both proper scores
+for both targets in this slice. Three dates are too few for a meaningful
+date-cluster interval. Keep the starter-history control as the reference.
+The broader published 2025 saves warehouse lacks explicit starter and
+shots-faced fields, so it cannot expand this exact scored cohort on its own.
+
+```sh
+python -m research.nhl_goalie_phase7.matchup_replay
+python -m pytest -q tests/test_nhl_goalie_phase7*.py
+```

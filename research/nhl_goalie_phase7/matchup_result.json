@@ -1,0 +1,59 @@
+{
+  "available_games": 47,
+  "excluded_starts": {
+    "no_prior_starts": 58,
+    "thin_team_or_opponent_history": 23
+  },
+  "paired_dates": 3,
+  "paired_games": 9,
+  "paired_starts": 13,
+  "rule": "nhl-goalie-starter-matchup-shrinkage-v1",
+  "saves": {
+    "matchup_minus_control": {
+      "crps": 0.03697901535007064,
+      "log_loss": 0.014983041002904596
+    },
+    "models": {
+      "matchup": {
+        "crps": 3.305012368626379,
+        "log_loss": 3.1967590744473626,
+        "mean": 23.471786851007803,
+        "tail_probability": 0.41437926180592516
+      },
+      "starter_history": {
+        "crps": 3.268033353276308,
+        "log_loss": 3.181776033444458,
+        "mean": 23.616221320742415,
+        "tail_probability": 0.4214936910573978
+      }
+    },
+    "observed_mean": 20.76923076923077,
+    "observed_tail_rate": 0.15384615384615385,
+    "tail_threshold_inclusive": 25
+  },
+  "scope": "retrospective_known_starters_earlier_dates",
+  "shots_faced": {
+    "matchup_minus_control": {
+      "crps": 0.0674353148113096,
+      "log_loss": 0.013607375681176315
+    },
+    "models": {
+      "matchup": {
+        "crps": 3.164286011684774,
+        "log_loss": 3.1233025546141735,
+        "mean": 26.11844181758096,
+        "tail_probability": 0.29512747299968123
+      },
+      "starter_history": {
+        "crps": 3.0968506968734646,
+        "log_loss": 3.109695178932997,
+        "mean": 26.278084748658912,
+        "tail_probability": 0.2990848090262434
+      }
+    },
+    "observed_mean": 23.53846153846154,
+    "observed_tail_rate": 0.07692307692307693,
+    "tail_threshold_inclusive": 30
+  },
+  "source_git_sha": "237331c113049326e2d8945f8ea2c17bc5f36486"
+}
