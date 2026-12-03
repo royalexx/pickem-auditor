@@ -1,0 +1,851 @@
+{
+  "clock": "reconstructed_toronto_two_date_embargo",
+  "conditioning": "team_game_start_category",
+  "grid": [
+    0.0,
+    0.75
+  ],
+  "manifest_sha256": "9f6f86905336d48429804071d9f4bc14729273cf04b4be195af07a919cc1e289",
+  "models": {
+    "all": {
+      "0.0": {
+        "brier": 0.5081731173624855,
+        "brier_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "date_clusters": 1679,
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "game_clusters": 12132,
+          "mean": 0.0
+        },
+        "calibration": {
+          "other": [
+            {
+              "bin": 0,
+              "n": 19961,
+              "observed": 0.03426682029958419,
+              "predicted": 0.05011079435033499
+            },
+            {
+              "bin": 1,
+              "n": 4184,
+              "observed": 0.04780114722753346,
+              "predicted": 0.12184990501741798
+            },
+            {
+              "bin": 2,
+              "n": 53,
+              "observed": 0.018867924528301886,
+              "predicted": 0.21550106583034642
+            }
+          ],
+          "top_label": [
+            {
+              "bin": 2,
+              "n": 47,
+              "observed": 0.2978723404255319,
+              "predicted": 0.27147207394569195
+            },
+            {
+              "bin": 3,
+              "n": 643,
+              "observed": 0.3499222395023328,
+              "predicted": 0.36617813502236407
+            },
+            {
+              "bin": 4,
+              "n": 3190,
+              "observed": 0.4677115987460815,
+              "predicted": 0.4618062191982961
+            },
+            {
+              "bin": 5,
+              "n": 6665,
+              "observed": 0.5582895723930983,
+              "predicted": 0.5503817760084406
+            },
+            {
+              "bin": 6,
+              "n": 6931,
+              "observed": 0.6597893521858318,
+              "predicted": 0.6494907230529872
+            },
+            {
+              "bin": 7,
+              "n": 4588,
+              "observed": 0.7005231037489102,
+              "predicted": 0.7405007136899349
+            },
+            {
+              "bin": 8,
+              "n": 1173,
+              "observed": 0.7237851662404092,
+              "predicted": 0.8260366463381378
+            },
+            {
+              "bin": 9,
+              "n": 961,
+              "observed": 0.6586888657648283,
+              "predicted": 0.9209825542443973
+            }
+          ]
+        },
+        "log_loss": 0.8351350758453548,
+        "log_loss_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "date_clusters": 1679,
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "game_clusters": 12132,
+          "mean": 0.0
+        },
+        "n": 24198
+      },
+      "0.75": {
+        "brier": 0.5252209321068076,
+        "brier_delta": {
+          "date_95": [
+            0.01420485747866336,
+            0.019617046636223462
+          ],
+          "date_clusters": 1679,
+          "game_95": [
+            0.014595453248928178,
+            0.019365477857720942
+          ],
+          "game_clusters": 12132,
+          "mean": 0.017047814744312707
+        },
+        "calibration": {
+          "other": [
+            {
+              "bin": 0,
+              "n": 19961,
+              "observed": 0.03426682029958419,
+              "predicted": 0.05011079435033499
+            },
+            {
+              "bin": 1,
+              "n": 4184,
+              "observed": 0.04780114722753346,
+              "predicted": 0.12184990501741798
+            },
+            {
+              "bin": 2,
+              "n": 53,
+              "observed": 0.018867924528301886,
+              "predicted": 0.21550106583034642
+            }
+          ],
+          "top_label": [
+            {
+              "bin": 2,
+              "n": 43,
+              "observed": 0.23255813953488372,
+              "predicted": 0.2742839338506323
+            },
+            {
+              "bin": 3,
+              "n": 616,
+              "observed": 0.37337662337662336,
+              "predicted": 0.36514762619487506
+            },
+            {
+              "bin": 4,
+              "n": 2890,
+              "observed": 0.4557093425605536,
+              "predicted": 0.46417828193575345
+            },
+            {
+              "bin": 5,
+              "n": 5971,
+              "observed": 0.4831686484675934,
+              "predicted": 0.5476975263412803
+            },
+            {
+              "bin": 6,
+              "n": 4994,
+              "observed": 0.5406487785342411,
+              "predicted": 0.647988023440214
+            },
+            {
+              "bin": 7,
+              "n": 5444,
+              "observed": 0.6842395297575312,
+              "predicted": 0.7516848237663644
+            },
+            {
+              "bin": 8,
+              "n": 3147,
+              "observed": 0.7562758182395932,
+              "predicted": 0.8373643221256915
+            },
+            {
+              "bin": 9,
+              "n": 1093,
+              "observed": 0.6688014638609332,
+              "predicted": 0.9197243430123129
+            }
+          ]
+        },
+        "log_loss": 0.8565843783735304,
+        "log_loss_delta": {
+          "date_95": [
+            0.017689182506686076,
+            0.02483206928943271
+          ],
+          "date_clusters": 1679,
+          "game_95": [
+            0.018235119525547756,
+            0.024363520568568466
+          ],
+          "game_clusters": 12132,
+          "mean": 0.021449302528165886
+        },
+        "n": 24198
+      }
+    },
+    "back_to_back": {
+      "0.0": {
+        "brier": 0.6945983870729526,
+        "brier_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "date_clusters": 1256,
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "game_clusters": 3253,
+          "mean": 0.0
+        },
+        "calibration": {
+          "other": [
+            {
+              "bin": 0,
+              "n": 3298,
+              "observed": 0.07610673135233474,
+              "predicted": 0.04980698594039759
+            },
+            {
+              "bin": 1,
+              "n": 604,
+              "observed": 0.10927152317880795,
+              "predicted": 0.1204452842866498
+            },
+            {
+              "bin": 2,
+              "n": 8,
+              "observed": 0.0,
+              "predicted": 0.20945131257631255
+            }
+          ],
+          "top_label": [
+            {
+              "bin": 2,
+              "n": 9,
+              "observed": 0.1111111111111111,
+              "predicted": 0.2613468553051887
+            },
+            {
+              "bin": 3,
+              "n": 107,
+              "observed": 0.37383177570093457,
+              "predicted": 0.3665720617713098
+            },
+            {
+              "bin": 4,
+              "n": 519,
+              "observed": 0.3988439306358382,
+              "predicted": 0.4626518007422322
+            },
+            {
+              "bin": 5,
+              "n": 1046,
+              "observed": 0.4024856596558317,
+              "predicted": 0.5507531439710702
+            },
+            {
+              "bin": 6,
+              "n": 1059,
+              "observed": 0.3890462700661001,
+              "predicted": 0.6513677562498604
+            },
+            {
+              "bin": 7,
+              "n": 791,
+              "observed": 0.42604298356510745,
+              "predicted": 0.7424051239820108
+            },
+            {
+              "bin": 8,
+              "n": 222,
+              "observed": 0.509009009009009,
+              "predicted": 0.8279538629559938
+            },
+            {
+              "bin": 9,
+              "n": 157,
+              "observed": 0.42038216560509556,
+              "predicted": 0.925132940158923
+            }
+          ]
+        },
+        "log_loss": 1.1063484042635099,
+        "log_loss_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "date_clusters": 1256,
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "game_clusters": 3253,
+          "mean": 0.0
+        },
+        "n": 3910
+      },
+      "0.75": {
+        "brier": 0.6344342301156327,
+        "brier_delta": {
+          "date_95": [
+            -0.0650275928111455,
+            -0.05527339216553873
+          ],
+          "date_clusters": 1256,
+          "game_95": [
+            -0.06536335477182119,
+            -0.05476633073022864
+          ],
+          "game_clusters": 3253,
+          "mean": -0.060164156957320185
+        },
+        "calibration": {
+          "other": [
+            {
+              "bin": 0,
+              "n": 3298,
+              "observed": 0.07610673135233474,
+              "predicted": 0.04980698594039759
+            },
+            {
+              "bin": 1,
+              "n": 604,
+              "observed": 0.10927152317880795,
+              "predicted": 0.1204452842866498
+            },
+            {
+              "bin": 2,
+              "n": 8,
+              "observed": 0.0,
+              "predicted": 0.20945131257631255
+            }
+          ],
+          "top_label": [
+            {
+              "bin": 2,
+              "n": 13,
+              "observed": 0.15384615384615385,
+              "predicted": 0.26635226653334115
+            },
+            {
+              "bin": 3,
+              "n": 192,
+              "observed": 0.3645833333333333,
+              "predicted": 0.36617167741943707
+            },
+            {
+              "bin": 4,
+              "n": 852,
+              "observed": 0.43427230046948356,
+              "predicted": 0.46451437907966675
+            },
+            {
+              "bin": 5,
+              "n": 1852,
+              "observed": 0.38120950323974084,
+              "predicted": 0.5476622008507538
+            },
+            {
+              "bin": 6,
+              "n": 721,
+              "observed": 0.4590846047156727,
+              "predicted": 0.6374483760101384
+            },
+            {
+              "bin": 7,
+              "n": 123,
+              "observed": 0.4796747967479675,
+              "predicted": 0.725813929367829
+            },
+            {
+              "bin": 9,
+              "n": 157,
+              "observed": 0.42038216560509556,
+              "predicted": 0.925132940158923
+            }
+          ]
+        },
+        "log_loss": 1.024644019812522,
+        "log_loss_delta": {
+          "date_95": [
+            -0.08848466644002966,
+            -0.07483852935125315
+          ],
+          "date_clusters": 1256,
+          "game_95": [
+            -0.08880221900343,
+            -0.07435682631944206
+          ],
+          "game_clusters": 3253,
+          "mean": -0.08170438445098813
+        },
+        "n": 3910
+      }
+    },
+    "other_rest": {
+      "0.0": {
+        "brier": 0.472244351364463,
+        "brier_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "date_clusters": 1659,
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "game_clusters": 11468,
+          "mean": 0.0
+        },
+        "calibration": {
+          "other": [
+            {
+              "bin": 0,
+              "n": 16663,
+              "observed": 0.025985716857708695,
+              "predicted": 0.050170925187280474
+            },
+            {
+              "bin": 1,
+              "n": 3580,
+              "observed": 0.037430167597765365,
+              "predicted": 0.1220868857217138
+            },
+            {
+              "bin": 2,
+              "n": 45,
+              "observed": 0.022222222222222223,
+              "predicted": 0.21657657751995252
+            }
+          ],
+          "top_label": [
+            {
+              "bin": 2,
+              "n": 38,
+              "observed": 0.34210526315789475,
+              "predicted": 0.27387015204475845
+            },
+            {
+              "bin": 3,
+              "n": 536,
+              "observed": 0.3451492537313433,
+              "predicted": 0.36609949666016767
+            },
+            {
+              "bin": 4,
+              "n": 2671,
+              "observed": 0.48109322351179334,
+              "predicted": 0.4616419148848193
+            },
+            {
+              "bin": 5,
+              "n": 5619,
+              "observed": 0.587293112653497,
+              "predicted": 0.5503126443321814
+            },
+            {
+              "bin": 6,
+              "n": 5872,
+              "observed": 0.708617166212534,
+              "predicted": 0.6491522049747322
+            },
+            {
+              "bin": 7,
+              "n": 3797,
+              "observed": 0.757703450092178,
+              "predicted": 0.7401039824439486
+            },
+            {
+              "bin": 8,
+              "n": 951,
+              "observed": 0.7739221871713985,
+              "predicted": 0.8255890941939025
+            },
+            {
+              "bin": 9,
+              "n": 804,
+              "observed": 0.7052238805970149,
+              "predicted": 0.9201720933133289
+            }
+          ]
+        },
+        "log_loss": 0.7828655512931727,
+        "log_loss_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "date_clusters": 1659,
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "game_clusters": 11468,
+          "mean": 0.0
+        },
+        "n": 20288
+      },
+      "0.75": {
+        "brier": 0.5041728250871605,
+        "brier_delta": {
+          "date_95": [
+            0.028992209134171977,
+            0.034809604776996135
+          ],
+          "date_clusters": 1659,
+          "game_95": [
+            0.02945036816324882,
+            0.03453700409892486
+          ],
+          "game_clusters": 11468,
+          "mean": 0.03192847372269326
+        },
+        "calibration": {
+          "other": [
+            {
+              "bin": 0,
+              "n": 16663,
+              "observed": 0.025985716857708695,
+              "predicted": 0.050170925187280474
+            },
+            {
+              "bin": 1,
+              "n": 3580,
+              "observed": 0.037430167597765365,
+              "predicted": 0.1220868857217138
+            },
+            {
+              "bin": 2,
+              "n": 45,
+              "observed": 0.022222222222222223,
+              "predicted": 0.21657657751995252
+            }
+          ],
+          "top_label": [
+            {
+              "bin": 2,
+              "n": 30,
+              "observed": 0.26666666666666666,
+              "predicted": 0.27772098968812514
+            },
+            {
+              "bin": 3,
+              "n": 424,
+              "observed": 0.37735849056603776,
+              "predicted": 0.36468390488563934
+            },
+            {
+              "bin": 4,
+              "n": 2038,
+              "observed": 0.4646712463199215,
+              "predicted": 0.4640377741994396
+            },
+            {
+              "bin": 5,
+              "n": 4119,
+              "observed": 0.5290118960912843,
+              "predicted": 0.5477134095188584
+            },
+            {
+              "bin": 6,
+              "n": 4273,
+              "observed": 0.5544114205476246,
+              "predicted": 0.6497664193674519
+            },
+            {
+              "bin": 7,
+              "n": 5321,
+              "observed": 0.6889682390528096,
+              "predicted": 0.7522828542138408
+            },
+            {
+              "bin": 8,
+              "n": 3147,
+              "observed": 0.7562758182395932,
+              "predicted": 0.8373643221256915
+            },
+            {
+              "bin": 9,
+              "n": 936,
+              "observed": 0.7104700854700855,
+              "predicted": 0.9188171317387925
+            }
+          ]
+        },
+        "log_loss": 0.8241951237389422,
+        "log_loss_delta": {
+          "date_95": [
+            0.03738049924357519,
+            0.04496334809663224
+          ],
+          "date_clusters": 1659,
+          "game_95": [
+            0.03808022038627724,
+            0.044866256871557875
+          ],
+          "game_clusters": 11468,
+          "mean": 0.041329572445776896
+        },
+        "n": 20288
+      }
+    }
+  },
+  "seasons": {
+    "2016": {
+      "coverage": {
+        "back_to_back": 441,
+        "cold_start_other_only": 34,
+        "named_candidates": 5016,
+        "named_start": 2347,
+        "other_start": 79,
+        "pairs": 2426,
+        "team_games": 2460
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "d72179de07620f26a2265f03a9183fe1e31e1ed19289a6c80174885e47046c26",
+        "hits": "d1f482b72ebe527804ec747e3d317a33aa7a335e9b0031767c8929012ebc10f0",
+        "shots on goal": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+      },
+      "fixtures": 1230,
+      "source": {
+        "sha256": "50c6b1817f56ec7646fc1997d138bbad65ad7120f42b96506388b74bd56a50ad",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2017.rds"
+      }
+    },
+    "2017": {
+      "coverage": {
+        "back_to_back": 424,
+        "cold_start_other_only": 39,
+        "named_candidates": 5298,
+        "named_start": 2417,
+        "other_start": 86,
+        "pairs": 2503,
+        "team_games": 2542
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "e5709fc66ee28226f0fb2a51fb86182858e0af2a2d09d2f7df31b0da0a30ce30",
+        "hits": "2e7134d28f29123bcb11ecd34ff3058891d1be2813dc84a9bfdf90622217d1b4",
+        "shots on goal": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+      },
+      "fixtures": 1271,
+      "source": {
+        "sha256": "78ce22db115a6d78555ec2274b7acdbf0d432f256453ce2cfe430bae4d0e4be9",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2018.rds"
+      }
+    },
+    "2018": {
+      "coverage": {
+        "back_to_back": 398,
+        "cold_start_other_only": 35,
+        "named_candidates": 5295,
+        "named_start": 2429,
+        "other_start": 78,
+        "pairs": 2507,
+        "team_games": 2542
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "5c5dd907e06718e442bf9824ca3145e4b25963c81083d3efde1a6f8ff5099237",
+        "hits": "62d1cf3961b148614e0c9075fcd0131dc3f336b118f76f0508c93ba647f6cc64",
+        "saves": "861a8c7e81edcce673251b3b113d0382cf4f72862f39cfe3af202091043416fe",
+        "shots on goal": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+      },
+      "fixtures": 1271,
+      "source": {
+        "sha256": "5f4ff806e37c9b3f7c40897075bdce22c119ee86c13c167a60d6aa8a0dcb0c18",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2019.rds"
+      }
+    },
+    "2019": {
+      "coverage": {
+        "back_to_back": 348,
+        "cold_start_other_only": 35,
+        "named_candidates": 4458,
+        "named_start": 2066,
+        "other_start": 63,
+        "pairs": 2129,
+        "team_games": 2164
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "66f99d1df12a8d4aa7dc7657b798b8d0763ec88f59a949f7690e1a3f8fee1913",
+        "hits": "07b7f5e88341c5d70b796482937fb0ddfc1087cd84b44fd52ae32957b91866a2",
+        "saves": "e7c562dffea3638b3f57ea32227d732dd6c37274869d5b0c9850c5cca03e22d3",
+        "shots on goal": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+      },
+      "fixtures": 1082,
+      "source": {
+        "sha256": "8c80e338cddfd1981ff7adda0f671bc269950997bdab7345c65ebb02a2ab5cfb",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2020.rds"
+      }
+    },
+    "2020": {
+      "coverage": {
+        "back_to_back": 295,
+        "cold_start_other_only": 36,
+        "named_candidates": 3785,
+        "named_start": 1616,
+        "other_start": 84,
+        "pairs": 1700,
+        "team_games": 1736
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "0a19542a1dc7ab03be398c79fd36cfdd2fef986d1cd5652983f219224b75d129",
+        "hits": "826070bd3c70e84a0749677650cc9fb4c440e7166e71d583de286f8e7e0bf8a0",
+        "saves": "0dc0be35f505808bf0519c3251324dcc93f7edad04bb0cf1bdb6a65fc85836ea",
+        "shots on goal": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+      },
+      "fixtures": 868,
+      "source": {
+        "sha256": "2fd391006ecca2c6882e1d35e5570c7fb67f4fe0f5d82898e26777bfd0b93a8d",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2021.rds"
+      }
+    },
+    "2021": {
+      "coverage": {
+        "back_to_back": 430,
+        "cold_start_other_only": 36,
+        "named_candidates": 5867,
+        "named_start": 2448,
+        "other_start": 140,
+        "pairs": 2588,
+        "team_games": 2624
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "1dc10c55f9c0092c7430b020996ef29829f780c705402271dd1e9ce1b493ad41",
+        "hits": "66ed231d4732b82d15a0c147d852f13740486a9025cfcdc5f8577e4350a537ee",
+        "saves": "32d62e39c67715d0c012498250fc866122d748630759736b3adc2ddaa06df8bf",
+        "shots on goal": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+      },
+      "fixtures": 1312,
+      "source": {
+        "sha256": "ec847878c353daa8c39a213846148dbd0194fea1c3dae0e2e215fac43cab5e74",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2022.rds"
+      }
+    },
+    "2022": {
+      "coverage": {
+        "back_to_back": 402,
+        "cold_start_other_only": 40,
+        "named_candidates": 5844,
+        "named_start": 2490,
+        "other_start": 94,
+        "pairs": 2584,
+        "team_games": 2624
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "5a7c58e51544193cdd769ce1a3305a3890076e0c92ca6c2d35c37b3ab71ffc30",
+        "hits": "81a6e96a0b4ade34fd12df7d1ea81715c05791feba4a3c8f74b2687e2f25d3ae",
+        "saves": "d4f0096d76286f42d917e0717b60e1ebf3d83e2f6ee74e12eecc2ff61b6174ee",
+        "shots on goal": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+      },
+      "fixtures": 1312,
+      "source": {
+        "sha256": "029db53babc481c2ef2ef3f7d2b5dc846305bbb3cbe0c69a47c6d7e4cd503c52",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2023.rds"
+      }
+    },
+    "2023": {
+      "coverage": {
+        "back_to_back": 356,
+        "cold_start_other_only": 35,
+        "named_candidates": 5737,
+        "named_start": 2501,
+        "other_start": 88,
+        "pairs": 2589,
+        "team_games": 2624
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "108a3656bf86a373e0fbba9bbef05683655e54110c89c07af9767503accee6fc",
+        "hits": "d228f7aa8d1cbb8bbc1e9f25f87decf46f930e43593dd0289a37423db6459804",
+        "saves": "ced9fda031dfc50eb0216a2fd109e7975e8b990b73936dce0a5ec5d7359eb76b",
+        "shots on goal": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+      },
+      "fixtures": 1312,
+      "source": {
+        "sha256": "7333e2cb44b55007d1f5dbaa605ed8fa3acd5a2821d01c258f5a2d16d3efae5e",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2024.rds"
+      }
+    },
+    "2024": {
+      "coverage": {
+        "back_to_back": 391,
+        "cold_start_other_only": 39,
+        "named_candidates": 5642,
+        "named_start": 2496,
+        "other_start": 89,
+        "pairs": 2585,
+        "team_games": 2624
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "84c19a4a00d677c2a4097a2458f73851c06a362adc4ea83a3ba054751e7dc81a",
+        "hits": "c3c79e52c132b4cf370ad6fb2cc725f0b7bb85b3f8f9b0a502c22451ac27962f",
+        "saves": "d7d0efd76e9f587ff7e3c568bba37f7324db2b527979180880d68e4474999e67",
+        "shots on goal": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+      },
+      "fixtures": 1312,
+      "source": {
+        "sha256": "3bed1d094358f1cb98f6027c64fdc0d3e1a9e38979f57f7b367cc3f61371ac71",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2025.rds"
+      }
+    },
+    "2025": {
+      "coverage": {
+        "back_to_back": 425,
+        "cold_start_other_only": 37,
+        "named_candidates": 5602,
+        "named_start": 2503,
+        "other_start": 84,
+        "pairs": 2587,
+        "team_games": 2624
+      },
+      "fixture_sources_sha256": {
+        "blocked shots": "75f9d92b987631c15269dd79c5f275e7a152513b1f5874101b84e4dd46884210",
+        "hits": "168311df28371904c2a66a99b14e60f30f7c27bb3d3c622e292cab8ab0916468",
+        "saves": "02e3abd70826e984ff3b9c10168aca39a45bee2b7996c5acdf58997b57385953",
+        "shots on goal": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+      },
+      "fixtures": 1312,
+      "source": {
+        "sha256": "44c2bea4294341bbc6ced1720d906bc089b2ae0e5558b4acd31ff5e40385ee07",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2026.rds"
+      }
+    }
+  },
+  "selected": 0.75,
+  "selection_sha256": "911ebe3fc5e8f105b74e6db81abf971396c253068e4f40e80745160939aeb44a"
+}
