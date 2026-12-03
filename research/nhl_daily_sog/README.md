@@ -68,3 +68,13 @@ finalize and ordinary NHL grade against fixture payloads. It then
 compares the sidecar with the saved grade and verifies the hook made
 zero additional source requests. It covers below-minimum history,
 unmatched actuals, an infinite empirical loss and late/missing input.
+
+The sidecar requires a content-addressed empirical model with the
+exact hosted model ID, an on-time seal and readback clock, and an
+event-stage clock inside its window. It recomputes the sealed rows
+from that exact model with the hosted origin rules, so a row with a
+target-event history entry or an observation after preparation or
+window opening cannot enter the pair. Morning comparison considers
+only row grades inside a `FINAL` event. The test suite exercises these
+guards using otherwise valid content hashes and the normal hosted
+fixture. This remains a disabled proposal.
