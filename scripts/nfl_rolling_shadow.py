@@ -46,7 +46,7 @@ def scale(law, factor):
     return {"kind": law["kind"], "components": [[rate * factor, weight] for rate, weight in law["components"]]}
 
 
-def read_source(root, through):
+def read_source(root, through, *, include_carries=False):
     names = ["games.csv", "players.csv"]
     rejects = Counter()
     schedule = list(games(root, through, first_season=2013))
@@ -143,6 +143,10 @@ def read_source(root, through):
                 if r["position"] in ("WR", "TE")},
             "snaps": snap,
         }
+    if include_carries:
+        for identity, record in records.items():
+            record["rush"] = {p: count(row, "carries") for p, row in boxes[identity].items()}
+            record["team_carries"] = count(stats.get(identity), "carries")
     return schedule, records, {name: sha256((root / name).read_bytes()).hexdigest() for name in names}, dict(rejects)
 
 
