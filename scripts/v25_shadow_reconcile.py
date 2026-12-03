@@ -15,6 +15,7 @@ import re
 from scripts.v25_freeze_pipeline import CANCELED, SPORTS, UPCOMING, day_value
 from v2 import freeze_pipeline as core, freeze_sources as source
 from v2.hosted_audit_evidence import ERRORS, Evidence, fail_reason, require
+from v2.hosted_score_audit import replay_score, reported_score_matches
 
 
 def row_key(row):
@@ -56,9 +57,7 @@ def grade_bundle(evidence, plan, seal):
     return grade["events"]
 
 
-def official_actuals(evidence, sport, event, grade):
-    require(grade["status"] == "FINAL", "OFFICIAL_FINAL_UNAVAILABLE")
-    link = grade["final_source"]
+def read_official_final(evidence, sport, event, link):
     ref = link["ref"]
     require(isinstance(ref, str) and re.fullmatch(r"[a-f0-9]{64}", ref), "INVALID_FINAL_REFERENCE")
     raw = evidence.read(f"sources/{ref}.json", ref)
@@ -69,7 +68,12 @@ def official_actuals(evidence, sport, event, grade):
         # when the archived ESPN document supplies it.
         header = source.decode(raw)["header"]
         require(str(header.get("id", event["id"])) == event["id"], "FINAL_HEADER_EVENT_MISMATCH")
-    final = source.final_rows(sport, event, raw)
+    return source.final_rows(sport, event, raw)
+
+
+def official_actuals(evidence, sport, event, grade):
+    require(grade["status"] == "FINAL", "OFFICIAL_FINAL_UNAVAILABLE")
+    final = read_official_final(evidence, sport, event, grade["final_source"])
     return {row_key(row): row["value"] for row in final["rows"]}
 
 
@@ -173,6 +177,14 @@ def reconcile_event(evidence, bundle, plan, event, packet, grades, grade_error):
             entry["actual"] = actuals[key]
             out["officially_graded"] += 1
             out["unresolved"] -= 1
+            try:
+                scores = replay_score(forecasts[index], entry["actual"])
+                entry["replayed_scores"] = scores
+                entry["score_status"] = "VERIFIED" if reported_score_matches(row, scores) else "SCORE_MISMATCH"
+            except ERRORS as exc:
+                entry["score_status"] = fail_reason(exc)
+            if entry["score_status"] != "VERIFIED":
+                out["issues"].append(f"FORECAST_INDEX_{index} {entry['score_status']}")
         out["rows"].append(entry)
     return out
 
@@ -215,7 +227,8 @@ def unexpected_receipts(evidence, day, sport, plans):
 def audit_sport(evidence, bundle, day, sport):
     plans = [p for p in bundle["plans"] if p["sport"] == sport]
     summary = {"status": "BLOCKED", "issues": [], "scopes": [], "known_sealed_forecasts": 0,
-               "officially_graded": 0, "known_unresolved": 0, "events_with_unknown_seals": None}
+               "officially_graded": 0, "verified_scores": 0, "verified_infinite_log_loss": 0,
+               "known_unresolved": 0, "events_with_unknown_seals": None}
     try:
         schedule = bundle["sports"][sport]
         require(schedule["status"] == "VERIFIED", "SCHEDULE_UNVERIFIED")
@@ -248,6 +261,10 @@ def audit_sport(evidence, bundle, day, sport):
                     summary["known_sealed_forecasts"] += item["sealed_forecasts"]
                     summary["known_unresolved"] += item["unresolved"]
                     summary["officially_graded"] += item["officially_graded"]
+                    for row in item["rows"]:
+                        if row.get("score_status") == "VERIFIED":
+                            summary["verified_scores"] += 1
+                            summary["verified_infinite_log_loss"] += row["replayed_scores"]["infinite_log_loss"]
         complete = (not summary["issues"] and not summary["events_with_unknown_seals"] and not summary["known_unresolved"]
                     and all(not s["issues"] and all(not e["issues"] for e in s["events"]) for s in summary["scopes"]))
         if complete and summary["officially_graded"]:
@@ -262,7 +279,7 @@ def audit_sport(evidence, bundle, day, sport):
 def reconcile(root, day):
     day_value(day)
     evidence = Evidence(root)
-    report = {"schema": "v25-hosted-seal-grade-audit/1", "day": day, "gate": "BLOCKED",
+    report = {"schema": "v25-hosted-seal-grade-audit/2", "day": day, "gate": "BLOCKED",
               "sports": {}, "issues": [], "file_sha256": evidence.files}
     try:
         bundle = evidence.read(f"days/{day}.json")

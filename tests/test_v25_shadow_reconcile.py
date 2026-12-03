@@ -383,3 +383,68 @@ class ReconciliationTests(unittest.TestCase):
         Path(str(journal) + "-wal").write_bytes(b"fixture")
         with self.assertRaisesRegex(ValueError, "USE_A_CLOSED_CHECKPOINTED_COPY"):
             export(journal, self.plan["key"], self.grade["report_sha256"], self.root / "review")
+
+    def test_independent_scores_match_actual_writer_and_detect_tampering(self):
+        self.original_final()
+        pair = self.sport()
+        self.assertEqual((pair["officially_graded"], pair["verified_scores"]), (2, 2))
+        self.grade["events"][self.eid]["rows"][0]["crps"] += 0.01
+        self.update_grade()
+        sport = self.sport()
+        self.assertEqual((sport["officially_graded"], sport["verified_scores"]), (2, 1))
+        self.assertEqual(sport["status"], "PARTIAL")
+
+    def test_outside_support_and_unresolved_participation_stay_distinct(self):
+        def changed_final(url):
+            doc = source.decode(self.final)
+            athletes = doc["boxscore"]["players"][0]["statistics"][0]["athletes"]
+            athletes[0]["stats"][1] = "7"
+            athletes[1].update(didNotPlay=True, stats=[])
+            return source.source(url, json.dumps(doc).encode(), self.now)
+
+        archive = hosted.Archive(self.root, clock=lambda: self.now, fetch=changed_final)
+        self.grade_path.unlink()
+        hosted.grade(archive, [self.plan], DAY)
+        response = changed_final(self.final["url"])
+        archive.put(f"sources/{core.digest(response)}.json", response)
+        sport = self.sport()
+        self.assertEqual((sport["verified_scores"], sport["verified_infinite_log_loss"], sport["known_unresolved"]),
+                         (1, 1, 1))
+        scored, unresolved = sport["scopes"][0]["events"][0]["rows"]
+        self.assertEqual(scored["replayed_scores"], {"crps": 4.875, "log_loss": None, "infinite_log_loss": True})
+        self.assertEqual(unresolved["status"], "NO_EXPLICIT_PLAYED_STAT")
+        self.assertNotIn("replayed_scores", unresolved)
+
+    def test_score_signed_support_and_bad_frozen_histogram(self):
+        from v2.hosted_score_audit import replay_score
+
+        self.assertEqual(replay_score({"sample_size": 2, "histogram": [[-2, 1], [2, 1]]}, -2),
+                         {"crps": 1.0, "log_loss": 0.6931471805599453, "infinite_log_loss": False})
+        for bins in ([[0, 1], [0, 1]], [[0, True]], [[0, 1]]):
+            with self.subTest(bins=bins), self.assertRaises(ValueError):
+                replay_score({"sample_size": 2, "histogram": bins}, 0)
+
+    def test_prior_day_inventory_reads_original_envelopes_and_checks_raw_bytes(self):
+        from datetime import date
+
+        morning = (date.fromisoformat(DAY) + timedelta(days=1)).isoformat()
+        self.original_final()
+        ref = core.digest(self.final)
+        record = source.final_rows("NBA", self.game, self.final)
+        record["source"]["ref"] = ref
+        path = f"finals/{DAY}/NBA_{self.eid}.json"
+        self.archive.put(path, record)
+        command = [sys.executable, "-m", "scripts.v25_final_inventory", "--root", str(self.root),
+                   "--morning-day", morning]
+        run = subprocess.run(command, capture_output=True, check=True, text=True)
+        report = json.loads(run.stdout)
+        self.assertTrue(report["complete"])
+        self.assertEqual(report["sports"]["NBA"]["verified_finals"], 1)
+        self.assertEqual(report["sports"]["NBA"]["events"][0]["source"]["observed_at"], self.final["observed_at"])
+        self.assertEqual(report["sports"]["NFL"]["planned_events"], 0)
+        self.assertIn(path, report["file_sha256"])
+
+        self.replace(self.final_path, {**self.final, "body": "e30="})
+        run = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("RECEIPT_HASH_MISMATCH", run.stdout)
