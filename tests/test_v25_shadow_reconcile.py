@@ -1,16 +1,20 @@
 """Offline archive fixtures. No sports provider or hosted execution is called."""
+from contextlib import closing
 from datetime import timedelta
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
 from scripts import v25_deadline_hosted as hosted, v25_shadow_reconcile as audit
 from scripts.v25_close_run_evidence import compare_runs
+from scripts.v25_export_grade_evidence import export
 from v2 import freeze_pipeline as core, freeze_sources as source
 from test_v25_freeze_pipeline import DAY, TIP, event, espn_event
 
@@ -306,3 +310,76 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(event_report["dispatch_lineage"], "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW")
         self.assertEqual((event_report["sealed_forecasts"], event_report["officially_graded"], event_report["unresolved"]),
                          (2, 0, 2))
+
+    def copy_grade_journal(self):
+        journal_copy = self.root / "grading-copy.sqlite"
+        real_grade = hosted.app.grade
+
+        def capture(journal, key, fetch):
+            result = real_grade(journal, key, fetch)
+            with closing(sqlite3.connect(journal.path)) as src, closing(sqlite3.connect(journal_copy)) as dest:
+                src.backup(dest)
+            return result
+
+        with patch.object(hosted.app, "grade", side_effect=capture):
+            hosted.grade(self.archive, [self.plan], DAY)
+        return journal_copy
+
+    def test_offline_export_cli_reproduces_original_grade_and_final(self):
+        journal = self.copy_grade_journal()
+        before = journal.read_bytes()
+        dest = self.root / "review"
+        cmd = [sys.executable, "-m", "scripts.v25_export_grade_evidence", "--journal-copy", str(journal),
+               "--key", self.plan["key"], "--report-sha256", self.grade["report_sha256"], "--output", str(dest)]
+        run = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        receipt = json.loads(run.stdout)
+        self.assertEqual((dest / receipt["grade_path"]).read_bytes(), self.grade_path.read_bytes())
+        ref = receipt["official_sources"][self.eid]
+        self.assertEqual(audit.Evidence(dest).read(f"sources/{ref}.json", ref), self.final)
+        subprocess.run(cmd, capture_output=True, check=True)
+        self.assertEqual(journal.read_bytes(), before)
+        self.assertFalse(Path(str(journal) + "-shm").exists())
+
+    def test_source_retention_interrupted_before_grade_and_retried(self):
+        journal = self.copy_grade_journal()
+        dest = self.root / "review"
+        real_put = hosted.Archive.put
+
+        def interrupt(archive, path, body):
+            if path.startswith("grades/"):
+                raise OSError("fixture publication interrupted")
+            return real_put(archive, path, body)
+
+        with patch.object(hosted.Archive, "put", interrupt), self.assertRaises(OSError):
+            export(journal, self.plan["key"], self.grade["report_sha256"], dest)
+        self.assertTrue((dest / self.final_path).exists())
+        self.assertFalse(list(dest.glob("grades/**/*.json")))
+        receipt = export(journal, self.plan["key"], self.grade["report_sha256"], dest)
+        self.assertTrue((dest / receipt["grade_path"]).is_file())
+
+    def test_incomplete_original_and_corrupt_output_do_not_publish(self):
+        journal = self.copy_grade_journal()
+        dest = self.root / "review"
+        ref = core.digest(self.final)
+        with closing(sqlite3.connect(journal)) as db:
+            db.execute("DELETE FROM sources WHERE id=?", (ref,))
+            db.commit()
+        with self.assertRaisesRegex(ValueError, "MISSING_JOURNAL_ENTRY"):
+            export(journal, self.plan["key"], self.grade["report_sha256"], dest)
+        self.assertFalse(list(dest.glob("grades/**/*.json")))
+        self.copy_grade_journal()
+        path = dest / self.final_path
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("partial")
+        with self.assertRaisesRegex(RuntimeError, "immutable collision"):
+            export(journal, self.plan["key"], self.grade["report_sha256"], dest)
+        self.assertEqual(path.read_text(), "partial")
+        self.assertFalse(list(dest.glob("grades/**/*.json")))
+
+    def test_export_refuses_non_review_destination_and_non_checkpointed_journal(self):
+        journal = self.copy_grade_journal()
+        with self.assertRaisesRegex(ValueError, "DESTINATION_MUST_BE_A_REVIEW_BUNDLE"):
+            export(journal, self.plan["key"], self.grade["report_sha256"], self.root)
+        Path(str(journal) + "-wal").write_bytes(b"fixture")
+        with self.assertRaisesRegex(ValueError, "USE_A_CLOSED_CHECKPOINTED_COPY"):
+            export(journal, self.plan["key"], self.grade["report_sha256"], self.root / "review")
