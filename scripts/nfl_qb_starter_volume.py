@@ -121,28 +121,38 @@ def forecast(bundle, root, *, starter_resolver=starter):
     return ledger
 
 
-def scores(distribution, y):
+def scores(distribution, y, *, zero_mass=None):
     terms = distribution["components"]
     upper_rate = max(rate for rate, _ in terms)
     # Count CRPS = sum of squared CDF errors, with a far-right Poisson tail cutoff.
     stop = max(y, math.ceil(upper_rate + 15 * math.sqrt(upper_rate) + 25))
+    p_zero = sum(w * math.exp(-rate) for rate, w in terms)
     cdf = crps = 0.0
     lower = upper = None
     for k in range(stop + 1):
         normalizer = math.lgamma(k + 1)
         cdf = min(1.0, cdf + sum(w * math.exp(-rate + k * math.log(rate) - normalizer)
                                  for rate, w in terms))
-        crps += (cdf - (k >= y)) ** 2
-        if lower is None and cdf >= 0.1:
+        scored_cdf = (cdf if zero_mass is None else
+                      zero_mass + (1 - zero_mass) * max(0.0, (cdf - p_zero) / (1 - p_zero)))
+        crps += (scored_cdf - (k >= y)) ** 2
+        if lower is None and scored_cdf >= 0.1:
             lower = k
-        if upper is None and cdf >= 0.9:
+        if upper is None and scored_cdf >= 0.9:
             upper = k
     log_terms = [math.log(w) - rate + y * math.log(rate) - math.lgamma(y + 1) for rate, w in terms if w]
     top = max(log_terms)
-    return {"crps": crps, "log_loss": -(top + math.log(sum(math.exp(x - top) for x in log_terms))),
-            "bias": sum(rate * w for rate, w in terms) - y,
-            "p_zero": sum(w * math.exp(-rate) for rate, w in terms),
-            "central_80_covered": lower <= y <= upper}
+    log_probability = top + math.log(sum(math.exp(x - top) for x in log_terms))
+    expected = sum(rate * w for rate, w in terms)
+    if zero_mass is not None:
+        log_probability = (math.log(zero_mass) if y == 0 else
+                           math.log1p(-zero_mass) + log_probability - math.log1p(-p_zero))
+        expected *= (1 - zero_mass) / (1 - p_zero)
+        p_zero = zero_mass
+    return {"crps": crps, "log_loss": -log_probability, "bias": expected - y,
+            "p_zero": p_zero, "central_80_covered": lower <= y <= upper,
+            "central_80_width": upper - lower}
+
 
 
 def summary(rows):

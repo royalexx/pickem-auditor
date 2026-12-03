@@ -46,7 +46,11 @@ def locked_targets(schedule):
                    if freeze - timedelta(days=365) <= g["kickoff"] and g["available"] <= freeze]
         previous = max(earlier, key=lambda g: g["kickoff"], default=None)
         player = previous["player_id"] if previous and previous["player_id"] else "unknown-presumed-qb"
-        target = {"event_id": game["event_id"], "team_id": game["team_id"], "player_id": player,
+        last_two = sorted(earlier, key=lambda g: g["kickoff"])[-2:]
+        stable = (len(last_two) == 2 and player != "unknown-presumed-qb"
+                  and last_two[0]["player_id"] == player
+                  and freeze - previous["kickoff"] <= timedelta(days=28))
+        target = {"continuity": "stable" if stable else "uncertain", "event_id": game["event_id"], "team_id": game["team_id"], "player_id": player,
                   "week": game["week"], "kickoff_at": game["kickoff"].isoformat(),
                   "freeze_at": freeze.isoformat()}
         targets.append(target)
@@ -101,8 +105,10 @@ def run(root):
     snaps = index((r for r in load(root, "snap_counts_2025.csv") if r["pfr_player_id"]),
                   lambda r: (r["game_id"], r["team"], r["pfr_player_id"]))
     outcomes = []
+    continuity = {key(target): target["continuity"] for target in targets}
     for row in ledger:
         identity = key(row)
+        row["continuity"] = continuity[identity]
         group, qb = identity[:2], identity[2]
         observed = finals[group]
         previous = prior[identity]
