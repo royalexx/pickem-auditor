@@ -24,6 +24,29 @@ def indexed(items, key, reason):
     return result
 
 
+def qb_quotes(rows):
+    quotes = indexed(map(parse_quote, rows), lambda q: q.quote_id, "duplicate_quote_id")
+    if not quotes or any((q.sport, q.league, q.stat_key, q.period) != ("NFL", "NFL", "pass attempts", "full")
+                         for q in quotes.values()):
+        raise ContractError("expected_only_full_game_nfl_pass_attempts_contracts")
+    indexed(quotes.values(), lambda q: q.contract_id, "duplicate_contract_id")
+    return quotes
+
+
+def training_index(rows):
+    training = {}
+    for row in indexed(rows, lambda row: row["model_artifact_sha256"],
+                       "duplicate_training_ledger").values():
+        digest = row["model_artifact_sha256"]
+        require_sha(digest, "training_model_artifact")
+        labels = indexed(row["labels"], lambda label: label["event_id"], "duplicate_training_label_event")
+        for event_id in labels:
+            require_id(event_id, "training_event_id")
+        training[digest] = {event_id: utc(label["available_at"], "training_label_available_at")
+                            for event_id, label in labels.items()}
+    return training
+
+
 def assign_origins(raw_origins, quotes):
     by_quote, by_event = {}, {}
     origins = indexed(raw_origins, lambda row: row["origin_id"], "duplicate_origin_id")
@@ -96,22 +119,9 @@ def audit(payload, archive_root):
         require_id(model, "model_id")
     if models[0] == models[1]:
         raise ContractError("paired_models_must_differ")
-    quotes = indexed(map(parse_quote, payload["quotes"]), lambda q: q.quote_id, "duplicate_quote_id")
-    if not quotes or any((q.sport, q.league, q.stat_key, q.period) != ("NFL", "NFL", "pass attempts", "full")
-                         for q in quotes.values()):
-        raise ContractError("expected_only_full_game_nfl_pass_attempts_contracts")
-    indexed(quotes.values(), lambda q: q.contract_id, "duplicate_contract_id")
+    quotes = qb_quotes(payload["quotes"])
     origins = assign_origins(payload["origins"], quotes)
-    training = {}
-    for row in indexed(payload["training"], lambda row: row["model_artifact_sha256"],
-                       "duplicate_training_ledger").values():
-        digest = row["model_artifact_sha256"]
-        require_sha(digest, "training_model_artifact")
-        labels = indexed(row["labels"], lambda label: label["event_id"], "duplicate_training_label_event")
-        for event_id in labels:
-            require_id(event_id, "training_event_id")
-        training[digest] = {event_id: utc(label["available_at"], "training_label_available_at")
-                            for event_id, label in labels.items()}
+    training = training_index(payload["training"])
     forecasts = [(parse_snapshot(row["snapshot"]), row["origin_id"]) for row in payload["forecasts"]]
     indexed(forecasts, lambda row: row[0].forecast_id, "duplicate_forecast_id")
     by_model = indexed(forecasts, lambda row: (row[0].quote_id, row[0].model_id), "duplicate_model_quote")
