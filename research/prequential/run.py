@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 
-from research.prequential.laws import analytic_law, analytic_line
+from research.prequential.laws import analytic_law, analytic_line, predictive_interval
 from research.prequential.scoring import compare, confidence, line_probabilities, masses, summarize_locks
 from scripts.deepnote_diagnostic_report import _publish_bytes
 from v2.freeze_pipeline import TORONTO, canonical, digest, instant
@@ -124,6 +124,7 @@ class Adapter:
     callbacks: object
     state: object = field(default_factory=dict)
     calibration: dict = field(default_factory=dict)
+    interval_history: dict = field(default_factory=dict)
 
     def update(self, settled):
         if not settled:
@@ -132,7 +133,14 @@ class Adapter:
             self.state = self.callbacks.update(parse(canonical(self.state)), parse(canonical(settled)))
         for item in settled:
             locked = item["locked"]
-            if item["outcome"]["status"] != "played" or "raw_line" not in locked:
+            outcome = item["outcome"]
+            interval = locked.get("distribution_uncertainty", {})
+            if outcome["status"] == "played" and interval.get("status") == "AVAILABLE":
+                stat = item["candidate"]["stat"]
+                hits, n, days = self.interval_history.get(stat, (0, 0, set()))
+                hit = interval["lower"] <= outcome["actual"] <= interval["upper"]
+                self.interval_history[stat] = (hits + hit, n + 1, days | {outcome["day"]})
+            if outcome["status"] != "played" or "raw_line" not in locked:
                 continue
             outcome, offer = item["outcome"], locked["offer"]
             cell = tuple(locked["confidence"]["cell"])
@@ -161,6 +169,10 @@ class Adapter:
                 strict_fields(result, "law")
                 analytical = analytic_law(result["law"], masses)
                 locked["law"] = result["law"]
+            interval = predictive_interval(mass if analytical is None else None, analytical)
+            hits, n, days = self.interval_history.get(row["stat"], (0, 0, set()))
+            locked["distribution_uncertainty"] = {**interval, "prior_coverage": hits / n if n else None,
+                                                   "prior_scored": n, "prior_dates": len(days)}
             if row["offer"] is not None:
                 offer = row["offer"]
                 line = Fraction(offer["line"])
@@ -184,7 +196,10 @@ class Adapter:
                        for cell, (wins, n, dates) in sorted(self.calibration.items())]
         return {"status": self.definition["status"], "state": self.state,
                 "state_sha256": sha256(before.encode()).hexdigest(),
-                "calibration_sha256": digest(calibration), "rows": rows}
+                "calibration_sha256": digest(calibration),
+                "interval_history_sha256": digest({k: [hits, n, sorted(days)]
+                                                   for k, (hits, n, days) in self.interval_history.items()}),
+                "rows": rows}
 
 
 def load_adapters(definitions):

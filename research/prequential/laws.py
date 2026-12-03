@@ -144,3 +144,37 @@ def analytic_score(leaves, actual):
                  crps_tail_bound=bound, crps_status="BOUNDED")
     require(math.isfinite(score["crps"]), "ANALYTIC_CRPS_NUMERIC_ERROR")
     return score
+
+
+def predictive_interval(mass, leaves):
+    """Inclusive equal-tailed central 80% count interval, independent of offers."""
+    support = (list(mass) if leaves is None else
+               [x for _, dist, _, _ in leaves if isinstance(dist, dict) for x in dist])
+    low, limit = min([0, *support]), max([100_000_000, *support])
+
+    def cdf(k):
+        if leaves is None:
+            return Fraction(sum(n for x, n in mass.items() if x <= k), sum(mass.values()))
+        return math.fsum(weight * (sum(n for x, n in dist.items() if x <= k) / sum(dist.values())
+                                   if isinstance(dist, dict) else float(dist.cdf(k)))
+                         for weight, dist, _, _ in leaves)
+
+    def quantile(q):
+        left, right = low, max([0, *support])
+        while cdf(right) < q:
+            if right == limit:
+                return None
+            right = min(limit, 2 * right + 1)
+        while left < right:
+            middle = (left + right) // 2
+            if cdf(middle) >= q:
+                right = middle
+            else:
+                left = middle + 1
+        return left
+
+    lower, upper = quantile(Fraction(1, 10)), quantile(Fraction(9, 10))
+    if lower is None or upper is None:
+        return {"status": "INTERVAL_COMPUTATION_LIMIT", "nominal_coverage": .8}
+    return {"status": "AVAILABLE", "nominal_coverage": .8, "lower": lower, "upper": upper,
+            "width": upper - lower}

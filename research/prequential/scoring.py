@@ -66,7 +66,7 @@ def summarize_locks(locks, outcomes, model_names, reference, top_k):
     metrics, matched = {}, {}
     for model in model_names:
         counts = Counter()
-        distribution, full, top, calibration = {}, [], [], {}
+        distribution, full, top, calibration, intervals = {}, [], [], {}, []
         for lock in locks:
             if lock["phase"] != "evaluation":
                 continue
@@ -83,6 +83,9 @@ def summarize_locks(locks, outcomes, model_names, reference, top_k):
                     counts["outcome_" + (actual["status"] if actual else "unavailable")] += 1
                 else:
                     value = actual["actual"]
+                    interval = row.get("distribution_uncertainty", {})
+                    if interval.get("status") == "AVAILABLE":
+                        intervals.append((interval["lower"] <= value <= interval["upper"], interval["width"]))
                     distribution[day, cid] = (
                         count_score(masses(row["mass"]), value) if "mass" in row
                         else analytic_score(analytic_law(row["law"], masses), value))
@@ -125,6 +128,9 @@ def summarize_locks(locks, outcomes, model_names, reference, top_k):
             "infinite_count_log_losses": sum(x["count_log_loss"] is None for x in distribution.values()),
             "mean_finite_count_log_loss": average(x["count_log_loss"] for x in distribution.values()
                                                   if x["count_log_loss"] is not None),
+            "distribution_interval": {"nominal_coverage": .8, "scored": len(intervals),
+                                      "observed_coverage": average(hit for hit, _ in intervals),
+                                      "mean_width": average(width for _, width in intervals)},
             "full_confidence": pick_summary(full), "top_k_confidence": pick_summary(top),
             "reliability": {key: {"n": len(group), "predicted": average(p for p, _ in group),
                                   "observed": average(y for _, y in group)}

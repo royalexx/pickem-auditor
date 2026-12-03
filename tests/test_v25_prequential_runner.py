@@ -225,3 +225,24 @@ def update(state, settled):
     first = json.loads((tmp_path / "locks/2016-11-02.json").read_bytes())["models"]
     assert first["negative"]["rows"][0]["law"]["family"] == "negative_binomial"
     assert first["ref"]["rows"][0]["raw_line"]["push"] == "3/10"
+
+
+def test_unpriced_issuance_interval_does_not_create_pick_confidence(tmp_path, dataset):
+    from research.prequential.laws import analytic_law, predictive_interval
+    from research.prequential.scoring import masses
+
+    design, slates, outcomes = dataset
+    first = slates[9]
+    for row in first["candidates"]:
+        row["offer"] = None
+    root = tmp_path / "locks"
+    report = replay(design, slates, outcomes, root)
+    lock = json.loads((root / f"{first['day']}.json").read_bytes())
+    rows = lock["models"]["ref"]["rows"]
+    assert all("rank" not in row and "win_probability" not in row["confidence"] for row in rows)
+    assert rows[0]["distribution_uncertainty"] == {
+        "status": "AVAILABLE", "nominal_coverage": .8, "lower": 1, "upper": 3, "width": 2,
+        "prior_coverage": 1, "prior_scored": 36, "prior_dates": 9}
+    assert report["models"]["ref"]["distribution_interval"]["scored"] == 40
+    law = analytic_law({"family": "poisson", "rate": 2}, masses)
+    assert predictive_interval(None, law)["upper"] == 4
