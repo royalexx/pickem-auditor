@@ -95,7 +95,7 @@ def replay(games, *, start=START):
         for key in games_today:
             _, event = key
             rows = games[key]
-            teams = {row.team for row in rows}
+            teams = {row.team for row in rows.values()}
             if len(teams) != 2 or any({row.team, row.opponent} != teams for row in rows.values()):
                 raise ValueError("Invalid NHL hit matchup")
             if day < start:
