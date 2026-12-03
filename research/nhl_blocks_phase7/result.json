@@ -1,0 +1,33 @@
+{
+  "common_finite_log_loss_pairs": 13569,
+  "coverage": {
+    "candidates": 19403,
+    "insufficient_history": 1113,
+    "no_matched_played_result": 3138,
+    "played_rows_without_pair": 687
+  },
+  "empirical": {
+    "common_finite_log_loss": 0.9517052342252655,
+    "crps": 0.49808190223797194,
+    "infinite_log_loss_count": 1583,
+    "log_loss": "infinite",
+    "predicted_three_plus": 0.07885710514406397,
+    "predicted_zero": 0.5049574627897622
+  },
+  "gamma_poisson": {
+    "common_finite_log_loss": 0.9591404412020914,
+    "crps": 0.460451343576089,
+    "infinite_log_loss_count": 0,
+    "log_loss": 1.1441829856166466,
+    "predicted_three_plus": 0.0786807265693556,
+    "predicted_zero": 0.5122784710145781
+  },
+  "gamma_poisson_minus_empirical_crps": -0.03763055866188292,
+  "observed_three_plus": 0.07787750791974657,
+  "observed_zero": 0.5089757127771911,
+  "paired_dates": 56,
+  "paired_games": 440,
+  "paired_player_games": 15152,
+  "scope": "earlier_date_retrospective_played_conditional",
+  "source_git_sha": "97a8bb566826afe5a3e5a7b8c632043d8a1dca24"
+}

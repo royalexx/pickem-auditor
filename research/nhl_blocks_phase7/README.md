@@ -30,3 +30,39 @@ means. Pressure is opponent skater SOG plus shots blocked by their opponents.
 It excludes missed attempts and does not represent total shot attempts.
 The fixed constants are engineering settings, with no outcome-based tuning.
 Score CRPS, log loss and calibration at zero and at three-plus blocks.
+
+## Result and offline reproduction
+
+The comparison was committed at `d7d226e` before scoring. The pinned archive
+produced **15,152 matched played skater-games, 440 games and 56 dates**.
+Of 19,403 prior-history candidates, 1,113 lacked sufficient histories and
+3,138 lacked a matched played result. A separate 687 explicit played
+rows had no eligible matched prediction.
+
+| Metric | Empirical | Gamma–Poisson |
+|---|---:|---:|
+| CRPS | 0.498082 | 0.460451 |
+| All-pair log loss | Infinite | 1.144183 |
+| Infinite log losses | 1,583 | 0 |
+| Log loss on 13,569 common finite pairs | 0.951705 | 0.959140 |
+| Mean predicted zero, observed 50.90% | 50.50% | 51.23% |
+| Mean predicted 3+, observed 7.79% | 7.89% | 7.87% |
+
+The CRPS difference is −0.037631. Providing positive count support removes
+infinite loss in this cohort, while log loss is 0.007435 higher on pairs
+already supported by the empirical law. The comparison combines pooling,
+exposure and matchup effects. It cannot attribute the observed difference
+to the matchup component. This development window supplies no prospective
+or roster-coverage claim.
+
+Extract `data/bayesian_warehouse/populations/nhl/blocked_shots/2025.jsonl.gz`
+and `data/bayesian_warehouse/populations/nhl/shots_on_goal/2025.jsonl.gz`
+from the pinned Git data revision above. The entry point checks both file
+digests and reads them locally.
+
+```sh
+python -m research.nhl_blocks_phase7.replay "$BLOCKS_FILE" "$SHOTS_FILE"
+python -m pytest -q tests/test_nhl_blocks_phase7.py
+```
+
+The exact aggregate is in [result.json](result.json).
