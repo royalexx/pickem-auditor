@@ -1,0 +1,177 @@
+{
+  "archive": "reports/v25_deadline_hosted_v1",
+  "code_commit": "b7fea2e990307e523fae4976592a4678b6a5b8bb",
+  "finalizer_output_only": 788,
+  "finalizer_snapshot_check_comparison": {
+    "complete": true,
+    "issues": [],
+    "notebook_id": "1d5e062bd3a64a8db441069f971a046d",
+    "scopes": {
+      "2026-12-02:NBA:slate": {
+        "block_content_hash": "sha256:7239887630c062bb90ebb66c4cfb42c4a282a71109c92c74fb80d5b3e7427ef8",
+        "block_id": "c8b690f09e37412fb155b59b51d6a212",
+        "check_file_sha256": "acc209930a4b605e0701a2b596cbd2a98c18e481b1494eb3f0d6caa9187c2d69",
+        "check_path": "seals/2026-12-02_NBA_slate.check.json",
+        "event_counts": {
+          "FORECAST": 11
+        },
+        "finalizer_output_only": 752,
+        "finalizer_reported_forecasts": 752,
+        "observed_at": "2026-12-02T22:45:48.462485+00:00",
+        "row_counts": {
+          "FORECAST": 752,
+          "INSUFFICIENT_PLAYED_HISTORY": 424
+        },
+        "run_completed_at": "2026-12-02T22:45:50.490Z",
+        "run_id": "4d4dae83-5c54-435d-a5f1-d748aa375e7c",
+        "run_started_at": "2026-12-02T22:45:17.342Z",
+        "seal_body_recounted": 0,
+        "seal_sha256": "a2acca802f2fda8a3688a62b785ed1f1616b52c6e0e141051f21fef377855478",
+        "stdout_sha256": "e079d7a33de0ae4a3b17e16bd5148be7ec838b9ee920d7e5d0dbeac08e7f917c"
+      },
+      "2026-12-02:NHL:2026020445": {
+        "block_content_hash": "sha256:7239887630c062bb90ebb66c4cfb42c4a282a71109c92c74fb80d5b3e7427ef8",
+        "block_id": "c8b690f09e37412fb155b59b51d6a212",
+        "check_file_sha256": "cc65590964a475fef0ef867e2ba4780c090ff5ae9f3fb477ae8f6407e8ee958c",
+        "check_path": "seals/2026-12-02_NHL_2026020445.check.json",
+        "event_counts": {
+          "FORECAST": 1
+        },
+        "finalizer_output_only": 0,
+        "finalizer_reported_forecasts": 30,
+        "observed_at": "2026-12-03T00:04:41.226182+00:00",
+        "row_counts": {
+          "FORECAST": 30,
+          "INSUFFICIENT_PLAYED_HISTORY": 14
+        },
+        "run_completed_at": "2026-12-03T00:04:42.629Z",
+        "run_id": "e6daef89-e593-4533-b116-a1199866d081",
+        "run_started_at": "2026-12-03T00:04:21.861Z",
+        "seal_body_recounted": 30,
+        "seal_sha256": "2eb87d5112a5d5607604b9dda5ee27c4e64ef3317eed1b5bd603ed662fe4cb36",
+        "stdout_sha256": "218e22c5d7d9c5631f76230dfe02fe87b6876da4eee704c28546dce0f60a3ba9"
+      },
+      "2026-12-02:NHL:2026020446": {
+        "block_content_hash": "sha256:7239887630c062bb90ebb66c4cfb42c4a282a71109c92c74fb80d5b3e7427ef8",
+        "block_id": "c8b690f09e37412fb155b59b51d6a212",
+        "check_file_sha256": "001c8e2501fc6516a064e8f87e65274057c631f502778fe5f71bd47b85c1bbad",
+        "check_path": "seals/2026-12-02_NHL_2026020446.check.json",
+        "event_counts": {
+          "FORECAST": 1
+        },
+        "finalizer_output_only": 0,
+        "finalizer_reported_forecasts": 32,
+        "observed_at": "2026-12-03T00:31:15.922270+00:00",
+        "row_counts": {
+          "FORECAST": 32,
+          "INSUFFICIENT_PLAYED_HISTORY": 13
+        },
+        "run_completed_at": "2026-12-03T00:31:17.644Z",
+        "run_id": "b5cdee3f-0be3-48b7-b216-1612d463a0d8",
+        "run_started_at": "2026-12-03T00:30:56.489Z",
+        "seal_body_recounted": 32,
+        "seal_sha256": "d2cd98bbebdf85feae17d2aada15f0cc9f687055e5db298598daa8609e039712",
+        "stdout_sha256": "3e69ae4ab6b669dba5ed9aca7557c8dcdd807025874e56230624af7024476e2c"
+      },
+      "2026-12-02:NHL:2026020447": {
+        "block_content_hash": "sha256:7239887630c062bb90ebb66c4cfb42c4a282a71109c92c74fb80d5b3e7427ef8",
+        "block_id": "c8b690f09e37412fb155b59b51d6a212",
+        "check_file_sha256": "2dbe01fccf8eade9971fe3811da3192265a23f100e9986b0efb8570fdbda71bd",
+        "check_path": "seals/2026-12-02_NHL_2026020447.check.json",
+        "event_counts": {
+          "FORECAST": 1
+        },
+        "finalizer_output_only": 36,
+        "finalizer_reported_forecasts": 36,
+        "observed_at": "2026-12-03T02:00:24.390580+00:00",
+        "row_counts": {
+          "FORECAST": 36,
+          "INSUFFICIENT_PLAYED_HISTORY": 8
+        },
+        "run_completed_at": "2026-12-03T02:00:26.562Z",
+        "run_id": "8dbcc24e-9ee6-4596-a1ed-9989d339e2df",
+        "run_started_at": "2026-12-03T02:00:03.321Z",
+        "seal_body_recounted": 0,
+        "seal_sha256": "78970c9de26d92a0b9df8f844349eb7c1a1ecddd9f1400f00094048b63f51688",
+        "stdout_sha256": "b3da7f5d416d36c71086c0ca76af4cf787817872f3ba75f264d8d62974546bce"
+      }
+    }
+  },
+  "limitations": [
+    "Source project inventory unavailable. Grade files were absent from the bounded local copy. The source archive grade inventory and count are unknown.",
+    "The NBA and final NHL single-line seals exceeded the 64 KiB reader limit. Their original full run stdout binds the counts to on-time checks. Row identities cannot be enumerated from these summaries.",
+    "No NFL event in this dated plan. No prospective NFL replacement proof."
+  ],
+  "official_grade_count": null,
+  "official_grades_independently_replayed": 0,
+  "plan_body_sha256": "e1a368f90c9e04022c2786cbce3b2c8cc9d48497d624faa6c803006d35db57d5",
+  "project_id": "9cc31536-93be-44db-bdeb-06fba3f61410",
+  "reported_forecasts_awaiting_official_grade_evidence": 850,
+  "schema": "v25-dec02-observed-evidence/1",
+  "scope_evidence": {
+    "2026-12-02:NBA:slate": {
+      "issues_in_bounded_copy": [
+        "MISSING_RECEIPT seals/2026-12-02_NBA_slate.json"
+      ],
+      "recounted_events": []
+    },
+    "2026-12-02:NHL:2026020445": {
+      "issues_in_bounded_copy": [
+        "MISSING_GRADE_RECEIPT"
+      ],
+      "recounted_events": [
+        {
+          "dispatch_lineage": "VERIFIED",
+          "grade_evidence": [
+            "MISSING_GRADE_RECEIPT"
+          ],
+          "id": "2026020445",
+          "other_rows": {
+            "INSUFFICIENT_PLAYED_HISTORY": 14
+          },
+          "sealed_forecasts": 30
+        }
+      ]
+    },
+    "2026-12-02:NHL:2026020446": {
+      "issues_in_bounded_copy": [
+        "MISSING_GRADE_RECEIPT"
+      ],
+      "recounted_events": [
+        {
+          "dispatch_lineage": "VERIFIED",
+          "grade_evidence": [
+            "MISSING_GRADE_RECEIPT"
+          ],
+          "id": "2026020446",
+          "other_rows": {
+            "INSUFFICIENT_PLAYED_HISTORY": 13
+          },
+          "sealed_forecasts": 32
+        }
+      ]
+    },
+    "2026-12-02:NHL:2026020447": {
+      "issues_in_bounded_copy": [
+        "MISSING_RECEIPT seals/2026-12-02_NHL_2026020447.json"
+      ],
+      "recounted_events": []
+    }
+  },
+  "sha256_of_read_files": {
+    "claims/2026-12-02_NHL_2026020445.json": "866d89c089197b7da0727780fcfe3caa8af3af50968c635eb62b95b8ced0ec58",
+    "claims/2026-12-02_NHL_2026020446.json": "a96c0b3f5280dd1dcf195538669cb2ab69db46ce1ef119ef1bd2816813355801",
+    "days/2026-12-02.json": "41bcccd0d6e13c20adf8b515758f382ad78053d430d134b74df34e68cebda8f5",
+    "seals/2026-12-02_NHL_2026020445.check.json": "cc65590964a475fef0ef867e2ba4780c090ff5ae9f3fb477ae8f6407e8ee958c",
+    "seals/2026-12-02_NHL_2026020445.json": "f2ca1b5f3fae289393c388b6c2dc1a46507f88d690def1e13fc81102a9e92a6e",
+    "seals/2026-12-02_NHL_2026020446.check.json": "001c8e2501fc6516a064e8f87e65274057c631f502778fe5f71bd47b85c1bbad",
+    "seals/2026-12-02_NHL_2026020446.json": "ff88366e05564377983cb1fcc9066bcd16aec734ddbdec0489f325904f1bf82b",
+    "sources/462c0a990b2dd6701d09fbeb717521c5affa1579bb83a7c03632fab4f4beacc2.json": "0da6fe44286faa587e6425c48d64d84d810dea1e3555b291e00cbfa2c4f6ab8c",
+    "sources/a7f894ad8e7196fd364031867200c5423ce030891b75e7d84150b4a77303d909.json": "9bb4702451a9830d654d60519a5f06eb446053088b38b153749d50633403806b",
+    "stages/2026-12-02_NHL_2026020445/2026020445.ready.json": "f63bdb85a880967b1a20724d4a64039713dcd866ca5c80bb5a0793757517fac9",
+    "stages/2026-12-02_NHL_2026020446/2026020446.ready.json": "bc247f0bb4936281654112ed473d297501302ec2ba368ecbb97e5fd7c976134f"
+  },
+  "toronto_date": "2026-12-02",
+  "total_finalizer_reported_forecasts": 850,
+  "verified_from_entire_seal_bodies": 62
+}
