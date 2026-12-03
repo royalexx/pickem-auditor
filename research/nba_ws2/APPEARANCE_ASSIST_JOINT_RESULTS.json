@@ -1,0 +1,183 @@
+{
+  "appearance_component_commit": "75a6e45919b5a4d69ce1b231777649735b70d5fc",
+  "appearance_forecast_sha256": "301153996af9ae68f7ae8f06390255638a7c45ccfab9def68f63a69b133aee4c",
+  "assist_forecast_sha256": "9c4e7327117e95cbbe739c6c447cb580531d50f872f80b477674e841fbd42d75",
+  "count_component_commit": "6fe75f02cc6413fc064597a6db9086388d89a849",
+  "evidence": "retrospective_reconstructed_appearance_and_assist_union_frame",
+  "focused_tests_passed": 45,
+  "frame": {
+    "appearance_only_events": 2,
+    "count_only_events": 0,
+    "frame_rows": {
+      "appearance_only": 30796,
+      "both_components_unavailable": 12129,
+      "count_only": 36423,
+      "full_law": 300230
+    },
+    "frame_sha256": "b82c3fe20665c05a5547ff523dc76a8f24b1513489a397de8e5309208724e8e3",
+    "frames": 11979
+  },
+  "frame_code_commit": "a4a889c9a46955dc73fc33b6575c56b670996c94",
+  "protocol_commit": "528decf5bf5b5db13e3510ea515416db8a4e4125",
+  "score": {
+    "appearance_scores_all_labeled_proxy_by_role": {
+      "high": {
+        "baseline_mean": 0.9629958193794317,
+        "brier": {
+          "baseline": 0.03233902329277492,
+          "challenger": 0.03146155901396348,
+          "date_block_ci95": [
+            -0.0009427638485623479,
+            -0.0008132081814740317
+          ],
+          "difference": -0.0008774642788114369
+        },
+        "challenger_mean": 0.9646747149871922,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.13810275101841424,
+          "challenger": 0.13573264164314666,
+          "date_block_ci95": [
+            -0.002563157874582908,
+            -0.0021768913579457254
+          ],
+          "difference": -0.0023701093752676134
+        },
+        "played_rate": 0.9623683461428978,
+        "rows": 87825
+      },
+      "low": {
+        "baseline_mean": 0.5859865694033417,
+        "brier": {
+          "baseline": 0.21854052594531778,
+          "challenger": 0.2177456751379296,
+          "date_block_ci95": [
+            -0.0011150051262553866,
+            -0.000428680257021049
+          ],
+          "difference": -0.000794850807388181
+        },
+        "challenger_mean": 0.5815290398041053,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.6251650640870827,
+          "challenger": 0.623971480672031,
+          "date_block_ci95": [
+            -0.0019277692540236896,
+            -0.00034336227702229204
+          ],
+          "difference": -0.0011935834150516873
+        },
+        "played_rate": 0.587520279862097,
+        "rows": 78896
+      },
+      "mid": {
+        "baseline_mean": 0.9043083319859831,
+        "brier": {
+          "baseline": 0.07095242042512173,
+          "challenger": 0.06881025618302586,
+          "date_block_ci95": [
+            -0.002240000393999259,
+            -0.0020488924991118743
+          ],
+          "difference": -0.0021421642420958492
+        },
+        "challenger_mean": 0.9069594814983845,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.2514250110681644,
+          "challenger": 0.24584839602284644,
+          "date_block_ci95": [
+            -0.005839235252107447,
+            -0.005322448625341926
+          ],
+          "difference": -0.00557661504531791
+        },
+        "played_rate": 0.9052519460550341,
+        "rows": 124868
+      },
+      "unknown": {
+        "baseline_mean": 0.27092293770621645,
+        "brier": {
+          "baseline": 0.256758211533196,
+          "challenger": 0.27082961715411136,
+          "date_block_ci95": [
+            0.011766367632144791,
+            0.016515085634845286
+          ],
+          "difference": 0.014071405620915413
+        },
+        "challenger_mean": 0.22702499415800476,
+        "dates": 844,
+        "log_loss": {
+          "baseline": 0.715210336936278,
+          "challenger": 0.7582360326401516,
+          "date_block_ci95": [
+            0.03600067345850052,
+            0.050421373122164014
+          ],
+          "difference": 0.04302569570387371
+        },
+        "played_rate": 0.40375586854460094,
+        "rows": 2343
+      }
+    },
+    "frame_sha256": "b82c3fe20665c05a5547ff523dc76a8f24b1513489a397de8e5309208724e8e3",
+    "joint_forecasts_by_role": {
+      "high": 93213,
+      "low": 77506,
+      "mid": 129511
+    },
+    "joint_scores": {
+      "all": {
+        "conditional_crps_both": 0.9483448571749742,
+        "conditional_played_rows": 230920,
+        "dates": 1574,
+        "joint_brier": {
+          "baseline": 0.7914194544877554,
+          "challenger": 0.7899243909173599,
+          "change": -0.001495063570395661,
+          "date_block_ci95": [
+            -0.0016270814844642479,
+            -0.0013477575939663659
+          ],
+          "infinite_baseline": 0,
+          "infinite_challenger": 0,
+          "matched_common_finite": 271206
+        },
+        "joint_log_loss": {
+          "baseline": 1.8531756590184016,
+          "challenger": 1.8498383956843896,
+          "change": -0.003337263334012382,
+          "date_block_ci95": [
+            -0.0035626961402256334,
+            -0.003098341988212381
+          ],
+          "infinite_baseline": 0,
+          "infinite_challenger": 0,
+          "matched_common_finite": 271206
+        },
+        "rows": 271206
+      }
+    },
+    "ledger": {
+      "candidate_with_unknown_box_row": 1003,
+      "full_law": 300230,
+      "full_law_unresolved": 29024,
+      "games": 11979,
+      "games_without_joinable_box": 3,
+      "no_same_team_player_box_row": 78797,
+      "outside_union_DNP": 2354,
+      "outside_union_played": 5629,
+      "outside_union_unresolved": 127,
+      "scored_DNP": 40286,
+      "scored_played_positive": 174066,
+      "scored_played_zero": 56854,
+      "union_DNP": 51288,
+      "union_candidates": 379578,
+      "union_played": 248490,
+      "union_unresolved": 79800
+    }
+  },
+  "score_code_commit": "cfae30a7ddc4ca7d5bfbe5ef06811724c78fa079"
+}
