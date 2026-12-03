@@ -35,14 +35,14 @@ class Appearance:
     source: str
 
 
-def read_table(path, stat):
+def read_table(path, stat, *, end=END):
     raw = Path(path).read_bytes()
     if sha256(raw).hexdigest() != FILES[stat]:
         raise ValueError(f"Unexpected archived {stat} file")
     games = defaultdict(dict)
     for line in gzip.decompress(raw).splitlines():
         row = json.loads(line)
-        if row["game_date"] > END:
+        if row["game_date"] > end:
             continue
         if (row["stat"] != stat or row["sport"] != "NHL" or row["position"] not in ("F", "D")
                 or not 0 < row["workload"] <= 65 or row["workload_unit"] != "minutes"
@@ -116,7 +116,7 @@ def predict(own, peer_rate, team_blocks, opponent_pressure, league_blocks, leagu
     return Prediction(counts, shape, rate / (rate + exposure))
 
 
-def replay(games):
+def replay(games, *, evaluation_start=EVALUATION_START, predictor=predict, summarizer=None):
     players = defaultdict(lambda: deque(maxlen=8))
     teams = defaultdict(lambda: deque(maxlen=10))
     role_totals = defaultdict(Counter)
@@ -127,7 +127,7 @@ def replay(games):
     for day, grouped in groupby(games, key=lambda g: g[0][0]):
         daily = list(grouped)
         date_at = date.fromisoformat(day)
-        if day >= EVALUATION_START:
+        if day >= evaluation_start:
             for (_, event), rows, totals in daily:
                 if rows is None:
                     coverage["unjoined_eval_games"] += 1
@@ -149,7 +149,7 @@ def replay(games):
                     if peer_count <= 0 or peer_toi <= 0:
                         coverage["unavailable_role_prior"] += 1
                         continue
-                    law = predict(own, peer_count / peer_toi, [n for n, _ in teams[last.team]],
+                    law = predictor(own, peer_count / peer_toi, [n for n, _ in teams[last.team]],
                                   [n for _, n in teams[opponent]], league["blocks"]/league["teams"],
                                   league["pressure"]/league["teams"])
                     predictions[player] = last.team, law
@@ -173,7 +173,7 @@ def replay(games):
             for team, (blocks, pressure) in totals.items():
                 teams[team].append((blocks, pressure))
                 league.update(blocks=blocks, pressure=pressure, teams=1)
-    return summarize(scored, coverage)
+    return (summarize if summarizer is None else summarizer)(scored, coverage)
 
 
 def summarize(scored, coverage):
