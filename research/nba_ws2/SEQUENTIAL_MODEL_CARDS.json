@@ -1,0 +1,206 @@
+{
+  "assists.prior_pool": {
+    "card": {
+      "history": "Five played appearances and five eligible totals per included team.",
+      "opponent": "Same-team total assists.",
+      "opportunity": "Use smoothed player share of a Poisson team or combined pool.",
+      "outcomes": "Assists conditional on a matched played appearance.",
+      "tradeoffs": "A player's marginal is coherent. Independent player draws do not conserve a common pool.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "assists.same_mean_poisson": {
+    "card": {
+      "history": "Identical histories and exclusions to the prior pool.",
+      "opponent": "Same-team total assists.",
+      "opportunity": "Use the exact prior-pool mean with a single Poisson distribution.",
+      "outcomes": "Assists conditional on a matched played appearance.",
+      "tradeoffs": "Controls for mean while dropping variation across component rates.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "assists.workload_poisson": {
+    "card": {
+      "history": "Five played appearances on the same prior observed team.",
+      "opponent": "No explicit opponent adjustment.",
+      "opportunity": "Estimate intensity as prior count rate times median played minutes.",
+      "outcomes": "Assists conditional on a matched played appearance.",
+      "tradeoffs": "Zero fitted intensity has structural zero probability for any positive result.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "minutes.M0": {
+    "card": {
+      "history": "Published minute laws use fitted 2023\u201324 residual and overtime parameters.",
+      "opponent": "The frozen minutes laws have no direct opponent mechanism.",
+      "opportunity": "Historical role and workload determine conditional minute distributions.",
+      "outcomes": "Minutes conditional on a matched played appearance.",
+      "tradeoffs": "Previously reported development findings are separate from this replay.",
+      "updates": "No eligible historical replay update."
+    },
+    "reason": "The permitted 2013\u201316 initialization partitions are unavailable.",
+    "status": "blocked"
+  },
+  "minutes.M1": {
+    "card": {
+      "history": "Published minute laws use fitted 2023\u201324 residual and overtime parameters.",
+      "opponent": "The frozen minutes laws have no direct opponent mechanism.",
+      "opportunity": "Historical role and workload determine conditional minute distributions.",
+      "outcomes": "Minutes conditional on a matched played appearance.",
+      "tradeoffs": "Previously reported development findings are separate from this replay.",
+      "updates": "No eligible historical replay update."
+    },
+    "reason": "The permitted 2013\u201316 initialization partitions are unavailable.",
+    "status": "blocked"
+  },
+  "minutes.M2": {
+    "card": {
+      "history": "Published minute laws use fitted 2023\u201324 residual and overtime parameters.",
+      "opponent": "The frozen minutes laws have no direct opponent mechanism.",
+      "opportunity": "Historical role and workload determine conditional minute distributions.",
+      "outcomes": "Minutes conditional on a matched played appearance.",
+      "tradeoffs": "Previously reported development findings are separate from this replay.",
+      "updates": "No eligible historical replay update."
+    },
+    "reason": "The permitted 2013\u201316 initialization partitions are unavailable.",
+    "status": "blocked"
+  },
+  "minutes.appearance_rotation": {
+    "card": {
+      "history": "Requires complete pregame eligible rosters and later explicit played or DNP labels.",
+      "opponent": "No opponent mechanism is specified.",
+      "opportunity": "Estimate appearance probability separately before composing expected exposure.",
+      "outcomes": "Minutes conditional on a matched played appearance.",
+      "tradeoffs": "Cannot learn appearance from absence in a played-only box.",
+      "updates": "No eligible historical replay update."
+    },
+    "reason": "Pregame roster availability and an explicit DNP denominator are unavailable.",
+    "status": "blocked"
+  },
+  "minutes.fixed_dispersion": {
+    "card": {
+      "history": "Published minute laws use fitted 2023\u201324 residual and overtime parameters.",
+      "opponent": "The frozen minutes laws have no direct opponent mechanism.",
+      "opportunity": "Historical role and workload determine conditional minute distributions.",
+      "outcomes": "Minutes conditional on a matched played appearance.",
+      "tradeoffs": "Previously reported development findings are separate from this replay.",
+      "updates": "No eligible historical replay update."
+    },
+    "reason": "The permitted 2013\u201316 initialization partitions are unavailable.",
+    "status": "blocked"
+  },
+  "minutes.rejected_blend": {
+    "card": {
+      "history": "Published minute laws use fitted 2023\u201324 residual and overtime parameters.",
+      "opponent": "The frozen minutes laws have no direct opponent mechanism.",
+      "opportunity": "Historical role and workload determine conditional minute distributions.",
+      "outcomes": "Minutes conditional on a matched played appearance.",
+      "tradeoffs": "Previously reported development findings are separate from this replay.",
+      "updates": "No eligible historical replay update."
+    },
+    "reason": "The permitted 2013\u201316 initialization partitions are unavailable.",
+    "status": "blocked"
+  },
+  "points.crossed_moment_control": {
+    "card": {
+      "history": "Five earlier same-team played count and minute pairs.",
+      "opponent": "No explicit opponent adjustment.",
+      "opportunity": "Cross earlier workloads and efficiencies while matching the first two moments.",
+      "outcomes": "Points conditional on a matched played appearance.",
+      "tradeoffs": "Abstains where exact nonnegative matching is infeasible.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "negative_shadow"
+  },
+  "points.matched_moment_nb": {
+    "card": {
+      "history": "Five earlier same-team played count and minute pairs.",
+      "opponent": "No explicit opponent adjustment.",
+      "opportunity": "Match the paired law's mean and variance analytically.",
+      "outcomes": "Points conditional on a matched played appearance.",
+      "tradeoffs": "Uses the Poisson limit when dispersion vanishes.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "points.prior_paired": {
+    "card": {
+      "history": "Five earlier same-team played count and minute pairs.",
+      "opponent": "No explicit opponent adjustment.",
+      "opportunity": "Combine observed workload and efficiency pairings into Poisson mixture components.",
+      "outcomes": "Points conditional on a matched played appearance.",
+      "tradeoffs": "Pairing complexity was unsupported in earlier attribution.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "negative_shadow"
+  },
+  "points.recent_mean_poisson": {
+    "card": {
+      "history": "Five earlier same-team played count and minute pairs.",
+      "opponent": "No explicit opponent adjustment.",
+      "opportunity": "Use the recent player points mean as Poisson intensity.",
+      "outcomes": "Points conditional on a matched played appearance.",
+      "tradeoffs": "Simple distribution with no extra variance.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "rebounds.normalized_pool": {
+    "card": {
+      "history": "The latest eligible roster proxy and five earlier games.",
+      "opponent": "Combined credits from recent games of both current teams.",
+      "opportunity": "Normalize named prior-roster shares with a distinct unassigned bucket.",
+      "outcomes": "Rebounds conditional on a matched played appearance.",
+      "tradeoffs": "Conserves the exact shared pool and shifts individual means as shares are adjusted.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "rebounds.prior_pool": {
+    "card": {
+      "history": "Five played appearances and five eligible totals per included team.",
+      "opponent": "Combined credits from the recent games of both current sides.",
+      "opportunity": "Use smoothed player share of a Poisson team or combined pool.",
+      "outcomes": "Rebounds conditional on a matched played appearance.",
+      "tradeoffs": "A player's marginal is coherent. Independent player draws do not conserve a common pool.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "rebounds.role_adjusted_pool": {
+    "card": {
+      "history": "The latest eligible roster proxy and five earlier games.",
+      "opponent": "Combined credits from recent games of both current teams.",
+      "opportunity": "Multiply high-minute shares by 1.15 and rescale the named budget.",
+      "outcomes": "Rebounds conditional on a matched played appearance.",
+      "tradeoffs": "Conserves the exact shared pool and shifts individual means as shares are adjusted.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "negative_shadow"
+  },
+  "rebounds.same_mean_poisson": {
+    "card": {
+      "history": "Identical histories and exclusions to the prior pool.",
+      "opponent": "Combined credits from the recent games of both current sides.",
+      "opportunity": "Use the exact prior-pool mean with a single Poisson distribution.",
+      "outcomes": "Rebounds conditional on a matched played appearance.",
+      "tradeoffs": "Controls for mean while dropping variation across component rates.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  },
+  "rebounds.workload_poisson": {
+    "card": {
+      "history": "Five played appearances on the same prior observed team.",
+      "opponent": "No explicit opponent adjustment.",
+      "opportunity": "Estimate intensity as prior count rate times median played minutes.",
+      "outcomes": "Rebounds conditional on a matched played appearance.",
+      "tradeoffs": "Zero fitted intensity has structural zero probability for any positive result.",
+      "updates": "Append each eligible settled earlier-game observation, retaining the last five per player and team where applicable."
+    },
+    "status": "research"
+  }
+}
