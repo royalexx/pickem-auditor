@@ -37,3 +37,10 @@ outputs and the older pinned warehouse. No raw data or forecast ledger
 is redistributed. See the earlier extension for the untouched blocks
 empirical and same-mean Poisson references and for the archived source
 reconciliation. [Frozen controls](../nhl_early_bulk/frozen_10_seasons.json)
+
+All ten seasons had been replayed at 41e69f8 before this grid extension.
+Their outcomes were excluded from the grid objective and tie-break, but
+the comparison is historically exposed rather than an untouched holdout.
+The 2016–17 and 2017–18 skater inputs came from the earlier static archive
+extension. The goalie comparison remains starter-conditional across all
+ten seasons and is silent on actual pregame goalie availability.
