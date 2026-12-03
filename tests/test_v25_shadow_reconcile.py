@@ -451,8 +451,8 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(run.returncode, 1)
         self.assertIn("RECEIPT_HASH_MISMATCH", run.stdout)
 
-    def detached_retention_fixture(self, label, fault=None):
-        destination = self.root / label
+    def detached_retention_fixture(self, label, fault=None, *, destination=None):
+        destination = destination if destination is not None else self.root / label
         shutil.copytree(self.root, destination, ignore=shutil.ignore_patterns("grades", label))
         attempts, journals = [], []
         final_path = self.final_path
