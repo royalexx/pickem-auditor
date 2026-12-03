@@ -67,3 +67,20 @@ The original runs and checks were independently retrieved, and the two complete 
 2. **Shared Phase 1, P1-03/P1-04.** Replay the existing CRPS and finite/infinite log-loss fields for exact official-grade matches using an independent discrete-distribution implementation and counterexamples. Keep scored zero and unsupported observations distinct. This work can proceed on fixtures while waiting for an authorized full-size original readback.
 
 When the originals become readable, run the CLI on both oversized seals and complete original grades and final sources, preserve the original files, and publish a new dated evidence packet. No scheduler rerun or reconstruction of an old seal is needed. A separate Sol Light follow-up can verify checkpoint links, commands and the owner matrix. NFL Phase 1.5, original NBA P5 and NHL registered SOG remain with their existing owners.
+
+## Follow-up checkpoint · prior-day FINAL inventory and scores
+
+Implementation [93ea4f1](https://github.com/royalexx/pickem-auditor/commit/93ea4f102511b91ccd76df3f2f7d7551c22d37b6) is wrapped by the original archive workflow described above. The dated inventory recomputes envelope and content-address hashes and uses the original observation clock and provider parser to cross-check event identity and normalized stat rows. The inventory keeps source counts separate from grades and accepts earlier worker-margin versions for event inventory. It preserves original plan bytes and clocks.
+
+```sh
+python -m scripts.v25_final_inventory --root "$ARCHIVE_COPY" --morning-day 2026-12-02
+python -m scripts.v25_final_inventory --root "$ARCHIVE_COPY" --morning-day 2026-12-03
+python -m pytest -q tests/test_v25_shadow_reconcile.py
+python -m pytest -q tests/test_v25*.py
+```
+
+December 1 raw-byte verification reached four NHL FINALs, alongside 17 readable normalized receipts across NBA and NHL. December 2 has 14 planned events and no normalized FINAL returned by the bounded named-file checks. Both inventory commands returned exit 1 on the supplied copies. Grade counts remain unknown. No authorized file download route for the oversized receipts was exposed by the connector. [Readback inventory and byte hashes](final_inventory.json)
+
+The score replay integrates squared CDF difference across the exact gaps in the frozen empirical histogram. Its log loss uses the mass at the verified integer actual. The checks distinguish a scored zero, signed support, mass zero at an official outcome, missing participation, malformed histograms and incorrect stored metrics. The score check applies only after the archived event and player/team/stat identities match. The targeted suite passed 30 tests and eight subtests. The wider V2.5 suite passed 241 tests and 96 subtests.
+
+The next ready read-only check is to retry the five rate-limited December 1 NHL raw paths and compare any subsequent original December 2 morning artifacts against the pinned seal references. Where file reads exceed 64 KiB, the archive owner needs a supported byte-preserving transfer. Any future verified source count still requires a matched grade before it contributes to the score report.

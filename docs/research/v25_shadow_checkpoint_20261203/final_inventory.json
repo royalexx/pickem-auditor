@@ -1,0 +1,429 @@
+{
+  "archive": "reports/v25_deadline_hosted_v1",
+  "dec02_final_path_readback": "Each of the 14 planned normalized FINAL paths returned File not found; grade receipt inventory is unknown.",
+  "inventories": [
+    {
+      "complete": false,
+      "file_sha256": {
+        "days/2026-12-01.json": "63b1b4605b096f1732dc91113b11eef33d2e8f232ccdbb79aa4cbe29971806c1",
+        "finals/2026-12-01/NBA_401910068.json": "29959545ea18e4d2bda65e2344f2d6149e677c465d1d7665f90f56e140749dbb",
+        "finals/2026-12-01/NBA_401910069.json": "b74971b2764610859d70b6de043b216d572ccd00095d4aad3ea861529f8fb580",
+        "finals/2026-12-01/NBA_401910070.json": "4ae2cb05c360e783a9e2a000d3417f2fa7a915e259984ab42a9a18071bf4089b",
+        "finals/2026-12-01/NBA_401910071.json": "91cb33a120f8bc9424b28efe77e1743aab3e7c24af00d8250c7bad55fb5aea71",
+        "finals/2026-12-01/NBA_401910072.json": "009e56b43cb9c461e925247b7ea6e2f8bbe14ed2789c30664e7b7dc41da05f58",
+        "finals/2026-12-01/NBA_401910073.json": "799ba242ae4c017d9d1ad88d9c8f4a3d4af3359f251679270ef96fe09985e66d",
+        "finals/2026-12-01/NBA_401910074.json": "9f3b20d0ed5dfd20993fe145f190ba316767ce753ccb8d064490945ba34a61c7",
+        "finals/2026-12-01/NBA_401910075.json": "c181a2ba4dc9fc74f8fffe63e8bc9b33c29e2ae7384f48ebf7fb9893c1be443c",
+        "finals/2026-12-01/NHL_2026020436.json": "4f9394b8144bc5763aabbc80708859d6c1d23ca8773aa1d2a7943481d6682176",
+        "finals/2026-12-01/NHL_2026020437.json": "368bc1d5ef57731433f6638c0c8e0ec5c44c43f927bed743289e33e6f40c0a4c",
+        "finals/2026-12-01/NHL_2026020438.json": "2c929bcdeb2365fde9068d6a4a3eb1b18798ca02f5146b8d8b06eb570bf016ec",
+        "finals/2026-12-01/NHL_2026020439.json": "04c79cf9380cee6ff573c3d6ff6e09750152628c25e98d83cea88d61713a9ee2",
+        "finals/2026-12-01/NHL_2026020440.json": "a0b6fd082af9681d016a70f9907018e36e0ad58879a3fbafd1b5f062c2eb6205",
+        "finals/2026-12-01/NHL_2026020441.json": "f25d0a7ef69776f3787e69d1f32b1e99b25d54220fec20fd0ea5f8cd75945e5e",
+        "finals/2026-12-01/NHL_2026020442.json": "2df388348a0ff4df7a7569e79465ee263090fa64afc811f4b0dd9841f428ac1f",
+        "finals/2026-12-01/NHL_2026020443.json": "6360e47aca058259781659eb420d6bd9a208f77d41a622ee9c594fb9ccfaa95d",
+        "finals/2026-12-01/NHL_2026020444.json": "1ffcfb87bbfe957bc1c43ffc99516da0a724a065edfcd7935af2d34692599e78",
+        "sources/063804be96d0d89f716c2afb42096b8262663b2062a0cff1d514bb39ab931248.json": "108952802304d5355a6ee048316e6cd9159654bd7dd7d60902322be0030d5ab0",
+        "sources/a9b4632a89e02443096c7e75563551312bb4c1b5168bcba74dd36e9c3e4927a4.json": "04a21bf13d941ab7052e9fc246b97cc088e58fb33b5f9c1a61d4182a761fa1bc",
+        "sources/b6be81bb6b16b13c5c0862566d4a08b74428418714bb7332956438ddb8ea0333.json": "8c6bfe84c23e3196c294878304172a6d0897825736698df1f318267025cce14b",
+        "sources/efa8c25860ec0515a532b881dcf150a6916ba7305fa67d075f59a3598c23bcf5.json": "7175c421e625f9784937fba84fb9ed6474e1db5848590a58cbc0c89a3c23a7c1"
+      },
+      "issues": [],
+      "schema": "v25-final-inventory/1",
+      "sports": {
+        "NBA": {
+          "canceled_events": 0,
+          "events": [
+            {
+              "event_id": "401910068",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:36.274693+00:00",
+                "ref": "301d72053e1f36244adf8e624a253efa56882c36ae2665a7de53e78586b8237a",
+                "sha256": "a9b0810fa601270801894854bb657768f6d5149a80a47f8f52891bf67eaa67a8",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910068"
+              },
+              "path": "finals/2026-12-01/NBA_401910068.json",
+              "reason": "MISSING_RECEIPT sources/301d72053e1f36244adf8e624a253efa56882c36ae2665a7de53e78586b8237a.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910069",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:39.649135+00:00",
+                "ref": "d82097cbcfb645de6396e4553a7fe9f8b15027732fd094bc14253c409199f54e",
+                "sha256": "1fa29ede758087c92a6bd84d44409744bfebd37c749e4a1781b48881bbb5b0dc",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910069"
+              },
+              "path": "finals/2026-12-01/NBA_401910069.json",
+              "reason": "MISSING_RECEIPT sources/d82097cbcfb645de6396e4553a7fe9f8b15027732fd094bc14253c409199f54e.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910070",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:41.929911+00:00",
+                "ref": "4651430bb0762adc043d98129de426ad837bda07a11fa1dd4f4947a7c42925f8",
+                "sha256": "6daa877f63688a9565ca32fd5f393a5a216aa8c257ffb38b2a90b347bad6dd8c",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910070"
+              },
+              "path": "finals/2026-12-01/NBA_401910070.json",
+              "reason": "MISSING_RECEIPT sources/4651430bb0762adc043d98129de426ad837bda07a11fa1dd4f4947a7c42925f8.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910071",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:44.309655+00:00",
+                "ref": "431c1a965d4586b6f6bdc740276cb995deb667f43505ea2a80ba6cb410ab69fd",
+                "sha256": "cd9197e964ba510783e3d9e6857dddbeeb3b7cfe9baf9fbbf0f8b78e89103998",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910071"
+              },
+              "path": "finals/2026-12-01/NBA_401910071.json",
+              "reason": "MISSING_RECEIPT sources/431c1a965d4586b6f6bdc740276cb995deb667f43505ea2a80ba6cb410ab69fd.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910072",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:46.481616+00:00",
+                "ref": "10d2022361244c527613d015dab13b7eddb297f5c3e93bcaa093b51235266780",
+                "sha256": "53f6e161c9787f3dc5cc0c817e50448df0aae9581c62b923771db9d1ebb318dc",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910072"
+              },
+              "path": "finals/2026-12-01/NBA_401910072.json",
+              "reason": "MISSING_RECEIPT sources/10d2022361244c527613d015dab13b7eddb297f5c3e93bcaa093b51235266780.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910073",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:48.687371+00:00",
+                "ref": "f90a77c50f70c395f1b723d52231abc495f3332a961ca60e737decf2564c6799",
+                "sha256": "100d28701a503f4ac199534f4471382f8bab2178d3a7e25e2b44f9762ac46dad",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910073"
+              },
+              "path": "finals/2026-12-01/NBA_401910073.json",
+              "reason": "MISSING_RECEIPT sources/f90a77c50f70c395f1b723d52231abc495f3332a961ca60e737decf2564c6799.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910075",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:51.027917+00:00",
+                "ref": "2c874db8db7e6fc9ce88200693ecd07106b4ac1400272305fb52fc8b897ddff1",
+                "sha256": "3f6353dfd9dcf9e5e737fbeca14ce9aab36c9f7344f3e9ae52e3a318dbe85cc8",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910075"
+              },
+              "path": "finals/2026-12-01/NBA_401910075.json",
+              "reason": "MISSING_RECEIPT sources/2c874db8db7e6fc9ce88200693ecd07106b4ac1400272305fb52fc8b897ddff1.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910074",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:53.018297+00:00",
+                "ref": "66ea6a1d5df8dbec1e838e09d494a9be53c8ef5a4a406e69512b53c57a75096a",
+                "sha256": "85dc9237e699a9880a21b6c3fa39e8d6ab181230777620ef4597f7ae15ad6ece",
+                "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910074"
+              },
+              "path": "finals/2026-12-01/NBA_401910074.json",
+              "reason": "MISSING_RECEIPT sources/66ea6a1d5df8dbec1e838e09d494a9be53c8ef5a4a406e69512b53c57a75096a.json",
+              "status": "UNRESOLVED"
+            }
+          ],
+          "issues": [],
+          "normalized_receipts": 8,
+          "planned_events": 8,
+          "verified_finals": 0
+        },
+        "NFL": {
+          "canceled_events": 0,
+          "events": [],
+          "issues": [],
+          "normalized_receipts": 0,
+          "planned_events": 0,
+          "verified_finals": 0
+        },
+        "NHL": {
+          "canceled_events": 0,
+          "events": [
+            {
+              "event_id": "2026020436",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:36.242513+00:00",
+                "ref": "063804be96d0d89f716c2afb42096b8262663b2062a0cff1d514bb39ab931248",
+                "sha256": "81b9f0a74b2bd601136bba6c4685c6dd88dda0c247e766e6a262739a2547cdb6",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020436/boxscore"
+              },
+              "official_stat_rows": 36,
+              "path": "finals/2026-12-01/NHL_2026020436.json",
+              "source": {
+                "observed_at": "2026-12-02T11:00:36.242513+00:00",
+                "ref": "063804be96d0d89f716c2afb42096b8262663b2062a0cff1d514bb39ab931248",
+                "sha256": "81b9f0a74b2bd601136bba6c4685c6dd88dda0c247e766e6a262739a2547cdb6",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020436/boxscore"
+              },
+              "status": "VERIFIED_FINAL"
+            },
+            {
+              "event_id": "2026020438",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:39.330531+00:00",
+                "ref": "efa8c25860ec0515a532b881dcf150a6916ba7305fa67d075f59a3598c23bcf5",
+                "sha256": "208ee7fbc297eeb531ffab5dbf3ae806356b2102cbaef377f970f70236d3d0bd",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020438/boxscore"
+              },
+              "official_stat_rows": 36,
+              "path": "finals/2026-12-01/NHL_2026020438.json",
+              "source": {
+                "observed_at": "2026-12-02T11:00:39.330531+00:00",
+                "ref": "efa8c25860ec0515a532b881dcf150a6916ba7305fa67d075f59a3598c23bcf5",
+                "sha256": "208ee7fbc297eeb531ffab5dbf3ae806356b2102cbaef377f970f70236d3d0bd",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020438/boxscore"
+              },
+              "status": "VERIFIED_FINAL"
+            },
+            {
+              "event_id": "2026020439",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:41.739512+00:00",
+                "ref": "9aaf78f6811879c598691ba0d592471b93011be8b85f243ed701cf35898c4d09",
+                "sha256": "f0d4958164dcace1edb75021a2bd9d3f87a189b05be167f3dc4f6118fd5dbcb4",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020439/boxscore"
+              },
+              "path": "finals/2026-12-01/NHL_2026020439.json",
+              "reason": "MISSING_RECEIPT sources/9aaf78f6811879c598691ba0d592471b93011be8b85f243ed701cf35898c4d09.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "2026020437",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:44.103389+00:00",
+                "ref": "be1f0097bac14c7b0449ee59c935795da0835a60293483789229b650e76e9e05",
+                "sha256": "f04f7356e487add6af99ca479e51b7b2ed18bf44a47606e54a7a244100df9a57",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020437/boxscore"
+              },
+              "path": "finals/2026-12-01/NHL_2026020437.json",
+              "reason": "MISSING_RECEIPT sources/be1f0097bac14c7b0449ee59c935795da0835a60293483789229b650e76e9e05.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "2026020440",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:46.323987+00:00",
+                "ref": "a9b4632a89e02443096c7e75563551312bb4c1b5168bcba74dd36e9c3e4927a4",
+                "sha256": "ed4355b14325e23df9f0ba4532db5fbe882d6bb32196f1d1e1fa14523379c556",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020440/boxscore"
+              },
+              "official_stat_rows": 36,
+              "path": "finals/2026-12-01/NHL_2026020440.json",
+              "source": {
+                "observed_at": "2026-12-02T11:00:46.323987+00:00",
+                "ref": "a9b4632a89e02443096c7e75563551312bb4c1b5168bcba74dd36e9c3e4927a4",
+                "sha256": "ed4355b14325e23df9f0ba4532db5fbe882d6bb32196f1d1e1fa14523379c556",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020440/boxscore"
+              },
+              "status": "VERIFIED_FINAL"
+            },
+            {
+              "event_id": "2026020441",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:48.662926+00:00",
+                "ref": "1009d767a1f33e96e3e31cdd96cefb9f77dd0fe3bf228e6c3be2f0c78be13f31",
+                "sha256": "47d9765e5254a2992748b61b3318a041fef856e45b013f7b9b95c595135882dc",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020441/boxscore"
+              },
+              "path": "finals/2026-12-01/NHL_2026020441.json",
+              "reason": "MISSING_RECEIPT sources/1009d767a1f33e96e3e31cdd96cefb9f77dd0fe3bf228e6c3be2f0c78be13f31.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "2026020442",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:50.750669+00:00",
+                "ref": "b6be81bb6b16b13c5c0862566d4a08b74428418714bb7332956438ddb8ea0333",
+                "sha256": "01c2e3772df22d0f36137343e0cf15147adfe466234f69312d4792c34749a792",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020442/boxscore"
+              },
+              "official_stat_rows": 36,
+              "path": "finals/2026-12-01/NHL_2026020442.json",
+              "source": {
+                "observed_at": "2026-12-02T11:00:50.750669+00:00",
+                "ref": "b6be81bb6b16b13c5c0862566d4a08b74428418714bb7332956438ddb8ea0333",
+                "sha256": "01c2e3772df22d0f36137343e0cf15147adfe466234f69312d4792c34749a792",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020442/boxscore"
+              },
+              "status": "VERIFIED_FINAL"
+            },
+            {
+              "event_id": "2026020443",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:52.776169+00:00",
+                "ref": "a6f61deb506c8860234840199ff80398006fb931fa459d5cd078920f8492e2c1",
+                "sha256": "0f80444bca8aa85753518b6d6cfae726af294c468d30161d4cd8bc91132aaeab",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020443/boxscore"
+              },
+              "path": "finals/2026-12-01/NHL_2026020443.json",
+              "reason": "MISSING_RECEIPT sources/a6f61deb506c8860234840199ff80398006fb931fa459d5cd078920f8492e2c1.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "2026020444",
+              "normalized_receipt_source": {
+                "observed_at": "2026-12-02T11:00:54.683715+00:00",
+                "ref": "d7d7ead44641ba4a9748e8b27a037e6f41683db05d22ce02ffc1dc67570b5a8f",
+                "sha256": "202ee85a05b0914391f7ed327bf4d54b0eb5d6966bcc69c59a26e228761d8996",
+                "url": "https://api-web.nhle.com/v1/gamecenter/2026020444/boxscore"
+              },
+              "path": "finals/2026-12-01/NHL_2026020444.json",
+              "reason": "MISSING_RECEIPT sources/d7d7ead44641ba4a9748e8b27a037e6f41683db05d22ce02ffc1dc67570b5a8f.json",
+              "status": "UNRESOLVED"
+            }
+          ],
+          "issues": [],
+          "normalized_receipts": 9,
+          "planned_events": 9,
+          "verified_finals": 4
+        }
+      },
+      "toronto_day": "2026-12-01"
+    },
+    {
+      "complete": false,
+      "file_sha256": {
+        "days/2026-12-02.json": "41bcccd0d6e13c20adf8b515758f382ad78053d430d134b74df34e68cebda8f5"
+      },
+      "issues": [],
+      "schema": "v25-final-inventory/1",
+      "sports": {
+        "NBA": {
+          "canceled_events": 0,
+          "events": [
+            {
+              "event_id": "401910076",
+              "path": "finals/2026-12-02/NBA_401910076.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910076.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910077",
+              "path": "finals/2026-12-02/NBA_401910077.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910077.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910078",
+              "path": "finals/2026-12-02/NBA_401910078.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910078.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910079",
+              "path": "finals/2026-12-02/NBA_401910079.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910079.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910080",
+              "path": "finals/2026-12-02/NBA_401910080.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910080.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910081",
+              "path": "finals/2026-12-02/NBA_401910081.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910081.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910082",
+              "path": "finals/2026-12-02/NBA_401910082.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910082.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910085",
+              "path": "finals/2026-12-02/NBA_401910085.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910085.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910088",
+              "path": "finals/2026-12-02/NBA_401910088.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910088.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910083",
+              "path": "finals/2026-12-02/NBA_401910083.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910083.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "401910084",
+              "path": "finals/2026-12-02/NBA_401910084.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NBA_401910084.json",
+              "status": "UNRESOLVED"
+            }
+          ],
+          "issues": [],
+          "normalized_receipts": 0,
+          "planned_events": 11,
+          "verified_finals": 0
+        },
+        "NFL": {
+          "canceled_events": 0,
+          "events": [],
+          "issues": [],
+          "normalized_receipts": 0,
+          "planned_events": 0,
+          "verified_finals": 0
+        },
+        "NHL": {
+          "canceled_events": 0,
+          "events": [
+            {
+              "event_id": "2026020445",
+              "path": "finals/2026-12-02/NHL_2026020445.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NHL_2026020445.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "2026020446",
+              "path": "finals/2026-12-02/NHL_2026020446.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NHL_2026020446.json",
+              "status": "UNRESOLVED"
+            },
+            {
+              "event_id": "2026020447",
+              "path": "finals/2026-12-02/NHL_2026020447.json",
+              "reason": "MISSING_RECEIPT finals/2026-12-02/NHL_2026020447.json",
+              "status": "UNRESOLVED"
+            }
+          ],
+          "issues": [],
+          "normalized_receipts": 0,
+          "planned_events": 3,
+          "verified_finals": 0
+        }
+      },
+      "toronto_day": "2026-12-02"
+    }
+  ],
+  "missing_dec01_raw_read_status": {
+    "sources/1009d767a1f33e96e3e31cdd96cefb9f77dd0fe3bf228e6c3be2f0c78be13f31.json": "READER_RATE_LIMIT",
+    "sources/10d2022361244c527613d015dab13b7eddb297f5c3e93bcaa093b51235266780.json": "READER_64_KIB_LIMIT",
+    "sources/2c874db8db7e6fc9ce88200693ecd07106b4ac1400272305fb52fc8b897ddff1.json": "READER_64_KIB_LIMIT",
+    "sources/301d72053e1f36244adf8e624a253efa56882c36ae2665a7de53e78586b8237a.json": "READER_64_KIB_LIMIT",
+    "sources/431c1a965d4586b6f6bdc740276cb995deb667f43505ea2a80ba6cb410ab69fd.json": "READER_64_KIB_LIMIT",
+    "sources/4651430bb0762adc043d98129de426ad837bda07a11fa1dd4f4947a7c42925f8.json": "READER_64_KIB_LIMIT",
+    "sources/66ea6a1d5df8dbec1e838e09d494a9be53c8ef5a4a406e69512b53c57a75096a.json": "READER_64_KIB_LIMIT",
+    "sources/9aaf78f6811879c598691ba0d592471b93011be8b85f243ed701cf35898c4d09.json": "READER_RATE_LIMIT",
+    "sources/a6f61deb506c8860234840199ff80398006fb931fa459d5cd078920f8492e2c1.json": "READER_RATE_LIMIT",
+    "sources/be1f0097bac14c7b0449ee59c935795da0835a60293483789229b650e76e9e05.json": "READER_RATE_LIMIT",
+    "sources/d7d7ead44641ba4a9748e8b27a037e6f41683db05d22ce02ffc1dc67570b5a8f.json": "READER_RATE_LIMIT",
+    "sources/d82097cbcfb645de6396e4553a7fe9f8b15027732fd094bc14253c409199f54e.json": "READER_64_KIB_LIMIT",
+    "sources/f90a77c50f70c395f1b723d52231abc495f3332a961ca60e737decf2564c6799.json": "READER_64_KIB_LIMIT"
+  },
+  "project_id": "9cc31536-93be-44db-bdeb-06fba3f61410"
+}
