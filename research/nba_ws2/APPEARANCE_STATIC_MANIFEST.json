@@ -1,0 +1,132 @@
+{
+  "nba_schedule_2014.csv": {
+    "bytes": 951679,
+    "sha256": "2a0313da0565ab676470d96f47e89d9a1404c8669023822f8f77725adc5aaa69",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2014.csv"
+  },
+  "nba_schedule_2015.csv": {
+    "bytes": 950818,
+    "sha256": "64a72fad4ab41a36429d2bd3f822cf37e03b85bb7c2bbcbc9161bc4c94e6bbfa",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2015.csv"
+  },
+  "nba_schedule_2016.csv": {
+    "bytes": 954991,
+    "sha256": "3373fb4ade99e7056228a4dfaa1c2128f7a255672e09c27dd3cab731edb53a9c",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2016.csv"
+  },
+  "nba_schedule_2017.csv": {
+    "bytes": 949421,
+    "sha256": "d17829cbcaaa5fee9f3cbb73289357e702786b02f5bc08ea9eb9b4ab4c718f03",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2017.csv"
+  },
+  "nba_schedule_2018.csv": {
+    "bytes": 951431,
+    "sha256": "ce772be7fc1627c0be22d5d18a65eef3dc699683738538d922320e4546ad12aa",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2018.csv"
+  },
+  "nba_schedule_2019.csv": {
+    "bytes": 950828,
+    "sha256": "b99913f6167a59d52150ab69fcc59df2fd588b8d255c2e5d4d3e0f8828c6c084",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2019.csv"
+  },
+  "nba_schedule_2020.csv": {
+    "bytes": 1648408,
+    "sha256": "af35fed1dc55add0425f5b0f1a332fcbc433ff8f44265224107c8d46fd90bce7",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2020.csv"
+  },
+  "nba_schedule_2021.csv": {
+    "bytes": 1615095,
+    "sha256": "1857bb44da8458a6e9205ffb57ed87e43a35ad4cdbab6ee7752684bb8f7744bf",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2021.csv"
+  },
+  "nba_schedule_2022.csv": {
+    "bytes": 1791225,
+    "sha256": "8cd13a11b16aa49f26e766e7af1d674aecb96ef427bfe1655740b7fd252b24ed",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2022.csv"
+  },
+  "nba_schedule_2023.csv": {
+    "bytes": 1776788,
+    "sha256": "71aad62f4c082455ba7659b5cc900745a72b113b85bc22727ac04a603a9b5dca",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2023.csv"
+  },
+  "nba_schedule_2024.csv": {
+    "bytes": 1813321,
+    "sha256": "ae89a6e51dec1817b41e457d02ffc4cfc26d25b411d318906c1ec5f39a6c5527",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2024.csv"
+  },
+  "nba_schedule_2025.csv": {
+    "bytes": 2216279,
+    "sha256": "a7a5b6607a256c84a324f819e4461248bdff90a78b1ddb675a5a117a9a94e74f",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2025.csv"
+  },
+  "nba_schedule_2026.csv": {
+    "bytes": 9153001,
+    "sha256": "5a4a7473fce1c49d56382211c5955ad405f421d59869143b1d501e997e79223e",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2026.csv"
+  },
+  "player_box_2014.csv": {
+    "bytes": 16522274,
+    "sha256": "ddd8cc52cbe8b95724fd4c2f61ecc9adf37d009233d8ad9c2230329f094d29ee",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2014.csv"
+  },
+  "player_box_2015.csv": {
+    "bytes": 16580267,
+    "sha256": "5d1c0db7f86f7b0ce19330249375423f3f3183d09bc3a4e790647b25bc694538",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2015.csv"
+  },
+  "player_box_2016.csv": {
+    "bytes": 16687907,
+    "sha256": "ffd09dec990bc3226ab7fc02d8a80c4933832527a5ae8eb808d0f6513ec74397",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2016.csv"
+  },
+  "player_box_2017.csv": {
+    "bytes": 16669172,
+    "sha256": "45d6fe8b7d91eede2ab4364522269306e8cf2acf2dcf15e6d0994aa7750ed941",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2017.csv"
+  },
+  "player_box_2018.csv": {
+    "bytes": 16439255,
+    "sha256": "c963c9ac9fea5a9f641b5e8ec2d20ae1b57a8b2bdb20bbe6696960a5278b9df3",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2018.csv"
+  },
+  "player_box_2019.csv": {
+    "bytes": 16423678,
+    "sha256": "5df73407e22c013e1602aec0c13223217523ca11966c28beac73b09c870128f0",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2019.csv"
+  },
+  "player_box_2020.csv": {
+    "bytes": 14334441,
+    "sha256": "f822c3cf5a1e440cca81ab98aac5cc97f1fb0c2259cb0ab1a2cfd7cf5a47b473",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2020.csv"
+  },
+  "player_box_2021.csv": {
+    "bytes": 16122075,
+    "sha256": "86b12342459b786450460000ad4de6a6c6a618ae064f6047e19565110bcc638f",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2021.csv"
+  },
+  "player_box_2022.csv": {
+    "bytes": 17355393,
+    "sha256": "1a639a8c47250a35cb823a17510d6a1a900bbab9bcaec19b7b79abe2f7f803e6",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2022.csv"
+  },
+  "player_box_2023.csv": {
+    "bytes": 17431336,
+    "sha256": "1b797107d4a0b2fbc98862bd283b9e807a05aa11c671b89a471b25591a589493",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2023.csv"
+  },
+  "player_box_2024.csv": {
+    "bytes": 17930190,
+    "sha256": "c52a708ac80542baa0711f166154e0a647543036854e29aa903bd2fc27b49ae2",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2024.csv"
+  },
+  "player_box_2025.csv": {
+    "bytes": 17909380,
+    "sha256": "8e34c5b1b7629dda89483356b5ec40f76a0b534aa273a5ddd8d9ef23f3e0e4f7",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2025.csv"
+  },
+  "player_box_2026.csv": {
+    "bytes": 17729581,
+    "sha256": "7a4868da67ae7f6ebfba23389e04220be2e3f69d2e56a3942c02aa56f1becc89",
+    "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2026.csv"
+  }
+}
