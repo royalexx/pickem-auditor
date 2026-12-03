@@ -1,0 +1,277 @@
+{
+  "audit_file_sha256": {
+    "claims/2026-12-02_NHL_2026020445.json": "866d89c089197b7da0727780fcfe3caa8af3af50968c635eb62b95b8ced0ec58",
+    "claims/2026-12-02_NHL_2026020446.json": "a96c0b3f5280dd1dcf195538669cb2ab69db46ce1ef119ef1bd2816813355801",
+    "days/2026-12-02.json": "41bcccd0d6e13c20adf8b515758f382ad78053d430d134b74df34e68cebda8f5",
+    "finals/2026-12-02/NBA_401910076.json": "b94e6d46d9caa66e742c6b09af13dc63558b6a6055a1275f54af788c2fa67bcf",
+    "finals/2026-12-02/NBA_401910077.json": "fdb66f6af9fed53e176c3ec6f10755b355a09fdec15a159663f195e2bc7a847c",
+    "finals/2026-12-02/NBA_401910078.json": "14ac05706d2fd046fc5af1156841402cb7296acaedd5139d3257e7199e07b0d1",
+    "finals/2026-12-02/NBA_401910079.json": "5b24fd176c14630dd9a5d814ab54f8da2c14a99e10f244fbde41e3fda1f619d5",
+    "finals/2026-12-02/NBA_401910080.json": "78a6bf2bc486021baeceffc91588efa0aa9edf294d73df2d9d1a548dae822e24",
+    "finals/2026-12-02/NBA_401910081.json": "b223480c6d8fe327ac4428b0010cf6459c449d19249b31ac08dccdff5b6a5416",
+    "finals/2026-12-02/NBA_401910082.json": "8a326a16ce14e05ba54b0764c9430c8a64ecd06d24d3032247b7479ab02822db",
+    "finals/2026-12-02/NBA_401910083.json": "499506f655fe48761307820b57466b56841f85a05c778cbb9b05ad67e215c0a6",
+    "finals/2026-12-02/NBA_401910084.json": "9d40fdf18e7e1bf8c355a1c3428ba0130102732a6ee91f5cf0dc551a2efcd05b",
+    "finals/2026-12-02/NBA_401910085.json": "119c4d087b082166c7f95db1b9635242dc8061c641ef446e630538c88da9fd12",
+    "finals/2026-12-02/NBA_401910088.json": "4d78769e05d1488f657ca9102a271ba4944381a11cb483a4ea858c57a50b3a4d",
+    "finals/2026-12-02/NHL_2026020445.json": "1985c2e8ebd81fd0136c00af9d7fb943ec02bb171ef92d0ebeb531bc9916a535",
+    "finals/2026-12-02/NHL_2026020446.json": "2ffc57a2a2b57ed9d551f7bfa9d3ed012323ed4588887a3d34e8bf052aef5823",
+    "finals/2026-12-02/NHL_2026020447.json": "3ce4dd875b3e100331cff7d82da028041d3e598e8a8d7b5d4de1b81130f2d971",
+    "grades/2026-12-02/2026-12-02_NHL_2026020445-fdb2ad8f967a7f08e10af023a71f5096afcef80e161c07d7b3ed437bb9fbe552.json": "c1e38395ffd2585940c6cff130afa794cc0234edab06c1c85f046f9220f3b7e3",
+    "grades/2026-12-02/2026-12-02_NHL_2026020446-613830871c5fcbc596b5e141d72a6c40ecd8736735ce5c7c977ef46fc53d5b15.json": "542d0316ceaa7e9accfcc41b0b4196d4ab50fc9d0d435cf5b902badd1039dff4",
+    "grades/2026-12-02/2026-12-02_NHL_2026020447-778b858eb373bf923b356f26a6efd2d5adc41887a60fa1bd2a762686e1d4cf14.json": "9aece2da0d206852cb8cb7471c0d79250f5424941662fc4b592622bfe8a8050f",
+    "seals/2026-12-02_NHL_2026020445.check.json": "cc65590964a475fef0ef867e2ba4780c090ff5ae9f3fb477ae8f6407e8ee958c",
+    "seals/2026-12-02_NHL_2026020445.json": "f2ca1b5f3fae289393c388b6c2dc1a46507f88d690def1e13fc81102a9e92a6e",
+    "seals/2026-12-02_NHL_2026020446.check.json": "001c8e2501fc6516a064e8f87e65274057c631f502778fe5f71bd47b85c1bbad",
+    "seals/2026-12-02_NHL_2026020446.json": "ff88366e05564377983cb1fcc9066bcd16aec734ddbdec0489f325904f1bf82b",
+    "seals/2026-12-02_NHL_2026020447.check.json": "2dbe01fccf8eade9971fe3811da3192265a23f100e9986b0efb8570fdbda71bd",
+    "sources/462c0a990b2dd6701d09fbeb717521c5affa1579bb83a7c03632fab4f4beacc2.json": "0da6fe44286faa587e6425c48d64d84d810dea1e3555b291e00cbfa2c4f6ab8c",
+    "sources/6ac18177a0deba97339cbbf1f3c5fc6b6a92f554155f79fa9e433c8dc0b7139b.json": "aa46c4b3f3ebd38cd4758ad4d9ef258bc36b6f32cdd327faee680d806e40d772",
+    "sources/73aebb42cd2d9b7b2f8356cd4541f082666b32a6e98e8967808e8f7d75effb46.json": "fb765dfeaa285e2f8300366c196fa651b5a99c40ab9505d52a4e6baafcdd1856",
+    "sources/a7f894ad8e7196fd364031867200c5423ce030891b75e7d84150b4a77303d909.json": "9bb4702451a9830d654d60519a5f06eb446053088b38b153749d50633403806b",
+    "sources/e9f5ad5fc3838f736d85466fe265cd5083ca905e331e849f1ea7e599ce131da3.json": "24bfc2a76675b5e1049037c9b43aa49a9fab6ce4140820ffc799ef7332caa417",
+    "stages/2026-12-02_NHL_2026020445/2026020445.ready.json": "f63bdb85a880967b1a20724d4a64039713dcd866ca5c80bb5a0793757517fac9",
+    "stages/2026-12-02_NHL_2026020446/2026020446.ready.json": "bc247f0bb4936281654112ed473d297501302ec2ba368ecbb97e5fd7c976134f"
+  },
+  "block_content_hash": "sha256:7239887630c062bb90ebb66c4cfb42c4a282a71109c92c74fb80d5b3e7427ef8",
+  "block_id": "c8b690f09e37412fb155b59b51d6a212",
+  "bounded_read_limits": {
+    "nba_collector_sources": "64 KiB connector limit on all 11 single-line envelopes",
+    "nba_grade_envelope": "64 KiB connector limit on its single line",
+    "nhl_grader_source_envelopes": "File not found on each of the three original reference paths",
+    "unreadable_seal_bodies": [
+      "2026-12-02:NBA:slate",
+      "2026-12-02:NHL:2026020447"
+    ]
+  },
+  "nba_collector": {
+    "401910076": {
+      "observed_at": "2026-12-03T11:02:51.231514+00:00",
+      "ref": "7cea340af0db4778f07f8bcb1381435068525a96e101dd7a4c30cf0b931bf633",
+      "sha256": "a3aac2564deadea116d40749c5255afb8dfe30ebbc1c4036fa44009235228808",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910076"
+    },
+    "401910077": {
+      "observed_at": "2026-12-03T11:02:54.060808+00:00",
+      "ref": "a22b3be7a3a9852520a9f6da8c153e4a17678d170e51df4e94b46d3f814656ef",
+      "sha256": "e3fce8671f4063198e37c7bc5ac1a4038f4516b8c2f755f7be3c28a170086f36",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910077"
+    },
+    "401910078": {
+      "observed_at": "2026-12-03T11:02:56.269000+00:00",
+      "ref": "37bf3d890824f9ac200789552fcdff9d1cf3bbf702e9f7b9778250c07765081e",
+      "sha256": "1d37a4bd2ef79191f0e1cd50c90998aaa1fc622fbde5f7eeb6866d72c7fcf4ed",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910078"
+    },
+    "401910079": {
+      "observed_at": "2026-12-03T11:02:57.994087+00:00",
+      "ref": "a834ac534869c3679850ed1e375893defe03a3317cac9dbfbe65e143d36eaab7",
+      "sha256": "284f52259008464a07db49a8bcfb63ee069226a6477a375ffdf386d61d3bbace",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910079"
+    },
+    "401910080": {
+      "observed_at": "2026-12-03T11:02:59.856385+00:00",
+      "ref": "72c35d9969c33d00e4e64d7608c96aa18624b26705015c323f8bab96079fb053",
+      "sha256": "a57e90df41cf4dfe8f21d6302b5ad95be9bba34bcfb5e5f0a081af2edb9bb236",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910080"
+    },
+    "401910081": {
+      "observed_at": "2026-12-03T11:03:01.617663+00:00",
+      "ref": "672ba4f4070b1a5ddf083389a7165f2b21f2d6553f1d3fd0899cbc2e49141f82",
+      "sha256": "44635656dbd36a08b23ddf0e0ca15ff769dad6406b22125f0fed1906509c7bc3",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+    },
+    "401910082": {
+      "observed_at": "2026-12-03T11:03:03.263001+00:00",
+      "ref": "668b7d1c250f4ea23147d17aef065ee75795834f4086ae0918ac9a54dee20f18",
+      "sha256": "2ec428718988973e85df1695931c47e890e83e15ad1482e3a81a6ebd65bc03e9",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910082"
+    },
+    "401910083": {
+      "observed_at": "2026-12-03T11:03:08.347465+00:00",
+      "ref": "b9dcfca271a58d601eef85c7b5972ae3eea67fecedf21b51332319ceb53ff38c",
+      "sha256": "00678f5f9e6b9c26c700e1aa35583ee4ff8d90b16c4fbc8ea4370490c7f874d9",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910083"
+    },
+    "401910084": {
+      "observed_at": "2026-12-03T11:03:10.130496+00:00",
+      "ref": "d0797c5520aa3f8121ffcc2910911a46b967b4c402d6f1b8c6bfa7b11e84e8cf",
+      "sha256": "26faca331cd60f37faab86ed5218cb363cc526fea8077575b281485e19c9b5d8",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910084"
+    },
+    "401910085": {
+      "observed_at": "2026-12-03T11:03:04.929669+00:00",
+      "ref": "db77289603aea44bec20776af432ceb1102ad161012eb6d88a6e3e7bd30b6fd3",
+      "sha256": "7b32bd7542e73991e901598950b30d659ecfa9b61b331cb142f5a5f07d44b43a",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910085"
+    },
+    "401910088": {
+      "observed_at": "2026-12-03T11:03:06.663461+00:00",
+      "ref": "639a86aec2a523ed4c0b2ad945b3ea1255309eb5a29bf11a1a1a3ffc9884aeb9",
+      "sha256": "fe7dd5b55e35c44933ebc1324537c81fc57e67d0b5642f65a6b616b2ba18f73f",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910088"
+    }
+  },
+  "nhl": {
+    "2026020445": {
+      "collector_source": {
+        "observed_at": "2026-12-03T11:02:51.222086+00:00",
+        "ref": "73aebb42cd2d9b7b2f8356cd4541f082666b32a6e98e8967808e8f7d75effb46",
+        "sha256": "a3ccc5ba9e0a325107d2057ad031554293806190eb1044443354c0c66560ac98",
+        "url": "https://api-web.nhle.com/v1/gamecenter/2026020445/boxscore"
+      },
+      "grade_body_sha256": "fdb2ad8f967a7f08e10af023a71f5096afcef80e161c07d7b3ed437bb9fbe552",
+      "grade_source_reference_only": {
+        "observed_at": "2026-12-03T11:04:05.638530+00:00",
+        "ref": "5dace20acd5e50e3f7cb35f553a7a76647906fccc199f17e81f406b7ead9866a",
+        "sha256": "a3ccc5ba9e0a325107d2057ad031554293806190eb1044443354c0c66560ac98",
+        "url": "https://api-web.nhle.com/v1/gamecenter/2026020445/boxscore"
+      },
+      "inner_grade_sha256": "cc4a09ce60570252ba5f4e252e8f92f9b7c149d531dec9595d4afd6e9960d99b",
+      "score_replay": {
+        "finite_log_loss_rows": 21,
+        "mean_crps": 0.601153846154,
+        "mean_finite_log_loss": 1.000521329019,
+        "no_explicit_played_stat": 4,
+        "outside_support": 5,
+        "scores_verified": 26
+      },
+      "seal_sha256": "2eb87d5112a5d5607604b9dda5ee27c4e64ef3317eed1b5bd603ed662fe4cb36",
+      "verified_actual_status_counts": {
+        "NO_EXPLICIT_PLAYED_STAT": 4,
+        "SCORED": 26
+      }
+    },
+    "2026020446": {
+      "collector_source": {
+        "observed_at": "2026-12-03T11:02:53.855018+00:00",
+        "ref": "6ac18177a0deba97339cbbf1f3c5fc6b6a92f554155f79fa9e433c8dc0b7139b",
+        "sha256": "d79977a329eb1862e79f835ab90a4f08a63223d172c6ae8c9a53c78db0cb253f",
+        "url": "https://api-web.nhle.com/v1/gamecenter/2026020446/boxscore"
+      },
+      "grade_body_sha256": "613830871c5fcbc596b5e141d72a6c40ecd8736735ce5c7c977ef46fc53d5b15",
+      "grade_source_reference_only": {
+        "observed_at": "2026-12-03T11:04:07.781977+00:00",
+        "ref": "06b50d3403428db8f6994458b4ae388db84c3bb6527a4478f04c13aa8ff53e1b",
+        "sha256": "d79977a329eb1862e79f835ab90a4f08a63223d172c6ae8c9a53c78db0cb253f",
+        "url": "https://api-web.nhle.com/v1/gamecenter/2026020446/boxscore"
+      },
+      "inner_grade_sha256": "21e85c4df03952a303436a3544b89f5484d59cd2eac08947dc48ad0540584810",
+      "score_replay": {
+        "finite_log_loss_rows": 23,
+        "mean_crps": 0.678212962963,
+        "mean_finite_log_loss": 1.08980865176,
+        "no_explicit_played_stat": 2,
+        "outside_support": 7,
+        "scores_verified": 30
+      },
+      "seal_sha256": "d2cd98bbebdf85feae17d2aada15f0cc9f687055e5db298598daa8609e039712",
+      "verified_actual_status_counts": {
+        "NO_EXPLICIT_PLAYED_STAT": 2,
+        "SCORED": 30
+      }
+    },
+    "2026020447": {
+      "collector_source": {
+        "observed_at": "2026-12-03T11:02:56.022003+00:00",
+        "ref": "e9f5ad5fc3838f736d85466fe265cd5083ca905e331e849f1ea7e599ce131da3",
+        "sha256": "8902015e13674b1229eb7c807dbac635b19eac0f7957a9201c6985f29ef6db1f",
+        "url": "https://api-web.nhle.com/v1/gamecenter/2026020447/boxscore"
+      },
+      "grade_body_sha256": "778b858eb373bf923b356f26a6efd2d5adc41887a60fa1bd2a762686e1d4cf14",
+      "grade_source_reference_only": {
+        "observed_at": "2026-12-03T11:04:10.015605+00:00",
+        "ref": "d4c5e227ef7aa2ba33c170de9381dd83d630bfd18e1f83ab70d087eded6ab143",
+        "sha256": "8902015e13674b1229eb7c807dbac635b19eac0f7957a9201c6985f29ef6db1f",
+        "url": "https://api-web.nhle.com/v1/gamecenter/2026020447/boxscore"
+      },
+      "inner_grade_sha256": "a797f299de2302d95e2cb718da92c05a61d639277b14e6fe83723202dbcf79e6",
+      "score_replay": null,
+      "seal_sha256": "78970c9de26d92a0b9df8f844349eb7c1a1ecddd9f1400f00094048b63f51688",
+      "verified_actual_status_counts": {
+        "NO_EXPLICIT_PLAYED_STAT": 3,
+        "SCORED": 33
+      }
+    }
+  },
+  "run": {
+    "completedAt": "2026-12-03T11:04:11.492Z",
+    "createdAt": "2026-12-03T11:02:29.854Z",
+    "notebookId": "1d5e062bd3a64a8db441069f971a046d",
+    "runId": "bd9c63c3-e015-4faa-b393-ec0780fa92ca",
+    "status": "success"
+  },
+  "run_archive_counts": [
+    {
+      "day": "2026-12-02",
+      "final": 11,
+      "sport": "NBA"
+    },
+    {
+      "day": "2026-12-02",
+      "final": 3,
+      "sport": "NHL"
+    },
+    {
+      "day": "2026-12-02",
+      "sport": "NFL"
+    }
+  ],
+  "run_grade_summary": {
+    "2026-12-02:NBA:slate": {
+      "events": {
+        "401910076": "FINAL",
+        "401910077": "FINAL",
+        "401910078": "FINAL",
+        "401910079": "FINAL",
+        "401910080": "FINAL",
+        "401910081": "FINAL",
+        "401910082": "FINAL",
+        "401910083": "FINAL",
+        "401910084": "FINAL",
+        "401910085": "FINAL",
+        "401910088": "FINAL"
+      },
+      "report_sha256": "e272fcd2ef0e64a68a998c85a24967dfdf7b14dd64466d1b5a1558eebf6112a5",
+      "rows": {
+        "NO_EXPLICIT_PLAYED_STAT": 96,
+        "SCORED": 656
+      },
+      "status": "GRADED"
+    },
+    "2026-12-02:NHL:2026020445": {
+      "events": {
+        "2026020445": "FINAL"
+      },
+      "report_sha256": "fdb2ad8f967a7f08e10af023a71f5096afcef80e161c07d7b3ed437bb9fbe552",
+      "rows": {
+        "NO_EXPLICIT_PLAYED_STAT": 4,
+        "SCORED": 26
+      },
+      "status": "GRADED"
+    },
+    "2026-12-02:NHL:2026020446": {
+      "events": {
+        "2026020446": "FINAL"
+      },
+      "report_sha256": "613830871c5fcbc596b5e141d72a6c40ecd8736735ce5c7c977ef46fc53d5b15",
+      "rows": {
+        "NO_EXPLICIT_PLAYED_STAT": 2,
+        "SCORED": 30
+      },
+      "status": "GRADED"
+    },
+    "2026-12-02:NHL:2026020447": {
+      "events": {
+        "2026020447": "FINAL"
+      },
+      "report_sha256": "778b858eb373bf923b356f26a6efd2d5adc41887a60fa1bd2a762686e1d4cf14",
+      "rows": {
+        "NO_EXPLICIT_PLAYED_STAT": 3,
+        "SCORED": 33
+      },
+      "status": "GRADED"
+    }
+  },
+  "stdout_sha256": "b5ea8e481007f4263c55bb694b8b9c784cf8976ed10c5d32916a9bb0232a9f0b"
+}

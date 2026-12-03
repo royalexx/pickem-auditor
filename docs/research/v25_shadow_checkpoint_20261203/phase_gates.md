@@ -41,3 +41,11 @@ This is a cross-sport evidence ledger for the isolated December 3 research branc
 ## Shared P1.5-06 engineering checkpoint
 
 The fixed-horizon planning CLI is fixture-tested for NBA, NHL and NFL designs. Equal Bonferroni, unequal game size sensitivity and named accrual assumptions are implemented at `db79183a6ccc7b28088f2af92b5bc9afbfea957c`. Measured accrual and dependence remain unknown. No sport's Phase 1.5, P6-07 or prospective release gate advances from these scenarios. [Design and test receipt](tier_power_plan.md)
+
+## December 3 morning readback
+
+- **NBA P0R-05/08 and P1-03 remain PARTIAL.** The original Dec 2 cohort reports 656 scored and 96 without explicit played stat from 11 FINALs. All 11 normalized collector receipts are readable. NBA grade, seal and original raw collector bytes are above the connector limit.
+- **NHL P0R-05/08 and P1-03 remain PARTIAL.** Three original grade envelopes match the run digests and the seal checks. The collector's original FINAL bytes match the grade-linked raw hashes. Replayed CRPS and log loss for 56 matched forecasts across two complete seals, with 12 outside support. The third seal remains oversized and the three grader source envelopes were unavailable at their embedded addresses.
+- **NFL prospective shadow proof remains BLOCKED.** The December 2 plan contains no eligible NFL event. The December 3 morning output's one NFL event belongs to the newly planned slate.
+
+[Morning readback, evidence boundaries and commands](dec02_morning.md)
