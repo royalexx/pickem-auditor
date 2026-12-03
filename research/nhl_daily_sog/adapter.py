@@ -8,7 +8,8 @@ from statistics import mean
 import numpy as np
 from scipy.stats import nbinom
 
-from scripts.v25_deadline_hosted import name
+from scripts.deepnote_diagnostic_report import EvidenceError
+from scripts.v25_deadline_hosted import get_valid, name
 from v2 import freeze_pipeline as core
 
 SOG = "shots on goal"
@@ -26,11 +27,12 @@ def key_for(event, row):
     return event, row["player"], row["team"], row["stat"]
 
 
-def freeze(seal, observed):
+def freeze(seal, observed, models):
     plan = seal["plan"]
-    if (plan["sport"] != "NHL" or seal["deadline_missed"] or not seal["shadow_only"]
+    if (plan["sport"] != "NHL" or seal["deadline_missed"] is not False or seal["shadow_only"] is not True
             or core.digest(plan) != seal["plan_sha256"]
-            or not core.instant(seal["sealed_at"]) <= observed < core.instant(plan["deadline"])):
+            or not core.instant(plan["seal_at"]) <= core.instant(seal["sealed_at"])
+            <= observed < core.instant(plan["deadline"])):
         raise ValueError("NHL shadow forecast cannot be frozen at this origin")
     schema = forecast_schema()
     config = core.digest(schema)
@@ -38,7 +40,19 @@ def freeze(seal, observed):
     pairs = []
     seen = set()
     for event in plan["events"]:
-        packet = seal["events"][event["id"]]["result"]
+        stage = seal["events"][event["id"]]
+        packet = stage["result"]
+        if packet["rows"]:
+            ref = packet["model_sha256"]
+            model = models[ref]
+            if (model["model"] != core.MODEL or core.digest(model) != ref
+                    or stage["plan_sha256"] != seal["plan_sha256"]
+                    or not core.instant(plan["opens_at"]) <= core.instant(stage["at"])
+                    < min(core.instant(plan["stop_at"]), core.instant(event["start"]))):
+                raise ValueError("Empirical model or stage does not match the frozen origin")
+            # Reapply the hosted bounds for preparation, history clocks, team and target-event exclusion.
+            if core.forecast(event, plan, model) != packet["rows"]:
+                raise ValueError("Empirical rows differ from the origin-bounded forecast")
         for row in packet["rows"]:
             ident = key_for(event["id"],row)
             if ident in seen:
@@ -102,6 +116,8 @@ def compare(sidecar, grade):
         raise ValueError("Official morning grade does not bind the frozen empirical seal")
     scored = {}
     for event,item in grade["events"].items():
+        if item["status"] != "FINAL":
+            continue
         for row in item["rows"]:
             ident = key_for(event,row)
             if ident in scored:
@@ -150,10 +166,17 @@ def freeze_archive(archive, plan):
     checked = archive.get(f"seals/{key}.check.json")
     deadline = core.instant(plan["deadline"])
     at = archive.clock()
-    if (not seal or not checked or not checked["on_time"] or at >= deadline
-            or checked["sha256"] != core.digest(seal) or seal["plan"] != plan):
-        return "NO_ON_TIME_EMPIRICAL_SEAL"
-    sidecar = freeze(seal, at)
+    try:
+        if (not seal or not checked or checked["on_time"] is not True
+                or checked["sha256"] != core.digest(seal) or seal["plan"] != plan
+                or not core.instant(seal["sealed_at"]) <= core.instant(checked["observed_at"]) <= at < deadline):
+            return "NO_ON_TIME_EMPIRICAL_SEAL"
+        refs = {stage["result"]["model_sha256"] for stage in seal["events"].values()
+                if stage["result"]["rows"]}
+        models = {ref: get_valid(archive, "models", ref) for ref in refs}
+        sidecar = freeze(seal, at, models)
+    except (EvidenceError, OSError, ValueError, TypeError, KeyError, AttributeError):
+        return "EMPIRICAL_ORIGIN_INVALID"
     ref = archive.put(prefix+".json",sidecar)
     readback = archive.get(prefix+".json")
     read_at = archive.clock()
