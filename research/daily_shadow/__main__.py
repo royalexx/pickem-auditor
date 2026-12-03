@@ -83,7 +83,7 @@ def day_plans(store, day):
     return plans, bundle["sports"].get("NHL", {}).get("status", "UNAVAILABLE")
 
 
-def guard_history(store, seal, plan):
+def guard_history(seal, plan):
     event, = plan["events"]
     require(set(seal["events"]) == {event["id"]}, "SEALED_EVENT_SET_MISMATCH")
     packet = seal["events"][event["id"]]
@@ -94,14 +94,6 @@ def guard_history(store, seal, plan):
     require(core.instant(plan["opens_at"]) <= worker < core.instant(plan["stop_at"])
             <= core.instant(seal["sealed_at"]), "WORKER_CLOCK_OUTSIDE_WINDOW")
     opens = core.instant(plan["opens_at"])
-    model_ref = packet["result"]["model_sha256"]
-    require(re.fullmatch(r"[0-9a-f]{64}", model_ref), "INVALID_EMPIRICAL_MODEL_REF")
-    model = store.get(f"models/{model_ref}.json")
-    require(model is not None and model["model"] == core.MODEL and core.digest(model) == model_ref,
-            "WRONG_EMPIRICAL_MODEL")
-    prepared = core.instant(model["prepared_at"])
-    require(opens - timedelta(days=2) <= prepared <= opens, "EMPIRICAL_MODEL_OUTSIDE_WINDOW")
-    require(core.forecast(event, plan, model) == rows, "EMPIRICAL_ROWS_DO_NOT_REPRODUCE")
     for row in rows:
         require(re.fullmatch(r"[0-9]+", row["player"]) and row["team"] in (event["home"], event["away"]),
                 "INVALID_CANDIDATE_IDENTITY")
@@ -113,7 +105,7 @@ def guard_history(store, seal, plan):
         for item in history:
             start, received = core.instant(item["start"]), core.instant(item["observed_at"])
             require(item["event"] != event["id"] and item["team"] == row["team"]
-                    and prepared - timedelta(days=60) <= start < received <= prepared
+                    and start < received <= opens
                     and start.astimezone(core.TORONTO).date().isoformat() < plan["day"]
                     and type(item["value"]) is int and item["value"] >= 0, "HISTORY_OUTSIDE_SCOPE")
         require(sorted(Counter(item["value"] for item in history).items())
@@ -135,7 +127,7 @@ def issue(store, plan):
             and core.instant(plan["seal_at"]) <= core.instant(seal["sealed_at"])
             <= core.instant(checked["observed_at"]) <= at < deadline
             < core.instant(plan["events"][0]["start"]), "NORMAL_READBACK_OUTSIDE_WINDOW")
-    guard_history(store, seal, plan)
+    guard_history(seal, plan)
     status = adapter.freeze_archive(store, plan)
     if status in {"FROZEN", "EXISTING_SIDECAR"}:
         sidecar = store.get(PREFIX + key + ".json")

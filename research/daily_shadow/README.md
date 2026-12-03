@@ -1,7 +1,7 @@
 # Detached daily shadow pool
 
 Preserves hosted baseline `4df20e5097b6671221f9030d4629478e5bbbc99d`.
-NHL model and scoring come from `1aa2b16ae5b0d4ee74fb0d0673df7f3e59b9aec0`;
+NHL model and scoring come from `c21423f8e622420b56508ce6f5ecf501db407bc6`;
 use the guarded coordinator entry point, not the raw adapter hooks.
 Default is disabled. The only active family with the explicit opt-in is NHL
 played-conditional SOG 80/20 versus the empirical law. NBA assists at
@@ -9,7 +9,7 @@ played-conditional SOG 80/20 versus the empirical law. NBA assists at
 regular-season export with archived scoreboard phase and explicit season IDs,
 which the sealed candidate rows omit. NFL and other NHL families stay disabled.
 
-After the separately approved canary, use a pinned checkout and private
+After independent QA and the separately approved canary, use a pinned checkout and private
 persistent pool outside the hosted archive. Keep ordinary tick and morning
 runner, its ZIP and hashes exactly as deployed. Use the already available
 archive read-only and invoke the attachment independently; do not make the

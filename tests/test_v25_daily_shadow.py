@@ -136,7 +136,7 @@ def test_blocked_shadow_keeps_primary_bytes_unchanged(tmp_path, ordinary, monkey
 
         monkeypatch.setattr(sidecar, "put", put_and_expire)
     status = daily.run(sidecar, DAY, "emit")["events"][EVENT["id"]]["status"]
-    assert status == {"late": "DEADLINE_PASSED",
+    assert status == {"late": "DEADLINE_PASSED", "wrong_model": "EMPIRICAL_ORIGIN_INVALID", "duplicate": "EMPIRICAL_ORIGIN_INVALID",
                       "expired_publication": "SIDECAR_MISSED_DEADLINE_OR_UNREADABLE"}.get(fault, "BLOCKED")
     assert snapshot(archive) == before
     assert not list(pool.rglob("*.ready.json"))
