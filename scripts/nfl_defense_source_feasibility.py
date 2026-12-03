@@ -34,8 +34,8 @@ def defensive_volume_proxy(row):
     return sum(values) if all(value >= 0 for value in values) else None
 
 
-def inspect(root):
-    schedule = list(games(root, 2025, first_season=2013))
+def inspect(root, *, defender_rows=None, seasons=range(2013, 2026)):
+    schedule = [g for g in games(root, max(seasons), first_season=min(seasons)) if g["season"] in seasons]
     events = defaultdict(list)
     for game in schedule:
         events[game["event_id"]].append(game["team_id"])
@@ -51,7 +51,7 @@ def inspect(root):
             crosswalk[player["pfr_id"]].add(player["gsis_id"])
             reverse[player["gsis_id"]].add(player["pfr_id"])
     years, sources = {}, {}
-    for year in range(2013, 2026):
+    for year in seasons:
         counters = years[year] = Counter()
         counters["scheduled_team_games"] = sum(g["season"] == year for g in schedule)
         snap_file = f"snap_counts_{year}.csv"
@@ -134,6 +134,10 @@ def inspect(root):
                 counters["credits_exceed_defensive_snaps"] += 1
                 continue
             observed.add(full_key)
+            if defender_rows is not None:
+                defender_rows.append({"game_id": game["event_id"], "team": game["team_id"],
+                                      "player_id": row["player_id"], "position": row["position"],
+                                      "player_defensive_snaps": snaps, "tackles_assists": count})
             observed_games.add(key(game))
             counters["explicit_zero_credits_positive_defense_snaps"] += count == 0
             proxy = proxies.get((game["event_id"], team_code(opponent)))
