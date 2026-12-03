@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.special import betainc
 
 from v2.nba_opportunity import MinuteLaw, MinutesModel, causal_features, position_group, role
 from .low_role_blend import beta_cdf_grid, scores
@@ -132,6 +133,15 @@ def freeze(root, model_path, output):
     return dict(ledger, forecast_sha256=digest.hexdigest(), state_sha256=chain, model_sha256=model_hash)
 
 
+def rounded_bin_mass(shapes, actual, components):
+    bounds = np.column_stack((np.maximum(0, actual - .5), actual + .5))
+    values = np.zeros_like(bounds)
+    for length, mass in components:
+        values += mass * betainc(shapes[:, 0, None], shapes[:, 1, None],
+                                np.minimum(bounds / length, 1.))
+    return values[:, 1] - values[:, 0]
+
+
 def score(root, artifact):
     rows, manifest = input_rows(root, "points", range(2017, 2027))
     actual = defaultdict(dict)
@@ -154,7 +164,8 @@ def score(root, artifact):
                 if shapes is not None and value is not None:
                     records.append((value, shapes, role_low[0]))
     components = MinuteLaw(24, 64, metadata["p"], metadata["q"]).ot_components()
-    totals = defaultdict(lambda: np.zeros(3))
+    totals = defaultdict(lambda: np.zeros(5))
+    expected_length = 48 + 5 * metadata["p"] / (1 - metadata["q"])
     for start in range(0, len(records), 512):
         part = records[start:start + 512]
         y = np.asarray([item[0] for item in part])
@@ -165,16 +176,25 @@ def score(root, artifact):
         blend[low] = (m0[low] + m2[low]) / 2
         widened = m2.copy()
         widened[low] = beta_cdf_grid(.75 * shapes[low, 2], components)
-        for name, cdf in zip(("M0", "M1", "M2", "rejected_blend", "fixed_dispersion"),
-                             (m0, m1, m2, blend, widened)):
-            stats = np.column_stack(scores(cdf, y))
+        p0, p1, p2 = [rounded_bin_mass(shapes[:, i], y, components) for i in range(3)]
+        blend_mass, widened_mass = p2.copy(), p2.copy()
+        blend_mass[low] = (p0[low] + p2[low]) / 2
+        widened_mass[low] = rounded_bin_mass(.75 * shapes[low, 2], y[low], components)
+        means = shapes[:, :, 0] / shapes.sum(axis=2) * expected_length
+        blend_mean = means[:, 2].copy()
+        blend_mean[low] = means[low][:, [0, 2]].mean(axis=1)
+        for name, cdf, mass, mean in zip(
+                ("M0", "M1", "M2", "rejected_blend", "fixed_dispersion"),
+                (m0, m1, m2, blend, widened), (p0, p1, p2, blend_mass, widened_mass),
+                (*means.T, blend_mean, means[:, 2])):
+            stats = np.column_stack((*scores(cdf, y), -np.log(np.maximum(mass, 1e-300)), mean - y))
             totals[name] += stats.sum(axis=0)
             totals[name + "_low"] += stats[low].sum(axis=0)
         ledger["low_role_matched"] += int(low.sum())
     ledger["matched"] = len(records)
     ledger["played_without_distribution"] = ledger["played_outcomes"] - len(records)
     return {"ledger": dict(ledger), "arms": {
-        name: dict(zip(("crps", "coverage90", "width90"),
+        name: dict(zip(("crps", "coverage90", "width90", "rounded_bin_log_loss", "signed_bias"),
                        (values / (ledger["low_role_matched"] if name.endswith("_low") else len(records))).tolist()))
         for name, values in totals.items()
     }}

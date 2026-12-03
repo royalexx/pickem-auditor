@@ -1,0 +1,62 @@
+{
+  "2014": {
+    "calendar_games": 1230,
+    "calendar_without_played_box": [
+      {
+        "game_date": "2013-11-27",
+        "game_id": "400489088"
+      }
+    ],
+    "explicit_dnp": 5800,
+    "outside_final_franchise_calendar": 2327,
+    "played_box_games": 1229,
+    "played_rows": 25433,
+    "unknown_or_nonpositive_minutes": 170
+  },
+  "2015": {
+    "calendar_games": 1230,
+    "calendar_without_played_box": [],
+    "explicit_dnp": 5443,
+    "outside_final_franchise_calendar": 2133,
+    "played_box_games": 1230,
+    "played_rows": 25829,
+    "unknown_or_nonpositive_minutes": 173
+  },
+  "2016": {
+    "calendar_games": 1230,
+    "calendar_without_played_box": [],
+    "explicit_dnp": 5361,
+    "outside_final_franchise_calendar": 2261,
+    "played_box_games": 1230,
+    "played_rows": 25977,
+    "unknown_or_nonpositive_minutes": 116
+  },
+  "2017": {
+    "calendar_games": 1230,
+    "calendar_without_played_box": [
+      {
+        "game_date": "2017-01-29",
+        "game_id": "400900132"
+      }
+    ],
+    "explicit_dnp": 5420,
+    "outside_final_franchise_calendar": 2072,
+    "played_box_games": 1229,
+    "played_rows": 26027,
+    "unknown_or_nonpositive_minutes": 112
+  },
+  "2018": {
+    "calendar_games": 1230,
+    "calendar_without_played_box": [
+      {
+        "game_date": "2017-12-31",
+        "game_id": "400975285"
+      }
+    ],
+    "explicit_dnp": 4874,
+    "outside_final_franchise_calendar": 2154,
+    "played_box_games": 1229,
+    "played_rows": 25981,
+    "unknown_or_nonpositive_minutes": 110
+  }
+}
