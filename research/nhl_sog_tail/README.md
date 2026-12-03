@@ -35,3 +35,18 @@ Use the existing normalized source archive under `reports/phase5_nhl_sog_histori
 ```sh
 python -m research.nhl_sog_tail.population "$SOURCE_DIR/observations.jsonl" "$SOURCE_DIR/schedule.jsonl"
 ```
+
+### Observed retrospective result
+
+The source cohort reproduced 17,723 legacy matched appearances across 2,705 games and 482 dates. The new same-input comparison scored 16,737 appearances across 2,553 games and 465 dates. Of the 21,569 original candidates, 1,222 failed legacy exposure bins, 14 failed legacy own-history minimum, 1,257 lacked five same-team observations after the bounded count window, and 2,339 otherwise eligible forecasts lacked an explicit played result.
+
+| Metric | Empirical | 90/10 mixture |
+| --- | ---: | ---: |
+| Mean CRPS | 0.785925 | 0.777934 |
+| Full-population mean log loss | Infinite | 1.971635 |
+| Infinite log losses | 2,933 | 0 |
+| Mean log loss on 13,804 common finite pairs | 1.350503 | 1.346376 |
+| Mean forecast P(SOG = 0), observed 24.2696% | 24.2819% | 24.5854% |
+| Mean forecast P(SOG ≥ 5), observed 5.2518% | 5.2683% | 5.3050% |
+
+Paired CRPS difference (mixture minus empirical) was −0.007991. The descriptive 95% whole-game bootstrap interval was [−0.008246, −0.007735] and the whole-date interval was [−0.008269, −0.007712]. Common-finite log loss difference was −0.004126, with game interval [−0.005015, −0.003217] and date interval [−0.005032, −0.003217]. Mean calibration errors grew slightly for both threshold events, especially zero. These development-exposed, within-sample exploratory intervals assume exchangeability of their resampled blocks. They do not account for serial dependence across blocks or establish future skill. No December 2 rows were used. The exact aggregate is in [population_result.json](population_result.json).

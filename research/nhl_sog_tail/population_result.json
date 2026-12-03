@@ -1,0 +1,78 @@
+{
+  "candidate_player_games": 21569,
+  "candidate_with_both_predictions": 19076,
+  "challenger": {
+    "calibration_predicted_minus_observed": {
+      "five_plus": 0.0005321248984735058,
+      "zero": 0.0031581022176632445
+    },
+    "infinite_log_loss_count": 0,
+    "mean_crps": 0.7779343726419519,
+    "mean_log_loss": 1.9716346270369092,
+    "mean_log_loss_common_finite_pairs": 1.3463763452820852,
+    "mean_probabilities": {
+      "five_plus": 0.05305049736665777,
+      "zero": 0.24585392584196866
+    }
+  },
+  "challenger_minus_empirical_crps": -0.007990518873675275,
+  "challenger_minus_empirical_log_loss_common_finite": -0.0041264467886460866,
+  "common_finite_log_loss_pairs": 13804,
+  "crps_cluster_95_percent": {
+    "date": [
+      -0.00826940479207752,
+      -0.007712244415844083
+    ],
+    "game": [
+      -0.008246003887400143,
+      -0.007734904527080954
+    ]
+  },
+  "empirical": {
+    "calibration_predicted_minus_observed": {
+      "five_plus": 0.00016473339649535762,
+      "zero": 0.00012283876327612298
+    },
+    "infinite_log_loss_count": 2933,
+    "mean_crps": 0.7859248915156272,
+    "mean_log_loss": "infinite",
+    "mean_log_loss_common_finite_pairs": 1.3505027920707313,
+    "mean_probabilities": {
+      "five_plus": 0.05268310586467962,
+      "zero": 0.24281866238758154
+    }
+  },
+  "exclusions": {
+    "forecast_without_explicit_played_actual": 2339,
+    "legacy_EXPOSURE_BIN_INVALID": 1222,
+    "legacy_THIN_OWN_HISTORY": 14,
+    "thin_same_team_played_history": 1257
+  },
+  "log_loss_common_finite_cluster_95_percent": {
+    "date": [
+      -0.005032179357329587,
+      -0.003217479374245517
+    ],
+    "game": [
+      -0.005015337761699415,
+      -0.003217251573124191
+    ]
+  },
+  "model": "nhl-sog-empirical-gamma-poisson-mixture-v1",
+  "observations_sha256": "d321e8f3af9d127589c6cbcb9e9477717ebd61eb062f30e587a7a9268468671a",
+  "observed_rates": {
+    "five_plus": 0.05251837246818426,
+    "zero": 0.24269582362430542
+  },
+  "original_phase5_matched_player_games_games_dates": [
+    17723,
+    2705,
+    482
+  ],
+  "paired_dates": 465,
+  "paired_games": 2553,
+  "paired_player_games": 16737,
+  "schedule_sha256": "d9139bffcdeea57a37068b364a58621e20fdd02833b47bb71a3fbdec64a9aa1e",
+  "source_rejects": {},
+  "status": "development_exposed_retrospective_event_time_proxy"
+}
