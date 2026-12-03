@@ -1,0 +1,707 @@
+{
+  "code_commit": "4a8f6891f381df442334ca551ce3fa0fa132ea89",
+  "evaluation_season_end_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "evidence": "retrospective_reconstructed_static_box_appearance_proxy",
+  "focused_tests_passed": 41,
+  "forecast": {
+    "forecast_sha256": "301153996af9ae68f7ae8f06390255638a7c45ccfab9def68f63a69b133aee4c",
+    "games_by_season": {
+      "2014": 1230,
+      "2015": 1230,
+      "2016": 1230,
+      "2017": 1230,
+      "2018": 1230,
+      "2019": 1230,
+      "2020": 1059,
+      "2021": 1080,
+      "2022": 1230,
+      "2023": 1230,
+      "2024": 1230,
+      "2025": 1230,
+      "2026": 1230
+    },
+    "source_exclusions": {
+      "2014": {},
+      "2015": {},
+      "2016": {},
+      "2017": {},
+      "2018": {},
+      "2019": {},
+      "2020": {
+        "postponed_calendar_rows": 3
+      },
+      "2021": {
+        "postponed_calendar_rows": 32
+      },
+      "2022": {
+        "postponed_calendar_rows": 11
+      },
+      "2023": {
+        "postponed_calendar_rows": 1
+      },
+      "2024": {
+        "postponed_calendar_rows": 2
+      },
+      "2025": {
+        "postponed_calendar_rows": 5
+      },
+      "2026": {
+        "postponed_calendar_rows": 4,
+        "unidentified_box_rows": 33
+      }
+    },
+    "state_sha256": "b3acc3c56c46b5ef1629d3d044b7405df81f440becb3f71a1815993921b583b8",
+    "terminal_coefficients_before_pending": [
+      0.0607705249239831,
+      0.10224187128241151,
+      -0.22974531127646156,
+      -0.3406978557008232,
+      0.03304599683783152,
+      -0.10630881456128768
+    ]
+  },
+  "initialization_season_end_years": [
+    2014,
+    2015,
+    2016
+  ],
+  "protocol_commit": "bd4663aa65f3487e68d829563bd711256654903d",
+  "score": {
+    "by_season": {
+      "2014": {
+        "calendar_games": 1230,
+        "candidate_box_on_other_team": 1,
+        "explicit_box_row_unknown": 159,
+        "games_without_box": 1,
+        "matched_dnp": 5458,
+        "matched_played": 24786,
+        "missing_candidate_box_row": 1762,
+        "named_candidates": 32166,
+        "outside_proxy_dnp": 342,
+        "outside_proxy_played": 647,
+        "outside_proxy_unknown": 11
+      },
+      "2015": {
+        "calendar_games": 1230,
+        "candidate_box_on_other_team": 4,
+        "explicit_box_row_unknown": 159,
+        "games_without_box": 0,
+        "matched_dnp": 5106,
+        "matched_played": 25043,
+        "missing_candidate_box_row": 2023,
+        "named_candidates": 32335,
+        "outside_proxy_dnp": 337,
+        "outside_proxy_played": 786,
+        "outside_proxy_unknown": 14
+      },
+      "2016": {
+        "calendar_games": 1230,
+        "candidate_box_on_other_team": 1,
+        "explicit_box_row_unknown": 101,
+        "games_without_box": 0,
+        "matched_dnp": 5009,
+        "matched_played": 25309,
+        "missing_candidate_box_row": 1924,
+        "named_candidates": 32344,
+        "outside_proxy_dnp": 352,
+        "outside_proxy_played": 668,
+        "outside_proxy_unknown": 15
+      },
+      "2017": {
+        "calendar_games": 1230,
+        "explicit_box_row_unknown": 93,
+        "games_without_box": 1,
+        "matched_dnp": 5100,
+        "matched_played": 25321,
+        "missing_candidate_box_row": 2212,
+        "named_candidates": 32726,
+        "outside_proxy_dnp": 320,
+        "outside_proxy_played": 706,
+        "outside_proxy_unknown": 19
+      },
+      "2018": {
+        "calendar_games": 1230,
+        "candidate_box_on_other_team": 1,
+        "explicit_box_row_unknown": 95,
+        "games_without_box": 1,
+        "matched_dnp": 4438,
+        "matched_played": 25160,
+        "missing_candidate_box_row": 3104,
+        "named_candidates": 32798,
+        "outside_proxy_dnp": 436,
+        "outside_proxy_played": 821,
+        "outside_proxy_unknown": 15
+      },
+      "2019": {
+        "calendar_games": 1230,
+        "candidate_box_on_other_team": 6,
+        "explicit_box_row_unknown": 78,
+        "games_without_box": 1,
+        "matched_dnp": 4290,
+        "matched_played": 25168,
+        "missing_candidate_box_row": 3215,
+        "named_candidates": 32757,
+        "outside_proxy_dnp": 410,
+        "outside_proxy_played": 848,
+        "outside_proxy_unknown": 24
+      },
+      "2020": {
+        "calendar_games": 1059,
+        "explicit_box_row_unknown": 71,
+        "games_without_box": 0,
+        "matched_dnp": 3687,
+        "matched_played": 21288,
+        "missing_candidate_box_row": 3002,
+        "named_candidates": 28048,
+        "outside_proxy_dnp": 460,
+        "outside_proxy_played": 1029,
+        "outside_proxy_unknown": 9
+      },
+      "2021": {
+        "calendar_games": 1080,
+        "candidate_box_on_other_team": 3,
+        "explicit_box_row_unknown": 79,
+        "games_without_box": 0,
+        "matched_dnp": 5446,
+        "matched_played": 22172,
+        "missing_candidate_box_row": 2645,
+        "named_candidates": 30345,
+        "outside_proxy_dnp": 384,
+        "outside_proxy_played": 797,
+        "outside_proxy_unknown": 6
+      },
+      "2022": {
+        "calendar_games": 1230,
+        "candidate_box_on_other_team": 6,
+        "explicit_box_row_unknown": 76,
+        "games_without_box": 0,
+        "matched_dnp": 4795,
+        "matched_played": 24769,
+        "missing_candidate_box_row": 4587,
+        "named_candidates": 34233,
+        "outside_proxy_dnp": 494,
+        "outside_proxy_played": 1186,
+        "outside_proxy_unknown": 10
+      },
+      "2023": {
+        "calendar_games": 1230,
+        "explicit_box_row_unknown": 73,
+        "games_without_box": 0,
+        "matched_dnp": 5180,
+        "matched_played": 24930,
+        "missing_candidate_box_row": 4018,
+        "named_candidates": 34201,
+        "outside_proxy_dnp": 473,
+        "outside_proxy_played": 888,
+        "outside_proxy_unknown": 7
+      },
+      "2024": {
+        "calendar_games": 1230,
+        "explicit_box_row_unknown": 131,
+        "games_without_box": 0,
+        "matched_dnp": 5394,
+        "matched_played": 25310,
+        "missing_candidate_box_row": 4539,
+        "named_candidates": 35374,
+        "outside_proxy_dnp": 608,
+        "outside_proxy_played": 973,
+        "outside_proxy_unknown": 84
+      },
+      "2025": {
+        "calendar_games": 1230,
+        "explicit_box_row_unknown": 112,
+        "games_without_box": 0,
+        "matched_dnp": 5672,
+        "matched_played": 25201,
+        "missing_candidate_box_row": 4453,
+        "named_candidates": 35438,
+        "outside_proxy_dnp": 537,
+        "outside_proxy_played": 1005,
+        "outside_proxy_unknown": 55
+      },
+      "2026": {
+        "calendar_games": 1230,
+        "explicit_box_row_unknown": 81,
+        "games_without_box": 0,
+        "matched_dnp": 5074,
+        "matched_played": 25537,
+        "missing_candidate_box_row": 4414,
+        "named_candidates": 35106,
+        "outside_proxy_dnp": 444,
+        "outside_proxy_played": 1010,
+        "outside_proxy_unknown": 12
+      }
+    },
+    "decade": {
+      "all": {
+        "baseline_mean": 0.8313523177405524,
+        "brier": {
+          "baseline": 0.10051106847480414,
+          "challenger": 0.09923767084950803,
+          "date_block_ci95": [
+            -0.0013807905828752997,
+            -0.0011655117249254276
+          ],
+          "difference": -0.0012733976252960958
+        },
+        "challenger_mean": 0.831433828454157,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.32157972968546455,
+          "challenger": 0.31852509332249157,
+          "date_block_ci95": [
+            -0.003312136020754199,
+            -0.002797201043611407
+          ],
+          "difference": -0.0030546363629729897
+        },
+        "played_rate": 0.8330362124573031,
+        "rows": 293932
+      },
+      "role_high": {
+        "baseline_mean": 0.9629958193794317,
+        "brier": {
+          "baseline": 0.03233902329277492,
+          "challenger": 0.03146155901396348,
+          "date_block_ci95": [
+            -0.0009427638485623479,
+            -0.0008132081814740317
+          ],
+          "difference": -0.0008774642788114369
+        },
+        "challenger_mean": 0.9646747149871922,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.13810275101841424,
+          "challenger": 0.13573264164314666,
+          "date_block_ci95": [
+            -0.002563157874582908,
+            -0.0021768913579457254
+          ],
+          "difference": -0.0023701093752676134
+        },
+        "played_rate": 0.9623683461428978,
+        "rows": 87825
+      },
+      "role_low": {
+        "baseline_mean": 0.5859865694033417,
+        "brier": {
+          "baseline": 0.21854052594531778,
+          "challenger": 0.2177456751379296,
+          "date_block_ci95": [
+            -0.0011150051262553866,
+            -0.000428680257021049
+          ],
+          "difference": -0.000794850807388181
+        },
+        "challenger_mean": 0.5815290398041053,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.6251650640870827,
+          "challenger": 0.623971480672031,
+          "date_block_ci95": [
+            -0.0019277692540236896,
+            -0.00034336227702229204
+          ],
+          "difference": -0.0011935834150516873
+        },
+        "played_rate": 0.587520279862097,
+        "rows": 78896
+      },
+      "role_mid": {
+        "baseline_mean": 0.9043083319859831,
+        "brier": {
+          "baseline": 0.07095242042512173,
+          "challenger": 0.06881025618302586,
+          "date_block_ci95": [
+            -0.002240000393999259,
+            -0.0020488924991118743
+          ],
+          "difference": -0.0021421642420958492
+        },
+        "challenger_mean": 0.9069594814983845,
+        "dates": 1581,
+        "log_loss": {
+          "baseline": 0.2514250110681644,
+          "challenger": 0.24584839602284644,
+          "date_block_ci95": [
+            -0.005839235252107447,
+            -0.005322448625341926
+          ],
+          "difference": -0.00557661504531791
+        },
+        "played_rate": 0.9052519460550341,
+        "rows": 124868
+      },
+      "role_unknown": {
+        "baseline_mean": 0.27092293770621645,
+        "brier": {
+          "baseline": 0.256758211533196,
+          "challenger": 0.27082961715411136,
+          "date_block_ci95": [
+            0.011766367632144791,
+            0.016515085634845286
+          ],
+          "difference": 0.014071405620915413
+        },
+        "challenger_mean": 0.22702499415800476,
+        "dates": 844,
+        "log_loss": {
+          "baseline": 0.715210336936278,
+          "challenger": 0.7582360326401516,
+          "date_block_ci95": [
+            0.03600067345850052,
+            0.050421373122164014
+          ],
+          "difference": 0.04302569570387371
+        },
+        "played_rate": 0.40375586854460094,
+        "rows": 2343
+      },
+      "team_b2b": {
+        "baseline_mean": 0.8267292048926808,
+        "brier": {
+          "baseline": 0.10951551156719411,
+          "challenger": 0.10868275119484924,
+          "date_block_ci95": [
+            -0.0010688579671578268,
+            -0.0005821061513956082
+          ],
+          "difference": -0.0008327603723448693
+        },
+        "challenger_mean": 0.829286871609122,
+        "dates": 1255,
+        "log_loss": {
+          "baseline": 0.35597861989843355,
+          "challenger": 0.3548832152949393,
+          "date_block_ci95": [
+            -0.0017185205658696422,
+            -0.00047224907698307524
+          ],
+          "difference": -0.001095404603494263
+        },
+        "played_rate": 0.8359521462669837,
+        "rows": 51741
+      },
+      "team_other_rest": {
+        "baseline_mean": 0.8323399864890266,
+        "brier": {
+          "baseline": 0.09858738472915152,
+          "challenger": 0.0972198506078463,
+          "date_block_ci95": [
+            -0.0014888471024213459,
+            -0.0012463812683419673
+          ],
+          "difference": -0.001367534121305235
+        },
+        "challenger_mean": 0.8318924982400656,
+        "dates": 1579,
+        "log_loss": {
+          "baseline": 0.3142308481064247,
+          "challenger": 0.31075764701368397,
+          "date_block_ci95": [
+            -0.0037747629928278604,
+            -0.003196120839958422
+          ],
+          "difference": -0.003473201092740771
+        },
+        "played_rate": 0.8324132606083628,
+        "rows": 242191
+      }
+    },
+    "forecast_sha256": "301153996af9ae68f7ae8f06390255638a7c45ccfab9def68f63a69b133aee4c",
+    "source_exclusions": {
+      "2014": {},
+      "2015": {},
+      "2016": {},
+      "2017": {},
+      "2018": {},
+      "2019": {},
+      "2020": {
+        "postponed_calendar_rows": 3
+      },
+      "2021": {
+        "postponed_calendar_rows": 32
+      },
+      "2022": {
+        "postponed_calendar_rows": 11
+      },
+      "2023": {
+        "postponed_calendar_rows": 1
+      },
+      "2024": {
+        "postponed_calendar_rows": 2
+      },
+      "2025": {
+        "postponed_calendar_rows": 5
+      },
+      "2026": {
+        "postponed_calendar_rows": 4,
+        "unidentified_box_rows": 33
+      }
+    },
+    "test_season_scores": {
+      "2017": {
+        "baseline_mean": 0.8319389932910743,
+        "brier": {
+          "baseline": 0.10119639488541633,
+          "challenger": 0.09965616237447752,
+          "date_block_ci95": [
+            -0.0018732552027413462,
+            -0.0011832505679209575
+          ],
+          "difference": -0.0015402325109388
+        },
+        "challenger_mean": 0.8297399942863716,
+        "dates": 160,
+        "log_loss": {
+          "baseline": 0.3285771813009367,
+          "challenger": 0.32477602518115045,
+          "date_block_ci95": [
+            -0.004602024536737178,
+            -0.002993394254966752
+          ],
+          "difference": -0.0038011561197862044
+        },
+        "played_rate": 0.8323526511291542,
+        "rows": 30421
+      },
+      "2018": {
+        "baseline_mean": 0.8426378965610113,
+        "brier": {
+          "baseline": 0.09062635475042621,
+          "challenger": 0.08922088004347521,
+          "date_block_ci95": [
+            -0.0017202438416262374,
+            -0.00110678782388239
+          ],
+          "difference": -0.0014054747069509974
+        },
+        "challenger_mean": 0.845279347659623,
+        "dates": 165,
+        "log_loss": {
+          "baseline": 0.29529533714171896,
+          "challenger": 0.2917916428876196,
+          "date_block_ci95": [
+            -0.004280551504273908,
+            -0.00273839609929406
+          ],
+          "difference": -0.003503694254099439
+        },
+        "played_rate": 0.8500574363132644,
+        "rows": 29598
+      },
+      "2019": {
+        "baseline_mean": 0.8481224604561166,
+        "brier": {
+          "baseline": 0.09066269383624707,
+          "challenger": 0.08956701148159635,
+          "date_block_ci95": [
+            -0.0013712983984598304,
+            -0.0008406294271114068
+          ],
+          "difference": -0.0010956823546507091
+        },
+        "challenger_mean": 0.8533006524425882,
+        "dates": 166,
+        "log_loss": {
+          "baseline": 0.29275687460358796,
+          "challenger": 0.2899711505024958,
+          "date_block_ci95": [
+            -0.003539914232453568,
+            -0.0021401253869658336
+          ],
+          "difference": -0.0027857241010922065
+        },
+        "played_rate": 0.8543689320388349,
+        "rows": 29458
+      },
+      "2020": {
+        "baseline_mean": 0.8470110133811269,
+        "brier": {
+          "baseline": 0.09300681422090154,
+          "challenger": 0.09138302524244599,
+          "date_block_ci95": [
+            -0.001933039935706925,
+            -0.0012945477223894233
+          ],
+          "difference": -0.0016237889784555478
+        },
+        "challenger_mean": 0.8517362530807874,
+        "dates": 146,
+        "log_loss": {
+          "baseline": 0.29981425539811263,
+          "challenger": 0.29586474061781837,
+          "date_block_ci95": [
+            -0.004748921607133082,
+            -0.003171169263582718
+          ],
+          "difference": -0.0039495147802942445
+        },
+        "played_rate": 0.8523723723723724,
+        "rows": 24975
+      },
+      "2021": {
+        "baseline_mean": 0.8108983929130562,
+        "brier": {
+          "baseline": 0.11470600957687253,
+          "challenger": 0.11324274308921888,
+          "date_block_ci95": [
+            -0.0018579568789691455,
+            -0.0010294395634690143
+          ],
+          "difference": -0.0014632664876536544
+        },
+        "challenger_mean": 0.8094786915341388,
+        "dates": 138,
+        "log_loss": {
+          "baseline": 0.36330763796506055,
+          "challenger": 0.3600310248748675,
+          "date_block_ci95": [
+            -0.0042806350226834875,
+            -0.002214999501708298
+          ],
+          "difference": -0.003276613090193036
+        },
+        "played_rate": 0.8028097617495836,
+        "rows": 27618
+      },
+      "2022": {
+        "baseline_mean": 0.8368295476320928,
+        "brier": {
+          "baseline": 0.09994391225096524,
+          "challenger": 0.09891503126014764,
+          "date_block_ci95": [
+            -0.0013487659264874818,
+            -0.0007139898402366843
+          ],
+          "difference": -0.0010288809908176042
+        },
+        "challenger_mean": 0.836478338668415,
+        "dates": 163,
+        "log_loss": {
+          "baseline": 0.31804102717549704,
+          "challenger": 0.3156273754338125,
+          "date_block_ci95": [
+            -0.0031542216325895988,
+            -0.0016671231496200457
+          ],
+          "difference": -0.002413651741684548
+        },
+        "played_rate": 0.8378094980381545,
+        "rows": 29564
+      },
+      "2023": {
+        "baseline_mean": 0.8262024195690655,
+        "brier": {
+          "baseline": 0.09966257912556897,
+          "challenger": 0.09871677201516899,
+          "date_block_ci95": [
+            -0.0012716387671048192,
+            -0.0006096704196153329
+          ],
+          "difference": -0.0009458071103999792
+        },
+        "challenger_mean": 0.8247572987913896,
+        "dates": 162,
+        "log_loss": {
+          "baseline": 0.3164390468132202,
+          "challenger": 0.3142039557857546,
+          "date_block_ci95": [
+            -0.003015190301491982,
+            -0.0014481225917814193
+          ],
+          "difference": -0.002235091027465559
+        },
+        "played_rate": 0.8279641315177682,
+        "rows": 30110
+      },
+      "2024": {
+        "baseline_mean": 0.8207565417399978,
+        "brier": {
+          "baseline": 0.10258841786701832,
+          "challenger": 0.10182251954810367,
+          "date_block_ci95": [
+            -0.0010629891047338321,
+            -0.00046546448481832444
+          ],
+          "difference": -0.0007658983189146524
+        },
+        "challenger_mean": 0.8202381525161472,
+        "dates": 158,
+        "log_loss": {
+          "baseline": 0.323014588567564,
+          "challenger": 0.3211476135343676,
+          "date_block_ci95": [
+            -0.0026114673505424272,
+            -0.0011586534663252704
+          ],
+          "difference": -0.0018669750331963449
+        },
+        "played_rate": 0.8243225638353309,
+        "rows": 30704
+      },
+      "2025": {
+        "baseline_mean": 0.8192433885175645,
+        "brier": {
+          "baseline": 0.10945526279901761,
+          "challenger": 0.10795790060145487,
+          "date_block_ci95": [
+            -0.0018513212216403204,
+            -0.001131266619696799
+          ],
+          "difference": -0.0014973621975627577
+        },
+        "challenger_mean": 0.814828612638114,
+        "dates": 161,
+        "log_loss": {
+          "baseline": 0.34723319818492265,
+          "challenger": 0.3436900543741642,
+          "date_block_ci95": [
+            -0.00441305127514399,
+            -0.002705105551193923
+          ],
+          "difference": -0.003543143810758431
+        },
+        "played_rate": 0.8162795970589188,
+        "rows": 30873
+      },
+      "2026": {
+        "baseline_mean": 0.8320133277353021,
+        "brier": {
+          "baseline": 0.1024585416906699,
+          "challenger": 0.10102264844985138,
+          "date_block_ci95": [
+            -0.0017756802170424688,
+            -0.0011070990353437837
+          ],
+          "difference": -0.0014358932408185018
+        },
+        "challenger_mean": 0.8316030074156923,
+        "dates": 162,
+        "log_loss": {
+          "baseline": 0.329049584037376,
+          "challenger": 0.3257188630926569,
+          "date_block_ci95": [
+            -0.004129652862300952,
+            -0.0025408093259391405
+          ],
+          "difference": -0.003330720944719074
+        },
+        "played_rate": 0.8342425925320963,
+        "rows": 30611
+      }
+    }
+  }
+}

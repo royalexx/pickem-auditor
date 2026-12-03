@@ -12,3 +12,24 @@ This is an offline probability of appearing in the game within a recent-team can
 - Replay: initialization 2013–14 through 2015–16, then score 2016–17 through 2025–26 while continuing the same updates. Every Toronto-date slate freezes before any of its results can enter model state. A historical box becomes eligible at the second subsequent Toronto midnight, a reconstructed clock. No unknown row updates either model. Use no target minutes, starter status, team assignment from the target box, injury label or sportsbook line as a predictor.
 
 The primary comparison is paired Brier on candidates with explicit outcome labels. Also report paired log loss, observed played frequency, forecast mean, fixed B2B slice, matched-label and proxy coverage, and descriptive 95% date-block resampling with 1,000 draws and fixed seed 20261203. The result is a retrospective study of an appearance proxy, with label selection tied to the published box. It cannot measure true roster-wide participation or pregame market confidence.
+
+## Held-out chronology within the reconstructed archive
+
+The previously pinned earliest assets have the same hashes in the expanded manifest. The full appearance run covers 3,690 initialization games and 11,979 test games. The appearance calendar retains three test games without a player box as unknown-outcome forecasts. The static source contained 33 box rows with no player ID, all in 2025–26. They remain quarantined and never carry a player label.
+
+| Test cohort | Matched played/DNP rows | Baseline → challenger Brier | Baseline → challenger log loss |
+| --- | ---: | ---: | ---: |
+| All | 293,932 | 0.10051 → 0.09924 | 0.32158 → 0.31853 |
+| Team back-to-back | 51,741 | 0.10952 → 0.10868 | 0.35598 → 0.35488 |
+| No prior positive club minutes | 2,343 | 0.25676 → 0.27083 | 0.71521 → 0.75824 |
+
+The overall paired 95% date-block interval for the Brier change was −0.001381 to −0.001166 across 1,581 dates. Brier improved in each test season. The no-prior-minutes cohort deteriorated: its observed play rate was 40.38%, compared with 27.09% mean baseline probability and 22.70% mean challenger probability. The fixed challenger therefore remains a research diagnostic, with no post-scoring change to the unknown-role policy.
+
+The candidate proxy named 331,026 test appearances. Explicit outcomes matched 88.79% (244,856 played and 49,076 DNP). Among the remaining candidates, 36,189 had no box row on either team, 889 had a same-team row with unknown participation, and 16 were listed only on the other team. The proxy covered 95.51% of archived explicit player/team labels. The 13,829 explicit labels outside it included 9,263 played rows and 4,566 DNPs. The labels describe reporting in the static box, and the denominator omits people outside both the proxy and the published player box. Resampling dates gives a descriptive uncertainty interval under this archive, with no guarantee about roster-wide performance.
+
+```bash
+python -m research.nba_ws2.appearance_replay forecast STATIC_ROOT research/nba_ws2/APPEARANCE_STATIC_MANIFEST.json PRIVATE_FORECAST.gz
+python -m research.nba_ws2.appearance_replay score STATIC_ROOT research/nba_ws2/APPEARANCE_STATIC_MANIFEST.json PRIVATE_FORECAST.gz --forecast-sha256 VERIFIED_HASH
+```
+
+Forty-one focused NBA tests passed. The scorer re-read the forecast SHA-256 before joining outcomes. The raw CSVs and forecast stream remain private. [Full scores, exclusions and hashes](APPEARANCE_REPLAY_RESULTS.json)
