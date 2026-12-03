@@ -1,0 +1,299 @@
+{
+  "coverage": {
+    "forecasts": 59955,
+    "games_without_two_verified_starters": 86,
+    "invalid_starter_count_or_exposure": 86,
+    "paired_starts": 23113,
+    "starter_without_forecast": 1279
+  },
+  "deltas": {
+    "joint": {
+      "log_loss": {
+        "date_95": [
+          0.0039478384958155635,
+          0.009977603533042743
+        ],
+        "game_95": [
+          0.0041677349821766,
+          0.01004030640026278
+        ],
+        "mean": 0.006872682404286131
+      }
+    },
+    "saves": {
+      "crps": {
+        "date_95": [
+          0.012084779838022369,
+          0.032162236375124734
+        ],
+        "game_95": [
+          0.012855793245689237,
+          0.03233126343693156
+        ],
+        "mean": 0.021873843294657937
+      },
+      "log_loss": {
+        "date_95": [
+          0.005049408849757071,
+          0.011303479698405798
+        ],
+        "game_95": [
+          0.005263445838146259,
+          0.011513943275544496
+        ],
+        "mean": 0.008116351637127447
+      }
+    },
+    "shots": {
+      "crps": {
+        "date_95": [
+          0.009868588490347175,
+          0.03104390186496246
+        ],
+        "game_95": [
+          0.010467116772255586,
+          0.030520693507366536
+        ],
+        "mean": 0.019964553079885986
+      },
+      "log_loss": {
+        "date_95": [
+          0.003947838495815565,
+          0.009977603533042745
+        ],
+        "game_95": [
+          0.0041677349821766,
+          0.01004030640026278
+        ],
+        "mean": 0.006872682404286131
+      }
+    }
+  },
+  "estimand": "known_starter_conditional",
+  "results": [
+    [
+      "matchup",
+      "joint",
+      {
+        "log_loss": 5.516150143603054
+      }
+    ],
+    [
+      "matchup",
+      "saves",
+      {
+        "crps": 4.40623536967638,
+        "log_loss": 3.621519408076725,
+        "observed_upper": 0.6165794141824947,
+        "observed_zero": 0.0006489854194609094,
+        "predicted_upper": 0.6020641292781703,
+        "predicted_zero": 5.024163409222319e-07
+      }
+    ],
+    [
+      "matchup",
+      "shots",
+      {
+        "crps": 4.351474777028315,
+        "log_loss": 3.5546863180110337,
+        "observed_upper": 0.4882966296023883,
+        "observed_zero": 0.00017306277852290918,
+        "predicted_upper": 0.4754424258582231,
+        "predicted_zero": 1.3465663952811993e-07
+      }
+    ],
+    [
+      "prior_history",
+      "joint",
+      {
+        "log_loss": 5.509277461198772
+      }
+    ],
+    [
+      "prior_history",
+      "saves",
+      {
+        "crps": 4.384361526381727,
+        "log_loss": 3.6134030564395974,
+        "observed_upper": 0.6165794141824947,
+        "observed_zero": 0.0006489854194609094,
+        "predicted_upper": 0.6093947498027812,
+        "predicted_zero": 5.081267553627456e-07
+      }
+    ],
+    [
+      "prior_history",
+      "shots",
+      {
+        "crps": 4.331510223948428,
+        "log_loss": 3.5478136356067473,
+        "observed_upper": 0.4882966296023883,
+        "observed_zero": 0.00017306277852290918,
+        "predicted_upper": 0.4778288163982371,
+        "predicted_zero": 1.3463310905809543e-07
+      }
+    ]
+  ],
+  "seasons": {
+    "2016": {
+      "coverage": {
+        "forecasts": 5754,
+        "paired_starts": 2343,
+        "starter_without_forecast": 117
+      },
+      "dates": 167,
+      "games": 1193,
+      "manifest_sha256": "7667fac07000e3a36f191a4dceeae7fcecac10ba493c30368d261336b459e4f2",
+      "season": 2016,
+      "source": {
+        "sha256": "50c6b1817f56ec7646fc1997d138bbad65ad7120f42b96506388b74bd56a50ad",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2017.rds"
+      }
+    },
+    "2017": {
+      "coverage": {
+        "forecasts": 5893,
+        "paired_starts": 2415,
+        "starter_without_forecast": 127
+      },
+      "dates": 174,
+      "games": 1234,
+      "manifest_sha256": "47b628051bfeed1265b3c84f956973f567ac9db717e14968e12fbffe52405dad",
+      "season": 2017,
+      "source": {
+        "sha256": "78ce22db115a6d78555ec2274b7acdbf0d432f256453ce2cfe430bae4d0e4be9",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2018.rds"
+      }
+    },
+    "2018": {
+      "coverage": {
+        "forecasts": 6027,
+        "paired_starts": 2416,
+        "starter_without_forecast": 126
+      },
+      "dates": 172,
+      "games": 1233,
+      "manifest_sha256": "9ecd5c75334272fb94f127030e2a139bd8ad8e91a2cf5ea5c2ae7e357b2ed6f6",
+      "season": 2018,
+      "source": {
+        "sha256": "5f4ff806e37c9b3f7c40897075bdce22c119ee86c13c167a60d6aa8a0dcb0c18",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2019.rds"
+      }
+    },
+    "2019": {
+      "coverage": {
+        "forecasts": 4851,
+        "paired_starts": 2046,
+        "starter_without_forecast": 118
+      },
+      "dates": 150,
+      "games": 1043,
+      "manifest_sha256": "17843b1d7f0cd54aeb900b6c203761a97db9d014b1952493fde5483ee11b6724",
+      "season": 2019,
+      "source": {
+        "sha256": "8c80e338cddfd1981ff7adda0f671bc269950997bdab7345c65ebb02a2ab5cfb",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2020.rds"
+      }
+    },
+    "2020": {
+      "coverage": {
+        "forecasts": 4028,
+        "paired_starts": 1609,
+        "starter_without_forecast": 127
+      },
+      "dates": 122,
+      "games": 829,
+      "manifest_sha256": "babcbdbf23d44b08a88c265a5368d96b8c1adac6b3625737dbaba9175014d753",
+      "season": 2020,
+      "source": {
+        "sha256": "2fd391006ecca2c6882e1d35e5570c7fb67f4fe0f5d82898e26777bfd0b93a8d",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2021.rds"
+      }
+    },
+    "2021": {
+      "coverage": {
+        "forecasts": 7534,
+        "games_without_two_verified_starters": 15,
+        "invalid_starter_count_or_exposure": 15,
+        "paired_starts": 2440,
+        "starter_without_forecast": 154
+      },
+      "dates": 184,
+      "games": 1255,
+      "manifest_sha256": "b2719d855937917ac72d75e17c413c5feb5153784a5f634ee7f8edc680a73b36",
+      "season": 2021,
+      "source": {
+        "sha256": "ec847878c353daa8c39a213846148dbd0194fea1c3dae0e2e215fac43cab5e74",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2022.rds"
+      }
+    },
+    "2022": {
+      "coverage": {
+        "forecasts": 6479,
+        "games_without_two_verified_starters": 16,
+        "invalid_starter_count_or_exposure": 16,
+        "paired_starts": 2460,
+        "starter_without_forecast": 132
+      },
+      "dates": 172,
+      "games": 1258,
+      "manifest_sha256": "69c9b00bb3d71f67cc1ec524073c03afe40f7981b015bf223e5509d15e9b600a",
+      "season": 2022,
+      "source": {
+        "sha256": "029db53babc481c2ef2ef3f7d2b5dc846305bbb3cbe0c69a47c6d7e4cd503c52",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2023.rds"
+      }
+    },
+    "2023": {
+      "coverage": {
+        "forecasts": 6568,
+        "games_without_two_verified_starters": 11,
+        "invalid_starter_count_or_exposure": 11,
+        "paired_starts": 2477,
+        "starter_without_forecast": 125
+      },
+      "dates": 177,
+      "games": 1259,
+      "manifest_sha256": "023908f06ac75ffed3a15aab22500395313dc1f0167a41d5d2f6be1479db4c0a",
+      "season": 2023,
+      "source": {
+        "sha256": "7333e2cb44b55007d1f5dbaa605ed8fa3acd5a2821d01c258f5a2d16d3efae5e",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2024.rds"
+      }
+    },
+    "2024": {
+      "coverage": {
+        "forecasts": 6445,
+        "games_without_two_verified_starters": 20,
+        "invalid_starter_count_or_exposure": 20,
+        "paired_starts": 2450,
+        "starter_without_forecast": 134
+      },
+      "dates": 171,
+      "games": 1250,
+      "manifest_sha256": "381042a8b08950ce4092bf162c446b905bf44f814d2ececa19142307be93618c",
+      "season": 2024,
+      "source": {
+        "sha256": "3bed1d094358f1cb98f6027c64fdc0d3e1a9e38979f57f7b367cc3f61371ac71",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2025.rds"
+      }
+    },
+    "2025": {
+      "coverage": {
+        "forecasts": 6376,
+        "games_without_two_verified_starters": 24,
+        "invalid_starter_count_or_exposure": 24,
+        "paired_starts": 2457,
+        "starter_without_forecast": 119
+      },
+      "dates": 163,
+      "games": 1251,
+      "manifest_sha256": "9a93165e660df0a9658c749caabe19fa480ea781ef74ff8813b3fcd317f0d3c5",
+      "season": 2025,
+      "source": {
+        "sha256": "44c2bea4294341bbc6ced1720d906bc089b2ae0e5558b4acd31ff5e40385ee07",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2026.rds"
+      }
+    }
+  }
+}

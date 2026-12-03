@@ -1,0 +1,81 @@
+{
+  "goalie-replay": {
+    "2016": {
+      "manifest_sha256": "7667fac07000e3a36f191a4dceeae7fcecac10ba493c30368d261336b459e4f2",
+      "slates": 172,
+      "state_checkpoints": 0
+    },
+    "2017": {
+      "manifest_sha256": "47b628051bfeed1265b3c84f956973f567ac9db717e14968e12fbffe52405dad",
+      "slates": 179,
+      "state_checkpoints": 0
+    },
+    "2018": {
+      "manifest_sha256": "9ecd5c75334272fb94f127030e2a139bd8ad8e91a2cf5ea5c2ae7e357b2ed6f6",
+      "slates": 177,
+      "state_checkpoints": 0
+    },
+    "2019": {
+      "manifest_sha256": "17843b1d7f0cd54aeb900b6c203761a97db9d014b1952493fde5483ee11b6724",
+      "slates": 155,
+      "state_checkpoints": 0
+    },
+    "2020": {
+      "manifest_sha256": "babcbdbf23d44b08a88c265a5368d96b8c1adac6b3625737dbaba9175014d753",
+      "slates": 126,
+      "state_checkpoints": 0
+    },
+    "2021": {
+      "manifest_sha256": "b2719d855937917ac72d75e17c413c5feb5153784a5f634ee7f8edc680a73b36",
+      "slates": 189,
+      "state_checkpoints": 0
+    },
+    "2022": {
+      "manifest_sha256": "69c9b00bb3d71f67cc1ec524073c03afe40f7981b015bf223e5509d15e9b600a",
+      "slates": 178,
+      "state_checkpoints": 0
+    },
+    "2023": {
+      "manifest_sha256": "023908f06ac75ffed3a15aab22500395313dc1f0167a41d5d2f6be1479db4c0a",
+      "slates": 183,
+      "state_checkpoints": 0
+    },
+    "2024": {
+      "manifest_sha256": "381042a8b08950ce4092bf162c446b905bf44f814d2ececa19142307be93618c",
+      "slates": 178,
+      "state_checkpoints": 0
+    },
+    "2025": {
+      "manifest_sha256": "9a93165e660df0a9658c749caabe19fa480ea781ef74ff8813b3fcd317f0d3c5",
+      "slates": 167,
+      "state_checkpoints": 0
+    }
+  },
+  "replay": {
+    "2013": {
+      "manifest_sha256": "3a4901f178dc313a5888e166a11a050adae6b89bceb37e939876b30f61ab7705",
+      "slates": 176,
+      "state_checkpoints": 6
+    },
+    "2014": {
+      "manifest_sha256": "1aafef0329bc17f1d561bf38eb319d7965d4cce90398c9f310ceaec5411c88dc",
+      "slates": 178,
+      "state_checkpoints": 6
+    },
+    "2015": {
+      "manifest_sha256": "eaee7b2c789641207a06cf736d6169444e3c0d1a231d2447efe0f8be0b1647a7",
+      "slates": 178,
+      "state_checkpoints": 6
+    },
+    "2016": {
+      "manifest_sha256": "cceb55024849c98bd091ed12b54ebc237c82f476853dd74b202ce8351987dffd",
+      "slates": 172,
+      "state_checkpoints": 6
+    },
+    "2017": {
+      "manifest_sha256": "620a0fceadf43df9d92957d8d1d35147c87a5e5b971c2c9282c8f0f033adadd6",
+      "slates": 179,
+      "state_checkpoints": 6
+    }
+  }
+}

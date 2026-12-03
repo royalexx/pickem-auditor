@@ -1,0 +1,844 @@
+{
+  "condition": "played_with_explicit_stat",
+  "coverage": {
+    "blocked shots": {
+      "abstained": 58170,
+      "attempted": 524777,
+      "explicit_rows_without_score": 53612,
+      "forecast_no_authentic_line": 466607,
+      "observed_upper": 29650,
+      "observed_zero": 199123,
+      "scored": 388439,
+      "unmatched_play_unknown": 78168
+    },
+    "hits": {
+      "abstained": 56218,
+      "attempted": 524777,
+      "explicit_rows_without_score": 51757,
+      "forecast_no_authentic_line": 468559,
+      "observed_upper": 61256,
+      "observed_zero": 154716,
+      "scored": 390294,
+      "unmatched_play_unknown": 78265
+    },
+    "shots on goal": {
+      "abstained": 216786,
+      "attempted": 524777,
+      "explicit_rows_without_score": 183087,
+      "forecast_no_authentic_line": 307991,
+      "observed_upper": 13693,
+      "observed_zero": 62247,
+      "scored": 258964,
+      "unmatched_play_unknown": 49027
+    }
+  },
+  "models": {
+    "blocked shots": {
+      "empirical": {
+        "crps": 0.49636762473390655,
+        "crps_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "pairs": 388439
+        },
+        "infinite_log_loss_count": 41012,
+        "log_loss": "infinite",
+        "nll_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "pairs": 347427
+        },
+        "pairs": 388439,
+        "predicted_upper": 0.07689047272115655,
+        "predicted_zero": 0.5117969218430937
+      },
+      "gamma_poisson": {
+        "crps": 0.45919591042936364,
+        "crps_delta": {
+          "date_95": [
+            -0.03761613627713595,
+            -0.03670749209214958
+          ],
+          "game_95": [
+            -0.037613614291696316,
+            -0.03675997972988046
+          ],
+          "mean": -0.037171714304541845,
+          "pairs": 388439
+        },
+        "infinite_log_loss_count": 0,
+        "log_loss": 1.1383159971891714,
+        "nll_delta": {
+          "date_95": [
+            0.009279416415750247,
+            0.011955866159791379
+          ],
+          "game_95": [
+            0.009296401336341414,
+            0.011857290602397999
+          ],
+          "mean": 0.010600420716864591,
+          "pairs": 347427
+        },
+        "pairs": 388439,
+        "predicted_upper": 0.07991207295212915,
+        "predicted_zero": 0.5190448955768096
+      },
+      "opponent_neutral": {
+        "crps": 0.45962892934255706,
+        "crps_delta": {
+          "date_95": [
+            -0.03717837217699014,
+            -0.03626797985787946
+          ],
+          "game_95": [
+            -0.03717325341810879,
+            -0.03632393540737057
+          ],
+          "mean": -0.03673869539134815,
+          "pairs": 388439
+        },
+        "infinite_log_loss_count": 0,
+        "log_loss": 1.138996661155783,
+        "nll_delta": {
+          "date_95": [
+            0.009807573887000478,
+            0.012519696120553323
+          ],
+          "game_95": [
+            0.009784768292336739,
+            0.012392582959299823
+          ],
+          "mean": 0.011132677607388546,
+          "pairs": 347427
+        },
+        "pairs": 388439,
+        "predicted_upper": 0.08003348131100417,
+        "predicted_zero": 0.5187058821301783
+      },
+      "same_mean_poisson": {
+        "crps": 0.4597642916066326,
+        "crps_delta": {
+          "date_95": [
+            -0.037037634247353186,
+            -0.036143600206623314
+          ],
+          "game_95": [
+            -0.037042816042657314,
+            -0.03618620858880615
+          ],
+          "mean": -0.03660333312727284,
+          "pairs": 388439
+        },
+        "infinite_log_loss_count": 0,
+        "log_loss": 1.1424930059603895,
+        "nll_delta": {
+          "date_95": [
+            0.0053331973616101295,
+            0.008001967309018431
+          ],
+          "game_95": [
+            0.005327837884445651,
+            0.00795645426248992
+          ],
+          "mean": 0.006683043233283094,
+          "pairs": 347427
+        },
+        "pairs": 388439,
+        "predicted_upper": 0.07573366840641634,
+        "predicted_zero": 0.5068250328616476
+      }
+    },
+    "hits": {
+      "position": {
+        "crps": 0.6179344592301655,
+        "crps_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "pairs": 390294
+        },
+        "infinite_log_loss_count": 0,
+        "log_loss": 1.3959507106493465,
+        "nll_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "pairs": 390294
+        },
+        "pairs": 390294,
+        "predicted_upper": 0.14472159086933112,
+        "predicted_zero": 0.3478647761752808
+      },
+      "prior_toi_no_go": {
+        "crps": 0.6263551061012934,
+        "crps_delta": {
+          "date_95": [
+            0.008158451924422173,
+            0.00869434780599842
+          ],
+          "game_95": [
+            0.008151282821722568,
+            0.008692281333292825
+          ],
+          "mean": 0.008420646871133359,
+          "pairs": 390294
+        },
+        "infinite_log_loss_count": 0,
+        "log_loss": 1.4063378342841304,
+        "nll_delta": {
+          "date_95": [
+            0.010030925893353687,
+            0.010746263087378461
+          ],
+          "game_95": [
+            0.010013979563479252,
+            0.010747272948014693
+          ],
+          "mean": 0.010387123634791296,
+          "pairs": 390294
+        },
+        "pairs": 390294,
+        "predicted_upper": 0.14156498536544412,
+        "predicted_zero": 0.3549381181931315
+      }
+    },
+    "shots on goal": {
+      "90_10": {
+        "crps": 0.7891122661290203,
+        "crps_delta": {
+          "date_95": [
+            -0.008413197375964665,
+            -0.008240526701623566
+          ],
+          "game_95": [
+            -0.008395079640408082,
+            -0.008265361635170212
+          ],
+          "mean": -0.008329610181871344,
+          "pairs": 258964
+        },
+        "infinite_log_loss_count": 0,
+        "log_loss": 2.0019672993300497,
+        "nll_delta": {
+          "date_95": [
+            -0.0040678008007094405,
+            -0.003577859215209671
+          ],
+          "game_95": [
+            -0.004057029384373564,
+            -0.00360788962111995
+          ],
+          "mean": -0.0038328487353625246,
+          "pairs": 211238
+        },
+        "pairs": 258964,
+        "predicted_upper": 0.05357976579543501,
+        "predicted_zero": 0.24179930442453143
+      },
+      "empirical": {
+        "crps": 0.7974418763108887,
+        "crps_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "pairs": 258964
+        },
+        "infinite_log_loss_count": 47726,
+        "log_loss": "infinite",
+        "nll_delta": {
+          "date_95": [
+            0.0,
+            0.0
+          ],
+          "game_95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "pairs": 211238
+        },
+        "pairs": 258964,
+        "predicted_upper": 0.053145027144791614,
+        "predicted_zero": 0.23873795015449825
+      }
+    }
+  },
+  "paired_games_and_dates": {
+    "blocked shots": {
+      "dates": 1587,
+      "games": 11404
+    },
+    "hits": {
+      "dates": 1604,
+      "games": 11528
+    },
+    "shots on goal": {
+      "dates": 1423,
+      "games": 10271
+    }
+  },
+  "seasons": {
+    "2016": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 172,
+          "first": "2016-10-12",
+          "games": 1230,
+          "last": "2017-04-09",
+          "rows": 44274,
+          "sha256": "d72179de07620f26a2265f03a9183fe1e31e1ed19289a6c80174885e47046c26"
+        },
+        "hits": {
+          "dates": 172,
+          "first": "2016-10-12",
+          "games": 1230,
+          "last": "2017-04-09",
+          "rows": 44274,
+          "sha256": "d1f482b72ebe527804ec747e3d317a33aa7a335e9b0031767c8929012ebc10f0"
+        },
+        "shots on goal": {
+          "dates": 172,
+          "first": "2016-10-12",
+          "games": 1230,
+          "last": "2017-04-09",
+          "rows": 44274,
+          "sha256": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+        }
+      },
+      "manifest_sha256": "cceb55024849c98bd091ed12b54ebc237c82f476853dd74b202ce8351987dffd",
+      "paired": {
+        "blocked shots": [
+          1149,
+          161
+        ],
+        "hits": [
+          1156,
+          162
+        ],
+        "shots on goal": [
+          1156,
+          162
+        ]
+      },
+      "score_clusters_sha256": "650fa050b0932139d4cb7d71024068b3a79bb86b5bb3faf3bf4a93b03a7daf87",
+      "slate_dates": 172,
+      "state_sha256": "0fad524980fdf58b957788aed9e0ed70a6cc8a9e0669f56690a0c438136e34ef"
+    },
+    "2017": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 179,
+          "first": "2017-10-04",
+          "games": 1271,
+          "last": "2018-04-08",
+          "rows": 45756,
+          "sha256": "e5709fc66ee28226f0fb2a51fb86182858e0af2a2d09d2f7df31b0da0a30ce30"
+        },
+        "hits": {
+          "dates": 179,
+          "first": "2017-10-04",
+          "games": 1271,
+          "last": "2018-04-08",
+          "rows": 45756,
+          "sha256": "2e7134d28f29123bcb11ecd34ff3058891d1be2813dc84a9bfdf90622217d1b4"
+        },
+        "shots on goal": {
+          "dates": 179,
+          "first": "2017-10-04",
+          "games": 1271,
+          "last": "2018-04-08",
+          "rows": 45756,
+          "sha256": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+        }
+      },
+      "manifest_sha256": "620a0fceadf43df9d92957d8d1d35147c87a5e5b971c2c9282c8f0f033adadd6",
+      "paired": {
+        "blocked shots": [
+          1185,
+          167
+        ],
+        "hits": [
+          1195,
+          169
+        ],
+        "shots on goal": [
+          1195,
+          169
+        ]
+      },
+      "score_clusters_sha256": "5e0735f8e6d08b35e0692c39fe019c3095b5f776dc0bc93ea50faeb951638f2d",
+      "slate_dates": 179,
+      "state_sha256": "d16940b3c1b67678c9986ec583d6a827625b7491c48c9d270d8ff64fd69b49a7"
+    },
+    "2018": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 45755,
+          "sha256": "5c5dd907e06718e442bf9824ca3145e4b25963c81083d3efde1a6f8ff5099237"
+        },
+        "hits": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 45755,
+          "sha256": "62d1cf3961b148614e0c9075fcd0131dc3f336b118f76f0508c93ba647f6cc64"
+        },
+        "saves": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 2720,
+          "sha256": "861a8c7e81edcce673251b3b113d0382cf4f72862f39cfe3af202091043416fe"
+        },
+        "shots on goal": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 45755,
+          "sha256": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+        }
+      },
+      "manifest_sha256": "8dd6084d36a6a35de840fedf82362a047de05c6ac4f1baea7642ebb12e2255ed",
+      "paired": {
+        "blocked shots": [
+          1182,
+          166
+        ],
+        "hits": [
+          1199,
+          168
+        ],
+        "shots on goal": [
+          658,
+          92
+        ]
+      },
+      "score_clusters_sha256": "8caff752d2e64e4636a74add52b0dcb8216188088881bf09e2c2816a44582a5b",
+      "slate_dates": 177,
+      "state_sha256": "fd95fb97adf03fa8f409f95784e7de025b13caf2693745aba60cb9e7a4549d4a"
+    },
+    "2019": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 38949,
+          "sha256": "66f99d1df12a8d4aa7dc7657b798b8d0763ec88f59a949f7690e1a3f8fee1913"
+        },
+        "hits": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 38949,
+          "sha256": "07b7f5e88341c5d70b796482937fb0ddfc1087cd84b44fd52ae32957b91866a2"
+        },
+        "saves": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 2306,
+          "sha256": "e7c562dffea3638b3f57ea32227d732dd6c37274869d5b0c9850c5cca03e22d3"
+        },
+        "shots on goal": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 38949,
+          "sha256": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+        }
+      },
+      "manifest_sha256": "924e2c5a496fd5b6922d7fd854a5cc6a0f968cff3ed12edb48585b342caf907e",
+      "paired": {
+        "blocked shots": [
+          995,
+          144
+        ],
+        "hits": [
+          1009,
+          145
+        ],
+        "shots on goal": [
+          1009,
+          145
+        ]
+      },
+      "score_clusters_sha256": "764c101c7997db21f5c0993c590475add8afc57e4bf64fe09d66902bfbdb3289",
+      "slate_dates": 155,
+      "state_sha256": "550b3877e599f17110904a0dc015561784ea44142f4d44cfb1b704a6f04fb884"
+    },
+    "2020": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 31226,
+          "sha256": "0a19542a1dc7ab03be398c79fd36cfdd2fef986d1cd5652983f219224b75d129"
+        },
+        "hits": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 31226,
+          "sha256": "826070bd3c70e84a0749677650cc9fb4c440e7166e71d583de286f8e7e0bf8a0"
+        },
+        "saves": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 1852,
+          "sha256": "0dc0be35f505808bf0519c3251324dcc93f7edad04bb0cf1bdb6a65fc85836ea"
+        },
+        "shots on goal": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 31226,
+          "sha256": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+        }
+      },
+      "manifest_sha256": "80132e716e9b191fb9c210d9f70e019125f98061021e6056a0bf9c93cc2c7414",
+      "paired": {
+        "blocked shots": [
+          781,
+          117
+        ],
+        "hits": [
+          793,
+          117
+        ],
+        "shots on goal": [
+          793,
+          117
+        ]
+      },
+      "score_clusters_sha256": "f6f81b2269a1565b7a25dadeee71e4593feb34490b669acc3903cb5c469573a0",
+      "slate_dates": 126,
+      "state_sha256": "50deb818202adfb9b81f12335fb5284c62c648446f0e7f4bc18f7a85d72e68b1"
+    },
+    "2021": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 47208,
+          "sha256": "1dc10c55f9c0092c7430b020996ef29829f780c705402271dd1e9ce1b493ad41"
+        },
+        "hits": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 47208,
+          "sha256": "66ed231d4732b82d15a0c147d852f13740486a9025cfcdc5f8577e4350a537ee"
+        },
+        "saves": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 2818,
+          "sha256": "32d62e39c67715d0c012498250fc866122d748630759736b3adc2ddaa06df8bf"
+        },
+        "shots on goal": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 47208,
+          "sha256": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+        }
+      },
+      "manifest_sha256": "22bdd3e46d42713983710eb026a1b19c9eeecf0e9f3ca4dd7867abd36a21adc1",
+      "paired": {
+        "blocked shots": [
+          1223,
+          177
+        ],
+        "hits": [
+          1234,
+          178
+        ],
+        "shots on goal": [
+          620,
+          87
+        ]
+      },
+      "score_clusters_sha256": "10e4ea93d67b03485e86b09d5117003267151da36e6c94a4bbb4df96a4f38476",
+      "slate_dates": 189,
+      "state_sha256": "e58cc55013c7e207a2acbe1b1798858bffbbee09f4b92c02c4cb2149db917d35"
+    },
+    "2022": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 47208,
+          "sha256": "5a7c58e51544193cdd769ce1a3305a3890076e0c92ca6c2d35c37b3ab71ffc30"
+        },
+        "hits": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 47208,
+          "sha256": "81a6e96a0b4ade34fd12df7d1ea81715c05791feba4a3c8f74b2687e2f25d3ae"
+        },
+        "saves": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 2785,
+          "sha256": "d4f0096d76286f42d917e0717b60e1ebf3d83e2f6ee74e12eecc2ff61b6174ee"
+        },
+        "shots on goal": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 47208,
+          "sha256": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+        }
+      },
+      "manifest_sha256": "2e2570c240f85d415625c854fa642b449324a079233640fee6e00db47beab38f",
+      "paired": {
+        "blocked shots": [
+          1220,
+          166
+        ],
+        "hits": [
+          1239,
+          168
+        ],
+        "shots on goal": [
+          1239,
+          168
+        ]
+      },
+      "score_clusters_sha256": "24ebfd50163d2148025de052b4620b39a6da075c85ee9b448b8dd07914623f34",
+      "slate_dates": 178,
+      "state_sha256": "f9653aaf55603b1d64744a6f0b8e5676edf38f478357c15fd70a4d06cb5b92d7"
+    },
+    "2023": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 47221,
+          "sha256": "108a3656bf86a373e0fbba9bbef05683655e54110c89c07af9767503accee6fc"
+        },
+        "hits": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 47221,
+          "sha256": "d228f7aa8d1cbb8bbc1e9f25f87decf46f930e43593dd0289a37423db6459804"
+        },
+        "saves": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 2797,
+          "sha256": "ced9fda031dfc50eb0216a2fd109e7975e8b990b73936dce0a5ec5d7359eb76b"
+        },
+        "shots on goal": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 47221,
+          "sha256": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+        }
+      },
+      "manifest_sha256": "f1feec63362b80bd8b6d8b6185b6454b8ae8867c815f115a673207bdab069b8b",
+      "paired": {
+        "blocked shots": [
+          1225,
+          169
+        ],
+        "hits": [
+          1235,
+          171
+        ],
+        "shots on goal": [
+          1133,
+          157
+        ]
+      },
+      "score_clusters_sha256": "5b3d462547a5c409b847283befaaef165c020154ba6c862d8ca872370e789cda",
+      "slate_dates": 183,
+      "state_sha256": "b8dde81a60d5674672ed16fa7fc20ea9c7f7bd247762ce4c8e67771087050abd"
+    },
+    "2024": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 47224,
+          "sha256": "84c19a4a00d677c2a4097a2458f73851c06a362adc4ea83a3ba054751e7dc81a"
+        },
+        "hits": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 47224,
+          "sha256": "c3c79e52c132b4cf370ad6fb2cc725f0b7bb85b3f8f9b0a502c22451ac27962f"
+        },
+        "saves": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 2764,
+          "sha256": "d7d0efd76e9f587ff7e3c568bba37f7324db2b527979180880d68e4474999e67"
+        },
+        "shots on goal": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 47224,
+          "sha256": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+        }
+      },
+      "manifest_sha256": "4afbdddbfd6d056b9df197ec6ecb41125369bec21d808c71ca5e85b21be69bb8",
+      "paired": {
+        "blocked shots": [
+          1223,
+          163
+        ],
+        "hits": [
+          1237,
+          167
+        ],
+        "shots on goal": [
+          1237,
+          167
+        ]
+      },
+      "score_clusters_sha256": "a0ea4ce3c445423e548518bb513696c00eebaf4405a970fa620d40ad4be0a80d",
+      "slate_dates": 178,
+      "state_sha256": "ad6c154ce762078eafe9b01c9f22d7537dec987ff03f08045ff3f17d3a8d3383"
+    },
+    "2025": {
+      "inventory": {
+        "blocked shots": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 47230,
+          "sha256": "75f9d92b987631c15269dd79c5f275e7a152513b1f5874101b84e4dd46884210"
+        },
+        "hits": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 47230,
+          "sha256": "168311df28371904c2a66a99b14e60f30f7c27bb3d3c622e292cab8ab0916468"
+        },
+        "saves": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 2768,
+          "sha256": "02e3abd70826e984ff3b9c10168aca39a45bee2b7996c5acdf58997b57385953"
+        },
+        "shots on goal": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 47230,
+          "sha256": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+        }
+      },
+      "manifest_sha256": "b8507f52708473efa0746eddb800475a6bf69b7d789470be084d4875405d9dbc",
+      "paired": {
+        "blocked shots": [
+          1221,
+          157
+        ],
+        "hits": [
+          1231,
+          159
+        ],
+        "shots on goal": [
+          1231,
+          159
+        ]
+      },
+      "score_clusters_sha256": "d8b69980e7286ad18fa20a3eada20edbc06cdf707c405440af9ea8555f708267",
+      "slate_dates": 167,
+      "state_sha256": "f65b54b366ffd0b0bb5077bc4010036143a33f80d76a6e68a24b2394564b6f0d"
+    }
+  },
+  "source": {
+    "2016-2017": "SportsDataverse NHL assets pinned in source.json (season opening-year labels)",
+    "2018-2025": "97a8bb566826afe5a3e5a7b8c632043d8a1dca24"
+  },
+  "timing": "reconstructed_toronto_midnight_plus_one_clear_day"
+}
