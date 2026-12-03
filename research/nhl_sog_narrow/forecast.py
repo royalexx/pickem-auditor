@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from research.nhl_sog_tail.model import forecast as empirical_sog_law
-from v2.freeze_pipeline import TORONTO, instant, now, stamp
+from v2.freeze_pipeline import TORONTO, instant, now, plans, stamp
 from v2.hosted_audit_evidence import require, unique_fields
 
 SCHEMA = "nhl-sog-hosted-count-pair/1"
@@ -56,8 +56,24 @@ def paired_row(row, event, as_of, day):
                            "tail_weight": TAIL_WEIGHT, "nb_shape": shape, "nb_p": rate / (rate + 1)}}
 
 
-def emit(seal, *, day, issued_at):
+def validate_locked_game(plan, day, locked_game):
+    event, = plan["events"]
+    start = instant(event["start"])
+    deadline = start - timedelta(minutes=15)
+    require(plan["day"] == day and plan["sport"] == "NHL"
+            and plan["key"] == f"{day}:NHL:{locked_game['id']}"
+            and all(event[key] == locked_game[key] for key in ("id", "start", "home", "away")),
+            "LOCKED_PLAN_EVENT_MISMATCH")
+    require(instant(plan["deadline"]) == instant(locked_game["deadline"]) == deadline,
+            "LOCKED_PLAN_DEADLINE_MISMATCH")
+    canonical, = plans(day, "NHL", [event], None, instant(plan["planned_at"]))
+    require(all(instant(plan[key]) == instant(canonical[key]) for key in ("opens_at", "stop_at", "seal_at")),
+            "LOCKED_PLAN_WINDOW_MISMATCH")
+
+
+def emit(seal, *, day, issued_at, locked_game):
     plan = seal["plan"]
+    validate_locked_game(plan, day, locked_game)
     event, = plan["events"]
     start = instant(event["start"])
     date = start.astimezone(TORONTO).date()
@@ -91,11 +107,22 @@ def emit(seal, *, day, issued_at):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--day", required=True, help="Locked Toronto cohort date")
+    parser.add_argument("--locked-plan", required=True, type=Path)
+    parser.add_argument("--locked-plan-sha256", required=True)
     parser.add_argument("seal", type=Path, help="Authorized #217 NHL seal envelope for one event")
     args = parser.parse_args()
     try:
+        locked_raw = args.locked_plan.read_bytes()
+        require(sha256(locked_raw).hexdigest() == args.locked_plan_sha256, "LOCKED_PLAN_HASH_MISMATCH")
+        locked = json.loads(locked_raw, object_pairs_hook=unique_fields)
+        require(locked["day"] == args.day, "LOCKED_PLAN_DAY_MISMATCH")
+        games = {game["id"]: game for game in locked["games"]}
+        require(len(games) == len(locked["games"]), "LOCKED_PLAN_DUPLICATE_GAME")
         raw = args.seal.read_bytes()
-        result = emit(json.loads(raw, object_pairs_hook=unique_fields)["body"], day=args.day, issued_at=now())
+        seal = json.loads(raw, object_pairs_hook=unique_fields)["body"]
+        event, = seal["plan"]["events"]
+        require(event["id"] in games, "EVENT_NOT_IN_LOCKED_PLAN")
+        result = emit(seal, day=args.day, issued_at=now(), locked_game=games[event["id"]])
         result["input_file_sha256"] = sha256(raw).hexdigest()
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         parser.exit(1, f"FORECAST_INPUT_BLOCKED: {exc}\n")

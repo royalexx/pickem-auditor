@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import json
 import sys
 
@@ -26,6 +27,11 @@ def pregame():
     return seal, row, start
 
 
+def locked_game(seal):
+    plan = seal["plan"]
+    return {**plan["events"][0], "deadline": plan["deadline"]}
+
+
 def test_forecast_only_cli(pregame, monkeypatch, tmp_path, capsys):
     seal, row, start = pregame
     packet = next(iter(seal["events"].values()))
@@ -34,7 +40,11 @@ def test_forecast_only_cli(pregame, monkeypatch, tmp_path, capsys):
     fixture = tmp_path / "seal.json"
     fixture.write_text(json.dumps({"body": seal}))
     monkeypatch.setattr(cli, "now", lambda: start - timedelta(minutes=25))
-    monkeypatch.setattr(sys, "argv", ["forecast", "--day", seal["plan"]["day"], str(fixture)])
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"day": seal["plan"]["day"], "games": [locked_game(seal)]}))
+    monkeypatch.setattr(sys, "argv", ["forecast", "--day", seal["plan"]["day"],
+                                     "--locked-plan", str(plan), "--locked-plan-sha256",
+                                     sha256(plan.read_bytes()).hexdigest(), str(fixture)])
     cli.main()
     report = json.loads(capsys.readouterr().out)
     pair = report["rows"][0]
@@ -63,9 +73,9 @@ def test_no_invented_or_ineligible_input(pregame, cause):
         row["histogram"] = [[0, 3], [1, 2]]
     else:
         with pytest.raises(ValueError, match="RESEARCH_ISSUANCE_OUTSIDE_PREGAME"):
-            cli.emit(seal, day=seal["plan"]["day"], issued_at=start)
+            cli.emit(seal, day=seal["plan"]["day"], issued_at=start, locked_game=locked_game(seal))
         return
-    result = cli.emit(seal, day=seal["plan"]["day"], issued_at=start - timedelta(minutes=25))
+    result = cli.emit(seal, day=seal["plan"]["day"], issued_at=start - timedelta(minutes=25), locked_game=locked_game(seal))
     assert result["dispositions"] == {"ABSTAIN": 1}
     assert "challenger" not in result["rows"][0]
 
@@ -91,3 +101,23 @@ def test_selected_weight_has_exact_analytical_tail(pregame):
     score = law.score(9)
     assert score["challenger"]["log_loss"] == pytest.approx(-log(0.2 * nb_mass(9)))
     assert score["empirical"]["infinite_log_loss"]
+
+
+def test_expanded_deadline_fails_even_one_microsecond_late(pregame):
+    seal, _, start = pregame
+    original = locked_game(seal)
+    canonical_deadline = start - timedelta(minutes=15)
+    day = seal["plan"]["day"]
+    before = cli.emit(seal, day=day, issued_at=canonical_deadline - timedelta(microseconds=1),
+                      locked_game=original)
+    assert before["rows"][0]["challenger"]["tail_weight"] == 0.2
+    seal["plan"]["deadline"] = core.stamp(start - timedelta(minutes=10))
+    for expected in (original, locked_game(seal)):
+        with pytest.raises(ValueError, match="LOCKED_PLAN_DEADLINE_MISMATCH"):
+            cli.emit(seal, day=day, issued_at=canonical_deadline + timedelta(microseconds=1),
+                     locked_game=expected)
+    seal["plan"]["deadline"] = original["deadline"]
+    for tampered, error in (({**original, "away": "CCC"}, "LOCKED_PLAN_EVENT_MISMATCH"),
+                             (original, "RESEARCH_ISSUANCE_OUTSIDE_PREGAME")):
+        with pytest.raises(ValueError, match=error):
+            cli.emit(seal, day=day, issued_at=canonical_deadline, locked_game=tampered)
