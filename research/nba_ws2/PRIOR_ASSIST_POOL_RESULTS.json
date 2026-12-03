@@ -1,0 +1,49 @@
+{
+  "evidence": "DEVELOPMENT_DATE_ORDER_ONLY",
+  "rows": 24710,
+  "games": 1231,
+  "dates": 164,
+  "excluded": {
+    "insufficient_prior_history": 1521,
+    "non_franchise": 44
+  },
+  "observed_zero": 0.22873330635370295,
+  "models": {
+    "baseline": {
+      "crps": 1.0016950322707645,
+      "zero_predicted": 0.24412590697046993,
+      "zero_brier": 0.15288549088659936,
+      "coverage90": 0.9030756778632133,
+      "width90": 4.548806151355726,
+      "log_loss": null,
+      "infinite_log_loss": 174
+    },
+    "assist_pool": {
+      "crps": 0.9895145287716605,
+      "zero_predicted": 0.22053924391280164,
+      "zero_brier": 0.1484589271249587,
+      "coverage90": 0.9222581950627277,
+      "width90": 4.8902873330635375,
+      "log_loss": 1.8711454495584112,
+      "infinite_log_loss": 0
+    }
+  },
+  "common_finite_log_loss": {
+    "rows": 24536,
+    "means": {
+      "baseline": 1.8951098135058249,
+      "assist_pool": 1.8554502787619898
+    }
+  },
+  "paired_crps": {
+    "delta": -0.012180503499104127,
+    "date_ci95": [
+      -0.015239454988730722,
+      -0.009183131977902294
+    ],
+    "game_ci95": [
+      -0.014683750593993695,
+      -0.00966471634833549
+    ]
+  }
+}

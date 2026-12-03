@@ -1,0 +1,140 @@
+"""Offline rolling-date NBA assists marginal, conditional on playing."""
+
+import argparse
+from collections import Counter, defaultdict, deque
+import gzip
+from hashlib import sha256
+from itertools import groupby
+import json
+from pathlib import Path
+from statistics import median
+
+import numpy as np
+import pandas as pd
+from scipy.special import logsumexp
+from scipy.stats import poisson
+
+from .low_role_blend import interval
+
+
+FRANCHISES = frozenset(
+    "ATL BOS BKN CHA CHI CLE DAL DEN DET GS HOU IND LAC LAL MEM MIA MIL MIN NO NY "
+    "OKC ORL PHI PHX POR SAC SA TOR UTAH WSH".split()
+)
+PINS = {"2024": "5580f488ab1f546745acc592163137488edc95fc1276074351bdb84eadde74ed",
+        "2025": "64a85332daa7b45823f4f35a324e225000d7609a207fec31f2eb19093a328c51"}
+
+
+def load(root):
+    rows = []
+    for season, pin in PINS.items():
+        path = root / (season + ".jsonl.gz")
+        if sha256(path.read_bytes()).hexdigest() != pin:
+            raise ValueError(f"unexpected input: {path}")
+        with gzip.open(path, "rt") as src:
+            rows.extend(json.loads(line) for line in src)
+    return rows
+
+
+def count_parameters(history, team_pool):
+    counts, minutes, pools = zip(*history)
+    share = (sum(counts) + .5) / (sum(pools) + 1)
+    return sum(counts) / sum(minutes) * median(minutes), share, tuple(team_pool)
+
+
+def replay(rows):
+    ordered = sorted(rows, key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
+    history = defaultdict(lambda: deque(maxlen=5))
+    pools = defaultdict(lambda: deque(maxlen=5))
+    excluded, pairs, seen = Counter(), [], set()
+    for day, block in groupby(ordered, key=lambda row: row["game_date"]):
+        games = defaultdict(lambda: defaultdict(list))
+        for row in block:
+            game, team, player = (row[k] for k in ("game_id", "team", "player_id"))
+            identity = game, player
+            if (identity in seen or row["sport"] != "NBA" or row["stat"] != "assists"
+                    or type(row["value"]) is not int or row["value"] < 0
+                    or not np.isfinite(row["workload"]) or row["workload"] <= 0):
+                raise ValueError("invalid played appearance")
+            seen.add(identity)
+            if {team, row["opponent"]} <= FRANCHISES:
+                games[game][team].append(row)
+            elif row["season"] == "2025":
+                excluded["non_franchise"] += 1
+        # Form predictions from earlier-date histories only.
+        for game, teams in games.items():
+            for team, members in teams.items():
+                for row in members:
+                    if row["season"] != "2025":
+                        continue
+                    own = history[team, row["player_id"]]
+                    if min(len(own), len(pools[team])) < 5:
+                        excluded["insufficient_prior_history"] += 1
+                        continue
+                    baseline, share, intensities = count_parameters(own, pools[team])
+                    pairs.append((day, game, row["value"], baseline, share, intensities))
+        # Only reveal current-date team pools for subsequent dates.
+        for teams in games.values():
+            if len(teams) != 2 or min(map(len, teams.values())) < 5:
+                excluded["unavailable_team_pool_history"] += len(teams)
+                continue
+            for team, members in teams.items():
+                total = sum(row["value"] for row in members)
+                pools[team].append(total)
+                for row in members:
+                    history[team, row["player_id"]].append((row["value"], row["workload"], total))
+    return pairs, dict(excluded)
+
+
+def score_model(rates, actual):
+    grid = np.arange(max(128, int(rates.max()) * 3 + int(actual.max()) + 1))
+    cdf = poisson.cdf(grid[None, None, :], rates[:, :, None]).mean(axis=1)
+    if np.any(poisson.sf(grid[-1], rates) > 1e-12):
+        raise ValueError("insufficient numerical CRPS grid")
+    crps = ((cdf - (grid >= actual[:, None])) ** 2).sum(axis=1)
+    loss = np.log(rates.shape[1]) - logsumexp(poisson.logpmf(actual[:, None], rates), axis=1)
+    lo, hi = ((cdf < quantile).sum(axis=1) for quantile in (.05, .95))
+    zero = cdf[:, 0]
+    covered = (lo <= actual) & (actual <= hi)
+    return np.column_stack((crps, loss, zero, (zero - (actual == 0)) ** 2, covered, hi - lo))
+
+
+def evaluate(rows):
+    pairs, excluded = replay(rows)
+    if not pairs:
+        raise ValueError("no matched pairs")
+    data = pd.DataFrame(pairs, columns=["date", "game", "actual", "baseline", "share", "team_rates"])
+    actual = data.actual.to_numpy()
+    results, scores = {}, {}
+    rates = {"baseline": data.baseline.to_numpy()[:, None],
+             "assist_pool": np.asarray(data.team_rates.tolist()) * data.share.to_numpy()[:, None]}
+    for name, matrix in rates.items():
+        scored = np.concatenate([score_model(matrix[i:i + 512], actual[i:i + 512])
+                                 for i in range(0, len(actual), 512)])
+        scores[name] = scored
+        result = dict(zip(("crps", "zero_predicted", "zero_brier", "coverage90", "width90"),
+                          scored[:, [0, 2, 3, 4, 5]].mean(axis=0).tolist()))
+        infinite = ~np.isfinite(scored[:, 1])
+        result.update(log_loss=None if infinite.any() else float(scored[:, 1].mean()),
+                      infinite_log_loss=int(infinite.sum()))
+        results[name] = result
+    common = np.isfinite(scores["baseline"][:, 1]) & np.isfinite(scores["assist_pool"][:, 1])
+    finite = {name: float(values[common, 1].mean()) for name, values in scores.items()} if common.any() else {}
+    delta = scores["assist_pool"][:, 0] - scores["baseline"][:, 0]
+    return dict(evidence="DEVELOPMENT_DATE_ORDER_ONLY", rows=len(data),
+                games=data.game.nunique(), dates=data.date.nunique(), excluded=excluded,
+                observed_zero=float((actual == 0).mean()), models=results,
+                common_finite_log_loss=dict(rows=int(common.sum()), means=finite),
+                paired_crps=dict(delta=float(delta.mean()), date_ci95=interval(data, delta, "date"),
+                                 game_ci95=interval(data, delta, "game")))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("population_directory", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(evaluate(load(args.population_directory)), indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
