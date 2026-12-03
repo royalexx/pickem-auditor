@@ -1,0 +1,48 @@
+{
+  "all_models_common_scores": {
+    "PA-V25-FINAL-BOX-EMPIRICAL-1": {
+      "crps": 0.9524554398148148,
+      "infinite_log_loss": 26,
+      "log_loss": null,
+      "rows": 120
+    },
+    "PA-V25-NBA-ASSIST-PRIOR-TEAM-POOL-1": {
+      "crps": 0.9462163650652653,
+      "infinite_log_loss": 0,
+      "log_loss": 1.874329773738304,
+      "rows": 120
+    },
+    "PA-V25-NBA-ASSIST-SAME-MEAN-POISSON-1": {
+      "crps": 0.9472195143581252,
+      "infinite_log_loss": 0,
+      "log_loss": 1.8852892680021753,
+      "rows": 120
+    }
+  },
+  "core_sha256": "dbf9eeb4ff5b3f420a055079ed33693b39a35b29e334fe498ac65d39542b62e6",
+  "coverage": {
+    "PA-V25-NBA-ASSIST-PRIOR-TEAM-POOL-1_forecast_rows": 161,
+    "PA-V25-NBA-ASSIST-PRIOR-TEAM-POOL-1_scored_rows": 120,
+    "PA-V25-NBA-ASSIST-SAME-MEAN-POISSON-1_forecast_rows": 161,
+    "PA-V25-NBA-ASSIST-SAME-MEAN-POISSON-1_scored_rows": 120,
+    "all_models_common_rows": 120,
+    "planned_candidates": 186
+  },
+  "day": "2025-11-18",
+  "earlier_finals": 199,
+  "events": 6,
+  "evidence": "historical_schema_and_reconstructed_deadline_simulation",
+  "model_hashes": {
+    "PA-V25-NBA-ASSIST-PRIOR-TEAM-POOL-1": "c8517b19d935e2636eb0d97f77300447f4cd9073d0fedf70a39a7b8879e33ae9",
+    "PA-V25-NBA-ASSIST-SAME-MEAN-POISSON-1": "2dce30eae1c8f482ba103de4091b3c4310a8afe167d8e722cb15b873d297f746"
+  },
+  "packet_hashes": {
+    "401810104": "98df1b6db322f8cf082a3dcdaaf6ce60a6d90db9b5fcf40fe22a360aaaecc819",
+    "401810105": "6da84b007ff566de3f1ed71e2e1bc4f76cc98297564c4d8aa61eb7084961b955",
+    "401810106": "4205eb83ac851dd737fca37c8e8d9727124064660fb43c94d19df086e7ffdfc9",
+    "401810107": "14d253a48ca98898ef2783b326d6a496cbcbd9dcfbf0d47e7824bbb074494592",
+    "401810108": "85c94d3031b37097c62b2e00308cb2ad301c6909f52daf001ce9b47c9249a457",
+    "401810109": "9fb14b3e9c91d90ebe1e774f007b3e0c654adbf429725de66ecf741e7d98aa7e"
+  },
+  "plan_sha256": "e417718e16a9b59cc4702b180e343f8eefc01019f7502fcc1c3847ddbfe3fd02"
+}
