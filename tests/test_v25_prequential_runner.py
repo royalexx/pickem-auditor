@@ -246,3 +246,47 @@ def test_unpriced_issuance_interval_does_not_create_pick_confidence(tmp_path, da
     assert report["models"]["ref"]["distribution_interval"]["scored"] == 40
     law = analytic_law({"family": "poisson", "rate": 2}, masses)
     assert predictive_interval(None, law)["upper"] == 4
+
+
+def test_artificial_threshold_simulation_cli_keeps_original_locks(tmp_path, dataset):
+    design, slates, outcomes = dataset
+    first = slates[9]
+    for row in first["candidates"]:
+        row["offer"] = None
+    last_actual = outcomes[-1]
+    last_actual.update(status="dnp", actual=None)
+    root = tmp_path / "locks"
+    replay(design, slates, outcomes, root)
+    before = {p.name: p.read_bytes() for p in root.iterdir()}
+    slate_path, outcome_path = tmp_path / "slates.json", tmp_path / "outcomes.json"
+    slate_path.write_text(json.dumps(slates))
+    outcome_path.write_text(json.dumps(outcomes))
+    simulation, report = tmp_path / "simulation.json", tmp_path / "scores.json"
+    command = [sys.executable, "-m", "research.prequential.artificial_threshold_sim"]
+    subprocess.check_call([*command, "freeze", str(root), str(slate_path), str(simulation)])
+    freeze = json.loads(simulation.read_bytes())
+    row = freeze["days"][9]["rows"][0]
+    assert row["threshold"] == "5/2" and row["models"]["ref"]["probabilities"] == {"over": "1/2", "under": "1/2"}
+    subprocess.check_call([*command, "score", str(root), str(slate_path), str(simulation), str(outcome_path), str(report)])
+    result = json.loads(report.read_bytes())
+    assert result["official_pick_confidence"] is None and result["official_pick_rank"] is None
+    over, under = (result["models"]["ref"][side] for side in ("over", "under"))
+    assert over["raw"]["scored"] == under["raw"]["scored"] == 39
+    assert over["counts"]["outcome_dnp"] == 1
+    assert over["calibrated"]["scored"] == 39 and under["calibrated"]["scored"] == 39
+    assert over["raw"]["brier"] == .25 and over["raw"]["ece"] == .5
+    assert all((root / name).read_bytes() == contents for name, contents in before.items())
+
+
+def test_artificial_simulation_prior_gate_and_strict_release(tmp_path, dataset):
+    from research.prequential.artificial_threshold_sim import freeze, score
+    from research.prequential.run import index_outcomes
+
+    design, slates, outcomes = dataset
+    for row in outcomes[:36]:
+        row["observed_at"] = (datetime.fromisoformat(slates[10]["cutoff_at"]) + timedelta(microseconds=1)).isoformat()
+    root = tmp_path / "locks"
+    replay(design, slates, outcomes, root)
+    result = score(freeze(root, slates), index_outcomes(slates, outcomes))["models"]["ref"]["over"]
+    assert result["counts"]["thin_prior_support"] == 8
+    assert result["calibrated"]["scored"] == 32

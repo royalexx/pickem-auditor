@@ -146,8 +146,8 @@ def analytic_score(leaves, actual):
     return score
 
 
-def predictive_interval(mass, leaves):
-    """Inclusive equal-tailed central 80% count interval, independent of offers."""
+def count_quantiles(mass, leaves, probabilities):
+    """Quantiles of a discrete law, with an explicit analytical search limit."""
     support = (list(mass) if leaves is None else
                [x for _, dist, _, _ in leaves if isinstance(dist, dict) for x in dist])
     low, limit = min([0, *support]), max([100_000_000, *support])
@@ -173,7 +173,12 @@ def predictive_interval(mass, leaves):
                 left = middle + 1
         return left
 
-    lower, upper = quantile(Fraction(1, 10)), quantile(Fraction(9, 10))
+    return [quantile(probability) for probability in probabilities]
+
+
+def predictive_interval(mass, leaves):
+    """Inclusive equal-tailed central 80% count interval, independent of offers."""
+    lower, upper = count_quantiles(mass, leaves, (Fraction(1, 10), Fraction(9, 10)))
     if lower is None or upper is None:
         return {"status": "INTERVAL_COMPUTATION_LIMIT", "nominal_coverage": .8}
     return {"status": "AVAILABLE", "nominal_coverage": .8, "lower": lower, "upper": upper,
