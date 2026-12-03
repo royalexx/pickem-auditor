@@ -21,25 +21,28 @@ def load(root, name):
         return list(csv.DictReader(f))
 
 
-def games(root):
+def games(root, season=2025, through=None):
+    seasons = {str(year) for year in range(season - 2, season + 1)}
     for row in load(root, "games.csv"):
-        if row["game_type"] != "REG" or row["season"] not in ("2023", "2024", "2025"):
+        if row["game_type"] != "REG" or row["season"] not in seasons:
+            continue
+        if through and row["gameday"] > through:
             continue
         kickoff = datetime.fromisoformat(row["gameday"] + "T" + row["gametime"]).replace(tzinfo=EASTERN).astimezone(timezone.utc)
         for side in ("home", "away"):
             yield {"event_id": row["game_id"], "team_id": row[side + "_team"],
                    "player_id": row[side + "_qb_id"], "coach": row[side + "_coach"],
-                   "season": int(row["season"]), "week": f'{row["season"]}-{int(row["week"]):02}',
+                   "season": int(row["season"]), "final_recorded": bool(row["home_score"] and row["away_score"]), "week": f'{row["season"]}-{int(row["week"]):02}',
                    "kickoff": kickoff, "available": kickoff + LAG}
 
 
-def locked_targets(schedule):
+def locked_targets(schedule, season=2025):
     by_team = defaultdict(list)
     for game in schedule:
         by_team[game["team_id"]].append(game)
     targets, sources, prior = [], [], {}
     for game in schedule:
-        if game["season"] != 2025:
+        if game["season"] != season:
             continue
         freeze = game["kickoff"] - timedelta(hours=1)
         earlier = [g for g in by_team[game["team_id"]]
@@ -75,11 +78,11 @@ def calibration(rows):
     return report
 
 
-def run(root):
-    schedule = sorted(games(root), key=lambda g: (g["kickoff"], g["event_id"], g["team_id"]))
-    targets, sources, prior = locked_targets(schedule)
+def run(root, *, season=2025, through=None, first_scored_week=None):
+    schedule = sorted(games(root, season, through), key=lambda g: (g["kickoff"], g["event_id"], g["team_id"]))
+    targets, sources, prior = locked_targets(schedule, season)
     stats = {}
-    for year in (2023, 2024, 2025):
+    for year in range(season - 2, season + 1):
         rows = load(root, f"stats_player_week_{year}.csv")
         for k, row in index((r for r in rows if r["attempts"] != ""),
                             lambda r: (r["game_id"], r["team"], r["player_id"])).items():
@@ -88,22 +91,27 @@ def run(root):
                 "kickoff_at": g["kickoff"].isoformat(), "available_at": g["available"].isoformat(),
                 "pass_attempts": stats[key(g)], "started": True}
                for g in schedule if g["player_id"] and key(g) in stats]
-    bundle = {"schema": "nfl-qb-starter-volume-1", "baseline_cutoff_at": "2025-09-01T00:00:00Z",
+    bundle = {"schema": "nfl-qb-starter-volume-1", "baseline_cutoff_at": f"{season}-09-01T00:00:00Z",
               "history": history, "targets": targets, "starter_receipts": sources}
     ledger = forecast(bundle, root, starter_resolver=lambda source, *_: source["player_id"])
 
-    finals = {(g["event_id"], g["team_id"]): g for g in schedule if g["season"] == 2025}
+    finals = {(g["event_id"], g["team_id"]): g for g in schedule if g["season"] == season}
     attempts = Counter()
     for (event_id, team_id, _), y in stats.items():
-        if event_id.startswith("2025_"):
+        if event_id.startswith(f"{season}_"):
             attempts[event_id, team_id] += y
-    team_stats = index(load(root, "stats_team_week_2025.csv"), lambda r: (r["game_id"], r["team"]))
+    team_stats = index(load(root, f"stats_team_week_{season}.csv"), lambda r: (r["game_id"], r["team"]))
     pfr = defaultdict(set)
     for row in load(root, "players.csv"):
         if row["gsis_id"] and row["pfr_id"]:
             pfr[row["gsis_id"]].add(row["pfr_id"])
-    snaps = index((r for r in load(root, "snap_counts_2025.csv") if r["pfr_player_id"]),
+    snaps = index((r for r in load(root, f"snap_counts_{season}.csv") if r["pfr_player_id"]),
                   lambda r: (r["game_id"], r["team"], r["pfr_player_id"]))
+    if first_scored_week is not None:
+        scored = [g for g in finals.values() if g["week"] >= first_scored_week]
+        if not scored or any(not g["final_recorded"] or (g["event_id"], g["team_id"]) not in team_stats
+                             for g in scored):
+            raise ValueError("static schedule or team results incomplete for locked window")
     outcomes = []
     continuity = {key(target): target["continuity"] for target in targets}
     for row in ledger:
@@ -136,7 +144,7 @@ def run(root):
         if y is not None:
             outcomes.append({"event_id": identity[0], "team_id": identity[1], "player_id": qb,
                              "available_at": observed["available"].isoformat(), "pass_attempts": y})
-    scoring = evaluate(ledger, outcomes)
+    scoring = evaluate(ledger, outcomes, first_scored_week=first_scored_week)
     scoring["calibration"] = calibration(ledger)
     scoring["calibration_by_week"] = {w: calibration([r for r in ledger if r["week"] == w])
                                        for w in scoring["by_week"]}

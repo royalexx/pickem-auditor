@@ -1,0 +1,333 @@
+{
+  "gates": {
+    "advance_for_shadow_evaluation": false,
+    "checks": {
+      "coverage_drop_at_most_2pp": true,
+      "lower_log_loss": true,
+      "lower_zero_brier": true,
+      "overall_crps_not_higher": true,
+      "overall_sample_at_least_50": true,
+      "overall_zero_gap_at_most_5pp": true,
+      "uncertain_crps_not_higher": false,
+      "uncertain_sample_at_least_10": false,
+      "uncertain_zero_gap_at_most_10pp": false,
+      "width_increase_at_most_6": false
+    }
+  },
+  "inputs_sha256": {
+    "games.csv": "6d93ff5e1cc28b56657ccf74d167de0c63bb461dd1b178b349a2ce7fdcd0fcfb",
+    "players.csv": "c07ef2620cd55c00f72921146d171025de587649202eaaf5b4c50d01db48fd61",
+    "snap_counts_2026.csv": "0556d3c0200c6cce92d22c39157a7bc45cc8185c72784a48cbd854b33f256d6f",
+    "stats_player_week_2024.csv": "6c31b380a3bce9adada93cad353d92a0aa7b6e49d7b59d6fe5409f00abfef68f",
+    "stats_player_week_2025.csv": "f7b117394e1435efd368e31ed8a83fe14188c4f96d886b0e8930d986bb75bc1b",
+    "stats_player_week_2026.csv": "b94420aa3b86b6162c91bcf109527fd621e6c7e42b36978b87bbc8feb3dfcbec",
+    "stats_team_week_2026.csv": "9fe411d983392a7dea6ae58574420825412916770344702956de66dd6b191018"
+  },
+  "mode": "2026_later_temporal_presumed_starter",
+  "scoring": {
+    "all": {
+      "actual_missing": 0,
+      "hurdle": {
+        "bias": 0.8268788847393778,
+        "central_80_covered": 0.803921568627451,
+        "central_80_width": 33.470588235294116,
+        "crps": 7.127833576141048,
+        "expected_zeros": 5.762041611137215,
+        "log_loss": 3.4525506559339365,
+        "p_zero": 0.11298120806151402,
+        "zero_actual_log_loss": 2.2422656550155398,
+        "zero_brier": 0.1216630568959879
+      },
+      "observed_zero_rate": 0.13725490196078433,
+      "paired_delta_intervals": {
+        "bias": {
+          "clusters": 2,
+          "status": "insufficient_clusters"
+        },
+        "crps": {
+          "clusters": 2,
+          "status": "insufficient_clusters"
+        },
+        "log_loss": {
+          "clusters": 2,
+          "status": "insufficient_clusters"
+        }
+      },
+      "scheduled": 58,
+      "scheduled_participation": {
+        "on_field_positive_attempts": 51,
+        "unmatched_snaps_zero_attempts": 7
+      },
+      "scheduled_start_labels": {
+        "did_not_start": 6,
+        "started": 52
+      },
+      "scored": 51,
+      "scored_participation": {
+        "on_field_positive_attempts": 44,
+        "unmatched_snaps_zero_attempts": 7
+      },
+      "scored_start_labels": {
+        "did_not_start": 6,
+        "started": 45
+      },
+      "scored_zeros": 7,
+      "unscored": 7,
+      "volume": {
+        "bias": 4.350396825396824,
+        "central_80_covered": 0.7647058823529411,
+        "central_80_width": 25.15686274509804,
+        "crps": 7.314583327360904,
+        "expected_zeros": 0.06033307062029471,
+        "log_loss": 4.994416935396107,
+        "p_zero": 0.001183001384711661,
+        "zero_actual_log_loss": 14.236254564113148,
+        "zero_brier": 0.13650347023461754
+      }
+    },
+    "by_continuity": {
+      "stable": {
+        "actual_missing": 0,
+        "hurdle": {
+          "bias": 1.6038420091121905,
+          "central_80_covered": 0.782608695652174,
+          "central_80_width": 32.82608695652174,
+          "crps": 7.053973951841013,
+          "expected_zeros": 4.030385911744436,
+          "log_loss": 3.475842456888025,
+          "p_zero": 0.08761708503792252,
+          "zero_actual_log_loss": 2.442055131811831,
+          "zero_brier": 0.11542159974670735
+        },
+        "observed_zero_rate": 0.13043478260869565,
+        "paired_delta_intervals": {
+          "bias": {
+            "clusters": 2,
+            "status": "insufficient_clusters"
+          },
+          "crps": {
+            "clusters": 2,
+            "status": "insufficient_clusters"
+          },
+          "log_loss": {
+            "clusters": 2,
+            "status": "insufficient_clusters"
+          }
+        },
+        "scheduled": 49,
+        "scheduled_participation": {
+          "on_field_positive_attempts": 43,
+          "unmatched_snaps_zero_attempts": 6
+        },
+        "scheduled_start_labels": {
+          "did_not_start": 5,
+          "started": 44
+        },
+        "scored": 46,
+        "scored_participation": {
+          "on_field_positive_attempts": 40,
+          "unmatched_snaps_zero_attempts": 6
+        },
+        "scored_start_labels": {
+          "did_not_start": 5,
+          "started": 41
+        },
+        "scored_zeros": 6,
+        "unscored": 3,
+        "volume": {
+          "bias": 4.417753623188404,
+          "central_80_covered": 0.7608695652173914,
+          "central_80_width": 25.08695652173913,
+          "crps": 7.395100521356451,
+          "expected_zeros": 0.01630413405947529,
+          "log_loss": 5.157579154654797,
+          "p_zero": 0.000354437696945115,
+          "zero_actual_log_loss": 15.94481255909438,
+          "zero_brier": 0.1303940665979524
+        }
+      },
+      "uncertain": {
+        "actual_missing": 0,
+        "hurdle": {
+          "bias": -6.321181859490499,
+          "central_80_covered": 1.0,
+          "central_80_width": 39.4,
+          "crps": 7.807342119701363,
+          "expected_zeros": 1.7316556993927779,
+          "log_loss": 3.2382660871563247,
+          "p_zero": 0.34633113987855557,
+          "zero_actual_log_loss": 1.043528794237791,
+          "zero_brier": 0.1790844626693691
+        },
+        "observed_zero_rate": 0.2,
+        "paired_delta_intervals": {
+          "bias": {
+            "clusters": 2,
+            "status": "insufficient_clusters"
+          },
+          "crps": {
+            "clusters": 2,
+            "status": "insufficient_clusters"
+          },
+          "log_loss": {
+            "clusters": 2,
+            "status": "insufficient_clusters"
+          }
+        },
+        "scheduled": 9,
+        "scheduled_participation": {
+          "on_field_positive_attempts": 8,
+          "unmatched_snaps_zero_attempts": 1
+        },
+        "scheduled_start_labels": {
+          "did_not_start": 1,
+          "started": 8
+        },
+        "scored": 5,
+        "scored_participation": {
+          "on_field_positive_attempts": 4,
+          "unmatched_snaps_zero_attempts": 1
+        },
+        "scored_start_labels": {
+          "did_not_start": 1,
+          "started": 4
+        },
+        "scored_zeros": 1,
+        "unscored": 4,
+        "volume": {
+          "bias": 3.730714285714284,
+          "central_80_covered": 0.8,
+          "central_80_width": 25.8,
+          "crps": 6.573825142601879,
+          "expected_zeros": 0.044028936560819416,
+          "log_loss": 3.493324518216159,
+          "p_zero": 0.008805787312163884,
+          "zero_actual_log_loss": 3.9849065942257473,
+          "zero_brier": 0.1927099836919367
+        }
+      }
+    },
+    "by_week": {
+      "2026-11": {
+        "actual_missing": 0,
+        "hurdle": {
+          "bias": -2.098988850886957,
+          "central_80_covered": 0.8695652173913043,
+          "central_80_width": 33.91304347826087,
+          "crps": 6.101763537591864,
+          "expected_zeros": 2.589221799493536,
+          "log_loss": 3.5009282220746267,
+          "p_zero": 0.11257486084754505,
+          "zero_actual_log_loss": 1.727534870930227,
+          "zero_brier": 0.0666737775904513
+        },
+        "observed_zero_rate": 0.08695652173913043,
+        "paired_delta_intervals": {
+          "bias": {
+            "clusters": 1,
+            "status": "insufficient_clusters"
+          },
+          "crps": {
+            "clusters": 1,
+            "status": "insufficient_clusters"
+          },
+          "log_loss": {
+            "clusters": 1,
+            "status": "insufficient_clusters"
+          }
+        },
+        "scheduled": 26,
+        "scheduled_participation": {
+          "on_field_positive_attempts": 24,
+          "unmatched_snaps_zero_attempts": 2
+        },
+        "scheduled_start_labels": {
+          "did_not_start": 2,
+          "started": 24
+        },
+        "scored": 23,
+        "scored_participation": {
+          "on_field_positive_attempts": 21,
+          "unmatched_snaps_zero_attempts": 2
+        },
+        "scored_start_labels": {
+          "did_not_start": 2,
+          "started": 21
+        },
+        "scored_zeros": 2,
+        "unscored": 3,
+        "volume": {
+          "bias": 1.3617149758454092,
+          "central_80_covered": 0.782608695652174,
+          "central_80_width": 25.347826086956523,
+          "crps": 6.169183860069426,
+          "expected_zeros": 0.026751871623454465,
+          "log_loss": 3.9188879820710865,
+          "p_zero": 0.0011631248531936724,
+          "zero_actual_log_loss": 7.687515494611306,
+          "zero_brier": 0.08535485119745875
+        }
+      },
+      "2026-12": {
+        "actual_missing": 0,
+        "hurdle": {
+          "bias": 3.2302702390038673,
+          "central_80_covered": 0.75,
+          "central_80_width": 33.107142857142854,
+          "crps": 7.9706768220921616,
+          "expected_zeros": 3.172819811643678,
+          "log_loss": 3.4128119408897972,
+          "p_zero": 0.11331499327298851,
+          "zero_actual_log_loss": 2.448157968649665,
+          "zero_brier": 0.16683282203982155
+        },
+        "observed_zero_rate": 0.17857142857142858,
+        "paired_delta_intervals": {
+          "bias": {
+            "clusters": 1,
+            "status": "insufficient_clusters"
+          },
+          "crps": {
+            "clusters": 1,
+            "status": "insufficient_clusters"
+          },
+          "log_loss": {
+            "clusters": 1,
+            "status": "insufficient_clusters"
+          }
+        },
+        "scheduled": 32,
+        "scheduled_participation": {
+          "on_field_positive_attempts": 27,
+          "unmatched_snaps_zero_attempts": 5
+        },
+        "scheduled_start_labels": {
+          "did_not_start": 4,
+          "started": 28
+        },
+        "scored": 28,
+        "scored_participation": {
+          "on_field_positive_attempts": 23,
+          "unmatched_snaps_zero_attempts": 5
+        },
+        "scored_start_labels": {
+          "did_not_start": 4,
+          "started": 24
+        },
+        "scored_zeros": 5,
+        "unscored": 4,
+        "volume": {
+          "bias": 6.805385487528343,
+          "central_80_covered": 0.75,
+          "central_80_width": 25.0,
+          "crps": 8.25544717549319,
+          "expected_zeros": 0.03358119899684024,
+          "log_loss": 5.8778871470559455,
+          "p_zero": 0.0011993285356014373,
+          "zero_actual_log_loss": 16.855750191913884,
+          "zero_brier": 0.17851840730085514
+        }
+      }
+    }
+  }
+}

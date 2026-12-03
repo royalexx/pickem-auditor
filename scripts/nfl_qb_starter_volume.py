@@ -167,7 +167,7 @@ def summary(rows):
     return out
 
 
-def evaluate(ledger, outcomes):
+def evaluate(ledger, outcomes, *, first_scored_week=None):
     actuals = index(outcomes, key)
     for row in ledger:
         actual = actuals.get(key(row))
@@ -179,7 +179,7 @@ def evaluate(ledger, outcomes):
             continue
         y = count(actual["pass_attempts"])
         row.update(outcome_status="explicit_actual", actual=y)
-        if row["status"] == "paired_forecast":
+        if row["status"] == "paired_forecast" and (first_scored_week is None or row["week"] >= first_scored_week):
             row["scores"] = {m: scores(row[m], y) for m in ("baseline", "challenger")}
     paired = [r for r in ledger if "scores" in r]
     weeks = defaultdict(list)

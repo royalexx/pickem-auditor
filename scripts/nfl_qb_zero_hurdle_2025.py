@@ -68,13 +68,14 @@ def participation(row):
     return "unmatched_snaps_zero_attempts" if row["actual"] == 0 else "unmatched_snaps_positive_attempts"
 
 
-def evaluate(rows):
+def evaluate(rows, *, first_scored_week=None):
     for i, risk, group_n, overall_n in zero_forecasts(rows):
         row = rows[i]
         row.update(hurdle_p_zero=risk, prior_group_labels=group_n, prior_all_labels=overall_n,
                    participation_outcome=participation(row))
         if "scores" in row:
             row["hurdle_scores"] = scores(row["challenger"], row["actual"], zero_mass=risk)
+    rows = [r for r in rows if first_scored_week is None or r["week"] >= first_scored_week]
     return {"all": summarize(rows),
             "by_continuity": {g: summarize([r for r in rows if r["continuity"] == g])
                               for g in ("stable", "uncertain")},
