@@ -28,3 +28,13 @@ Blocks and hits keep their existing full-law replay and thresholds.
 No archived price or line is fabricated. Goalies receive a separate
 source inventory for explicit starters, shots faced, saves and workload;
 starter-scoped evidence supplies no unconditional probability of playing.
+
+The starter-only extension uses the unchanged `c0a71d6` model and
+comparison, with static goalie boxes from the same releases. Require two
+unambiguous starters with explicit positive TOI and reconciled
+shots = saves + goals in a game for scored pairs. Build candidate identities
+from earlier starts, use prior team SOG only, and admit results using the
+same calendar embargo. Assess shots and saves CRPS/log loss, 30+ shots and
+25+ saves calibration, and joint log loss. Season resets and fixed
+coefficients apply throughout. No start or appearance probability is
+inferred, since enrolled pregame goalie eligibility is absent.
