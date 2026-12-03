@@ -61,3 +61,32 @@ def test_lock_preserves_all_named_candidates_and_checks_prior_hash(tmp_path):
     assert selected["forecasts"] == [["BOS", "p", {"family": "equal_weight_poisson_mixture",
                                                    "rates": [1., 5., 3., 3.]}],
                                       ["BOS", "q", None]]
+
+
+def test_full_evaluation_serializes_paired_wins(tmp_path, monkeypatch):
+    import gzip
+    import json
+    from research.nba_ws2 import early_count_tuning as tuning
+    from research.nba_ws2.sequential_count_replay import input_rows
+
+    monkeypatch.setattr(tuning, "DECADE", (2017,))
+    (tmp_path / "assists").mkdir()
+    shard = tmp_path / "assists" / "2017.jsonl.gz"
+    with gzip.open(shard, "wt") as stream:
+        stream.write(json.dumps({"sport": "NBA", "stat": "assists", "season": "2017",
+                                 "game_id": "g", "player_id": "p", "team": "BOS",
+                                 "workload": 25, "value": 3}) + "\n")
+    _, manifest = input_rows(tmp_path, "assists", [2017])
+    prior = tmp_path / "prior.gz"
+    with gzip.open(prior, "wt") as stream:
+        laws = {"prior_pool": mixture((1., 5.)), "same_mean_poisson": poisson(3.)}
+        for row in (
+            {"kind": "manifest", "stat": "assists", "inputs": manifest},
+            {"kind": "game", "day": "2016-11-06", "game_id": "g", "state_sha256": "state",
+             "forecasts": [{"team": "BOS", "player_id": "p", "laws": laws}]},
+        ):
+            stream.write(json.dumps(row) + "\n")
+    result = tuning.evaluate(tmp_path, "assists", prior, {"setting": 1.},
+                             tuning.source_hash(prior), tmp_path / "locked.gz")
+    assert result["pairs"]["early_tuned__vs__prior_pool"]["game_ties"] == 1
+    json.dumps(result, allow_nan=False)

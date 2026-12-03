@@ -286,8 +286,8 @@ def evaluate(root, stat, source, config, expected_hash, selected_path):
             continue
         difference, count = np.sum(list(by_date.values()), axis=0)
         left, right, finite = common_loss[pair]
-        wins = sum(delta < -1e-12 for delta in games[pair].values())
-        ties = sum(abs(delta) <= 1e-12 for delta in games[pair].values())
+        wins = sum(bool(delta < -1e-12) for delta in games[pair].values())
+        ties = sum(bool(abs(delta) <= 1e-12) for delta in games[pair].values())
         pairs["__vs__".join(pair)] = {
             "rows": int(count), "games": len(games[pair]), "dates": len(by_date),
             "crps_delta": float(difference / count), "date_block_ci95": paired_interval(by_date),
