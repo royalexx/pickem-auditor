@@ -96,16 +96,16 @@ def overtime_training(rows):
         'limitation':'OT inferred from rounded team exposure outcomes for train-only frequency; not official period labels'}
 
 
-def fit(train,source_manifest,code_commit,ot):
+def fit(train,source_manifest,code_commit,ot, *, alpha=100., training_cutoff="2024-04-15T00:00:00Z"):
     cohorts={'ALL':{'mean':float(train.workload.mean()),'variance':float(train.workload.var())}}
     for key,g in train.groupby('cohort'):
         cohorts[key]={'mean':float(g.workload.mean()),'variance':float(g.workload.var()),'n':len(g)}
     x=train[list(FEATURES)].to_numpy(); y=train.workload.to_numpy()
     center=x.mean(axis=0); scale=x.std(axis=0);scale[scale<1e-8]=1
-    ridge=Ridge(alpha=100.).fit((x-center)/scale,y)
+    ridge=Ridge(alpha=alpha).fit((x-center)/scale,y)
     model=MinutesModel(cohorts,{'M0':{},'M1':{},'M2':{}},center.tolist(),scale.tolist(),
         ridge.coef_.tolist(),float(ridge.intercept_),ot[0],ot[1],
-        '2024-04-15T00:00:00Z',source_manifest,code_commit)
+        training_cutoff,source_manifest,code_commit)
     for name in ('M0','M1','M2'):
         pred=np.array([model.parameters(name,{k:row[k] for k in FEATURES},row['position'])[0] for row in train.to_dict('records')])
         for state in ('low','mid','high'):
