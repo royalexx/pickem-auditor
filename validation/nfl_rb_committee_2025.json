@@ -1,0 +1,491 @@
+{
+  "coverage": {
+    "candidate_missing_stat_and_snaps": 216,
+    "candidate_observed_zero_offensive_snaps": 57,
+    "candidate_positive_snaps_missing_carries": 35,
+    "insufficient_prior_team_games": 96,
+    "no_candidates_with_sufficient_prior_team_games": 0,
+    "outside_pregame_universe_explicit_zero_unresolved_snaps": 2,
+    "outside_pregame_universe_observed_played": 380,
+    "outside_pregame_universe_observed_zero_offensive_snaps": 143,
+    "outside_pregame_universe_positive_snaps_missing_carries": 20,
+    "paired_observed_played": 1076,
+    "pregame_candidates": 1384,
+    "scheduled_team_games": 544,
+    "team_games_with_forecasts": 448,
+    "unlinked_rb_snap_rows": 7,
+    "unreconciled_current_team_games": 0
+  },
+  "inputs_sha256": {
+    "games.csv": "6d93ff5e1cc28b56657ccf74d167de0c63bb461dd1b178b349a2ce7fdcd0fcfb",
+    "players.csv": "c07ef2620cd55c00f72921146d171025de587649202eaaf5b4c50d01db48fd61",
+    "snap_counts_2025.csv": "3fc2deb0e9ad86d34d4578cb80bb21c95253e088ee22ca028adf46f7485eff1f",
+    "stats_player_week_2025.csv": "f7b117394e1435efd368e31ed8a83fe14188c4f96d886b0e8930d986bb75bc1b",
+    "stats_team_week_2025.csv": "f27f6ae1d97cd606b34f25e653b3e1f590c61b8c4b3a7b4e120fe51e82467064"
+  },
+  "metrics": {
+    "above_p90": {
+      "bootstrap": {
+        "game": {
+          "clusters": 224,
+          "lower_95": 0.012785388127853882,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.039126478616924476
+        },
+        "week": {
+          "clusters": 15,
+          "lower_95": 0.00929368029739777,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.04035874439461883
+        }
+      },
+      "committee": 0.21189591078066913,
+      "control": 0.18680297397769516,
+      "delta": 0.02509293680297398
+    },
+    "advance": false,
+    "advance_checks": {
+      "absolute_bias_not_worse": false,
+      "coverage_error_nondegradation": true,
+      "crps_lower": false,
+      "log_loss_lower": false,
+      "no_zero_mass_actuals": false,
+      "week_crps_upper_below_zero": false,
+      "width_increase_at_most_two": true
+    },
+    "bias": {
+      "bootstrap": {
+        "game": {
+          "clusters": 224,
+          "lower_95": -0.687421532955195,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": -0.5323025977796542
+        },
+        "week": {
+          "clusters": 15,
+          "lower_95": -0.6837095411613343,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": -0.5328544608822361
+        }
+      },
+      "committee": -0.8874383955315018,
+      "control": -0.27874070631970094,
+      "delta": -0.6086976892118009
+    },
+    "coverage_80": {
+      "bootstrap": {
+        "game": {
+          "clusters": 224,
+          "lower_95": 0.009107468123861567,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.04570383912248629
+        },
+        "week": {
+          "clusters": 15,
+          "lower_95": 0.001834862385321101,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.05223880597014925
+        }
+      },
+      "committee": 0.6970260223048327,
+      "control": 0.6700743494423792,
+      "delta": 0.02695167286245353
+    },
+    "crps": {
+      "bootstrap": {
+        "game": {
+          "clusters": 224,
+          "lower_95": -0.001898218020796796,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.11122212312633051
+        },
+        "week": {
+          "clusters": 15,
+          "lower_95": -0.006642785449561545,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.11941096573430399
+        }
+      },
+      "committee": 2.7239452747476034,
+      "control": 2.6675716862681416,
+      "delta": 0.056373588479461695
+    },
+    "log_loss": {
+      "committee": null,
+      "control": 3.3071024617968128,
+      "delta": null
+    },
+    "observed_zero_rate": 0.10315985130111524,
+    "observed_zeros": 111,
+    "outside_support": {
+      "committee": 0.004646840148698885,
+      "control": 0.0,
+      "delta": 0.004646840148698885
+    },
+    "p_zero": {
+      "committee": 0.13725982373588505,
+      "control": 0.08460856063753149,
+      "delta": 0.052651263098353565
+    },
+    "pairs": 1076,
+    "width_80": {
+      "bootstrap": {
+        "game": {
+          "clusters": 224,
+          "lower_95": 0.49672591206735267,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.7312734082397003
+        },
+        "week": {
+          "clusters": 15,
+          "lower_95": 0.5175600739371534,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.7090239410681399
+        }
+      },
+      "committee": 7.461895910780669,
+      "control": 6.849442379182156,
+      "delta": 0.612453531598513
+    },
+    "zero_brier": {
+      "bootstrap": {
+        "game": {
+          "clusters": 224,
+          "lower_95": 0.0026240175294678144,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.014046661458840988
+        },
+        "week": {
+          "clusters": 15,
+          "lower_95": 0.0014020526155935768,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.014611102165348049
+        }
+      },
+      "committee": 0.06681465866248426,
+      "control": 0.05858079476161996,
+      "delta": 0.008233863900864297
+    },
+    "zero_mass_actual": {
+      "committee": 0.004646840148698885,
+      "control": 0.0,
+      "delta": 0.004646840148698885
+    },
+    "zero_mass_cases": [
+      {
+        "actual": 5,
+        "game": "2025_05_WAS_LAC",
+        "player": "00-0037617",
+        "team": "LAC"
+      },
+      {
+        "actual": 4,
+        "game": "2025_13_CIN_BAL",
+        "player": "00-0039796",
+        "team": "BAL"
+      },
+      {
+        "actual": 2,
+        "game": "2025_17_PHI_BUF",
+        "player": "00-0039746",
+        "team": "PHI"
+      },
+      {
+        "actual": 13,
+        "game": "2025_18_IND_HOU",
+        "player": "00-0039603",
+        "team": "HOU"
+      },
+      {
+        "actual": 2,
+        "game": "2025_18_NYJ_BUF",
+        "player": "00-0036187",
+        "team": "BUF"
+      }
+    ]
+  },
+  "weekly_coverage": {
+    "2025-01": {
+      "insufficient_prior_team_games": 32,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 85,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 14,
+      "outside_pregame_universe_positive_snaps_missing_carries": 2,
+      "pregame_candidates": 0,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 0,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-02": {
+      "insufficient_prior_team_games": 32,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 83,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 15,
+      "outside_pregame_universe_positive_snaps_missing_carries": 3,
+      "pregame_candidates": 0,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 0,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-03": {
+      "insufficient_prior_team_games": 32,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 85,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 11,
+      "outside_pregame_universe_positive_snaps_missing_carries": 2,
+      "pregame_candidates": 0,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 0,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-04": {
+      "candidate_missing_stat_and_snaps": 8,
+      "candidate_observed_zero_offensive_snaps": 2,
+      "candidate_positive_snaps_missing_carries": 2,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 13,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 10,
+      "outside_pregame_universe_positive_snaps_missing_carries": 1,
+      "paired_observed_played": 69,
+      "pregame_candidates": 81,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 32,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-05": {
+      "candidate_missing_stat_and_snaps": 12,
+      "candidate_observed_zero_offensive_snaps": 4,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 15,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 7,
+      "paired_observed_played": 63,
+      "pregame_candidates": 79,
+      "scheduled_team_games": 28,
+      "team_games_with_forecasts": 28,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-06": {
+      "candidate_missing_stat_and_snaps": 14,
+      "candidate_observed_zero_offensive_snaps": 2,
+      "candidate_positive_snaps_missing_carries": 3,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_explicit_zero_unresolved_snaps": 1,
+      "outside_pregame_universe_observed_played": 9,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 8,
+      "outside_pregame_universe_positive_snaps_missing_carries": 1,
+      "paired_observed_played": 68,
+      "pregame_candidates": 87,
+      "scheduled_team_games": 30,
+      "team_games_with_forecasts": 30,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-07": {
+      "candidate_missing_stat_and_snaps": 20,
+      "candidate_observed_zero_offensive_snaps": 2,
+      "candidate_positive_snaps_missing_carries": 1,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_explicit_zero_unresolved_snaps": 1,
+      "outside_pregame_universe_observed_played": 7,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 5,
+      "outside_pregame_universe_positive_snaps_missing_carries": 3,
+      "paired_observed_played": 72,
+      "pregame_candidates": 95,
+      "scheduled_team_games": 30,
+      "team_games_with_forecasts": 30,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-08": {
+      "candidate_missing_stat_and_snaps": 16,
+      "candidate_observed_zero_offensive_snaps": 2,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 10,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 4,
+      "paired_observed_played": 65,
+      "pregame_candidates": 83,
+      "scheduled_team_games": 26,
+      "team_games_with_forecasts": 26,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-09": {
+      "candidate_missing_stat_and_snaps": 21,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 1,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 9,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 6,
+      "paired_observed_played": 67,
+      "pregame_candidates": 94,
+      "scheduled_team_games": 28,
+      "team_games_with_forecasts": 28,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-10": {
+      "candidate_missing_stat_and_snaps": 16,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 4,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 5,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 7,
+      "outside_pregame_universe_positive_snaps_missing_carries": 2,
+      "paired_observed_played": 69,
+      "pregame_candidates": 94,
+      "scheduled_team_games": 28,
+      "team_games_with_forecasts": 28,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-11": {
+      "candidate_missing_stat_and_snaps": 13,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 2,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 12,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 5,
+      "paired_observed_played": 71,
+      "pregame_candidates": 91,
+      "scheduled_team_games": 30,
+      "team_games_with_forecasts": 30,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-12": {
+      "candidate_missing_stat_and_snaps": 14,
+      "candidate_observed_zero_offensive_snaps": 4,
+      "candidate_positive_snaps_missing_carries": 2,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 2,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 11,
+      "paired_observed_played": 69,
+      "pregame_candidates": 89,
+      "scheduled_team_games": 28,
+      "team_games_with_forecasts": 28,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-13": {
+      "candidate_missing_stat_and_snaps": 13,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 6,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 3,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 11,
+      "outside_pregame_universe_positive_snaps_missing_carries": 1,
+      "paired_observed_played": 77,
+      "pregame_candidates": 101,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 32,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-14": {
+      "candidate_missing_stat_and_snaps": 9,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 2,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 8,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 5,
+      "paired_observed_played": 71,
+      "pregame_candidates": 87,
+      "scheduled_team_games": 28,
+      "team_games_with_forecasts": 28,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-15": {
+      "candidate_missing_stat_and_snaps": 14,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 1,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 9,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 6,
+      "outside_pregame_universe_positive_snaps_missing_carries": 1,
+      "paired_observed_played": 80,
+      "pregame_candidates": 100,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 32,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-16": {
+      "candidate_missing_stat_and_snaps": 15,
+      "candidate_observed_zero_offensive_snaps": 3,
+      "candidate_positive_snaps_missing_carries": 5,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 6,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 7,
+      "outside_pregame_universe_positive_snaps_missing_carries": 1,
+      "paired_observed_played": 79,
+      "pregame_candidates": 102,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 32,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-17": {
+      "candidate_missing_stat_and_snaps": 14,
+      "candidate_observed_zero_offensive_snaps": 5,
+      "candidate_positive_snaps_missing_carries": 3,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 9,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 4,
+      "outside_pregame_universe_positive_snaps_missing_carries": 2,
+      "paired_observed_played": 79,
+      "pregame_candidates": 101,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 32,
+      "unlinked_rb_snap_rows": 0,
+      "unreconciled_current_team_games": 0
+    },
+    "2025-18": {
+      "candidate_missing_stat_and_snaps": 17,
+      "candidate_observed_zero_offensive_snaps": 3,
+      "candidate_positive_snaps_missing_carries": 3,
+      "insufficient_prior_team_games": 0,
+      "no_candidates_with_sufficient_prior_team_games": 0,
+      "outside_pregame_universe_observed_played": 10,
+      "outside_pregame_universe_observed_zero_offensive_snaps": 7,
+      "outside_pregame_universe_positive_snaps_missing_carries": 1,
+      "paired_observed_played": 77,
+      "pregame_candidates": 100,
+      "scheduled_team_games": 32,
+      "team_games_with_forecasts": 32,
+      "unlinked_rb_snap_rows": 1,
+      "unreconciled_current_team_games": 0
+    }
+  }
+}
