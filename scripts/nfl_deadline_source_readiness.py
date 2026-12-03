@@ -29,7 +29,16 @@ def _scoreboard_event(archive, day, event_id, link, label):
         raise ValueError(f"{label} event missing")
     if event["status"] not in pipeline.UPCOMING:
         raise ValueError(f"{label} event is not pregame")
-    return event
+    # The shared schedule projection keeps team abbreviations. Recover each
+    # side's provider ID from the exact event in the verified source bytes.
+    raw_event, = [item for item in source.decode(receipt)["events"]
+                  if str(item["id"]) == event_id
+                  and core.stamp(core.instant(item["date"])) == event["start"]]
+    competition, = raw_event["competitions"]
+    team_ids = {item["homeAway"]: str(item["team"]["id"]) for item in competition["competitors"]}
+    if any(not re.fullmatch(r"[0-9]+", team_id) for team_id in team_ids.values()):
+        raise ValueError(f"{label} scoreboard has an invalid official team ID")
+    return event, team_ids
 
 
 def review(root, day, event_id):
@@ -44,7 +53,7 @@ def review(root, day, event_id):
         raise ValueError("expected one archived NFL event plan for the Toronto date")
     plan, = matches
     planning = plan["schedule"]
-    event = _scoreboard_event(archive, day, event_id, planning, "planning")
+    event, team_ids = _scoreboard_event(archive, day, event_id, planning, "planning")
     planned_at = core.instant(planning["observed_at"])
     expected, = core.plans(day, "NFL", [event], planning, planned_at)
     if expected != plan:
@@ -70,13 +79,16 @@ def review(root, day, event_id):
         raise ValueError("plan, claim, stage or ready timestamp outside NFL worker window")
     result = staged["result"]
     recheck = result.get("recheck")
-    current = _scoreboard_event(archive, day, event_id, recheck, "recheck")
+    current, current_team_ids = _scoreboard_event(archive, day, event_id, recheck, "recheck")
     if not core.same_event(event, current):
         raise ValueError("recheck event identity changed")
+    if current_team_ids != team_ids:
+        raise ValueError("recheck official team IDs changed")
     if not claimed_at <= core.instant(recheck["observed_at"]) <= staged_at:
         raise ValueError("recheck observation outside claim-to-stage interval")
 
-    return {"status": "NFL_SCHEDULE_EVIDENCE_VERIFIED", "event": event, "plan_sha256": plan_digest,
+    return {"status": "NFL_SCHEDULE_EVIDENCE_VERIFIED", "event": event, "team_ids": team_ids,
+            "plan_sha256": plan_digest,
             "staged_sha256": staged_digest, "planning": planning, "recheck": recheck,
             "claimed_at": claim["started_at"], "staged_at": staged["at"],
             "ready_at": ready["observed_at"], "worker_status": result["status"]}

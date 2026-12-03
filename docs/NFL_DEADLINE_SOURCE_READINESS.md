@@ -23,8 +23,8 @@ Copy the original evidence from the authorized hosted archive at `/work/reports/
 python -m scripts.nfl_deadline_source_readiness /path/to/evidence YYYY-MM-DD ESPN_EVENT_ID
 ```
 
-1. Supply `days/<date>.json` and its planned `sources/<ref>.json`. Verify the raw scoreboard SHA-256 and the receipt's content address. Match exactly one pregame event ID, kickoff, and home and away teams on the Toronto date. Recompute the event plan from that board.
-2. Supply `claims/<key>.json`, `stages/<key>/<event>.json`, `stages/<key>/<event>.ready.json`, and the recheck's `sources/<ref>.json`. The claim and stage identify the same plan. The ready receipt identifies the exact staged packet. Reparse the recheck and corroborate the same pregame event. Provider metadata and unrelated NFL games may change the raw hash.
+1. Supply `days/<date>.json` and its planned `sources/<ref>.json`. Verify the raw scoreboard SHA-256 and the receipt's content address. Match exactly one pregame event ID, kickoff, and home and away teams on the Toronto date. Record each side's ESPN team ID from the raw competitors and recompute the event plan from the scoreboard.
+2. Supply `claims/<key>.json`, `stages/<key>/<event>.json`, `stages/<key>/<event>.ready.json`, and the recheck's `sources/<ref>.json`. The claim and stage identify the same plan. The ready receipt identifies the exact staged packet. Reparse the recheck and corroborate the same pregame event, including the official team ID for each side. Provider metadata and unrelated NFL games may change the raw hash.
 3. Schedule evidence passes when the same event is corroborated and the clocks satisfy `planned ≤ T−60 ≤ claim ≤ recheck observation ≤ stage ≤ ready < T−47`. The command prints both source hashes, the plan and stage hashes, and the worker's status. It exits 1 with the first failed check when the original chain is incomplete or inconsistent. Keep blocked events in the plan denominator.
 4. To establish live NFL seal eligibility, also retain the original model artifact and linked prior FINAL receipts, the exact hosted run IDs and revision, and `seals/<key>.json` and `seals/<key>.check.json`. Confirm at least four explicit played observations for each forecast's latest supported team, the model prepared by T−60 and at most two days old, independent finalization at or after T−45, and matching seal readback strictly before T−30. Reconcile each planned event and each row as forecast, explicit abstention, or failure. Record a separate official FINAL result and grade once available through the cross-sport audit. A schedule check with `NO_QUALIFIED_CANDIDATES` corroborates source identity and still supplies zero forecasts.
 
@@ -32,7 +32,7 @@ The checker trusts the provenance of the archive supplied by its operator. Its S
 
 ## Evidence checkpoint
 
-**Fixture-tested.** Eight NFL tests exercise a valid UTC-midnight rollover, changed raw metadata and unrelated games, a moved kickoff, missing or substituted event ID, duplicated event ID, postponement, absent source bytes, mutated bytes with a refreshed outer hash, and two invalid receipt clocks. The pinned hosted worker staged both clock mutations, one second before the claim and one second after staging. The read-only check rejects both. This records a source gate diagnostic for the coordinator owner. It makes no change to the hosted worker.
+**Fixture-tested.** Nine NFL tests exercise a valid UTC-midnight rollover, changed raw metadata and unrelated games, reordered competitors, a moved kickoff, missing or substituted event ID, duplicated event ID, postponement, absent source bytes, mutated bytes with a refreshed outer hash, and two invalid receipt clocks. Independent QA also found that changing BUF's home team ID from `2` to `999` in a freshly archived recheck passed the original checker at `ce74a772c77094f4969eb799f4261ca11ef2d16e`. The added regression reproduces that failure on the original checker and rejects the mismatch after the fix. The pinned hosted worker still stages the changed team ID and the two clock mutations. These findings are source gate diagnostics for the coordinator owner.
 
 ```bash
 python -m unittest discover -s tests -p test_nfl_deadline_source_readiness.py -v
@@ -40,9 +40,9 @@ python -m pytest -q tests/test_nfl_deadline_source_readiness.py tests/test_v25_f
 python -m pytest -q tests/test_nfl_deadline_source_readiness.py tests/test_v25_*.py
 ```
 
-The focused run passed 8 tests. The deadline integration run passed 23 tests and 2 subtests. The wider V2.5 run passed 219 tests and 90 subtests.
+The focused run passed 9 tests. The wider V2.5 run passed 220 tests and 90 subtests.
 
-Positive fixture cohort is one planned synthetic NFL event and zero candidate rows. One unrelated game appears only in the recheck. Raw planning SHA-256 is `b304b58f9ce856cc399fcd0faa9081748afe35c2791d54e3d633a3e1f2821c3d`. Raw recheck SHA-256 is `705384f74431eec51a08126cd7a31e7abf8b98d418d46e7630d73f9a1127cd3c`. The canonical check document SHA-256 is `52d3f4662381989152966b5ca416d4c3cfb7a2d75ebea59bbbf29e2df57ae8c9`.
+Positive fixture cohort is one planned synthetic NFL event and zero candidate rows. One unrelated game appears only in the recheck, and the selected game's competitors are reordered. Raw planning SHA-256 is `b304b58f9ce856cc399fcd0faa9081748afe35c2791d54e3d633a3e1f2821c3d`. Raw recheck SHA-256 is `a062964990906ca0f52212678bfc61822fb56e75773a8f8d96f182922f73a4bc`. The canonical check document SHA-256 is `2fd99d1707fdf99ed0a97fbce0e5d0a98d4ac781a46cf1514874c4a7f0da3ed3`.
 
 **Live NFL eligibility blocked by evidence.** Read-only Deepnote inspection on December 3 found zero NFL events and zero NFL plans in both completed December 1 and 2 daily bundles. Their independently recomputed canonical body SHA-256 values were `5d2e654eb9c8504b4a43cdfd753e1985fabeb4b70cb0fe2d034ce98877ad6b93` and `e1a368f90c9e04022c2786cbce3b2c8cc9d48497d624faa6c803006d35db57d5`, respectively. The December 3 daily bundle was unavailable at inspection. The next ready step is read-only replay of the existing coordinator's first accessible genuine NFL plan, in-window recheck, staged result, and on-time seal receipts, followed by the separate official FINAL join.
 

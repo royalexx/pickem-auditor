@@ -62,11 +62,13 @@ class NFLSourceReadinessTests(unittest.TestCase):
         # An unrelated later game and a metadata change alter the raw bytes.
         self.board["events"].append(scoreboard_event("401999002", KICKOFF + timedelta(hours=1)))
         self.board["provider_metadata"] = "fresh read"
+        self.board["events"][0]["competitions"][0]["competitors"].reverse()
         self.assertEqual(self.dispatch(), {"NO_QUALIFIED_CANDIDATES": 1})
         files = self.files()
         result = self.check()
         self.assertEqual(result["status"], "NFL_SCHEDULE_EVIDENCE_VERIFIED")
         self.assertEqual(result["event"]["start"], core.stamp(KICKOFF))
+        self.assertEqual(result["team_ids"], {"home": "2", "away": "17"})
         self.assertEqual(result["worker_status"], "NO_QUALIFIED_CANDIDATES")
         self.assertNotEqual(result["planning"]["sha256"], result["recheck"]["sha256"])
         self.assertEqual(result["recheck"]["observed_at"], core.stamp(OPEN))
@@ -76,6 +78,13 @@ class NFLSourceReadinessTests(unittest.TestCase):
         self.board["events"] = [scoreboard_event(kickoff=KICKOFF + timedelta(hours=1))]
         self.assertEqual(self.dispatch(), {"OFFICIAL_SCHEDULE_CHANGED": 1})
         with self.assertRaisesRegex(ValueError, "recheck event identity changed"):
+            self.check()
+
+    def test_same_abbreviation_with_changed_official_team_id_is_rejected(self):
+        competitors = self.board["events"][0]["competitions"][0]["competitors"]
+        competitors[0]["team"]["id"] = "999"
+        self.assertEqual(self.dispatch(), {"NO_QUALIFIED_CANDIDATES": 1})
+        with self.assertRaisesRegex(ValueError, "recheck official team IDs changed"):
             self.check()
 
     def test_missing_id_cannot_be_replaced_with_same_matchup(self):
