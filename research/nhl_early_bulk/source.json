@@ -1,0 +1,202 @@
+{
+  "overlap_2018": {
+    "blocked shots": {
+      "count_mismatches": 0,
+      "external_only": 0,
+      "matches": 45755,
+      "role_mismatches": 50,
+      "team_mismatches": 0,
+      "toi_mismatches": 0,
+      "warehouse_only": 0
+    },
+    "hits": {
+      "count_mismatches": 0,
+      "external_only": 0,
+      "matches": 45755,
+      "role_mismatches": 50,
+      "team_mismatches": 0,
+      "toi_mismatches": 0,
+      "warehouse_only": 0
+    },
+    "shots on goal": {
+      "count_mismatches": 0,
+      "external_only": 0,
+      "matches": 45755,
+      "role_mismatches": 50,
+      "team_mismatches": 0,
+      "toi_mismatches": 0,
+      "warehouse_only": 0
+    }
+  },
+  "seasons": {
+    "2013": {
+      "fixtures": 1230,
+      "goalie_inventory": {
+        "games_two_valid_starters": 1230,
+        "other_played_goalies": 187,
+        "starter_rows": 2460
+      },
+      "rejected": {
+        "zero_or_unavailable_toi": 1
+      },
+      "rows": {
+        "blocked shots": 44275,
+        "hits": 44275,
+        "shots on goal": 44275
+      },
+      "source_assets": {
+        "goalies": {
+          "sha256": "2696bfc706eab1fdc155497ebbe85dc02a7b838c6ae3a918222ac07f99130259",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2014.rds"
+        },
+        "schedule": {
+          "sha256": "23b9e3c11017367b2902ddfd9c08fd028444c80fcb0251d1b1c628427814cf4f",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2014.rds"
+        },
+        "skaters": {
+          "sha256": "db1ae6ad4418cbecb9348abfa058061c9dcc7c64ecdf2773a9a1cff81b09453f",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2014.rds"
+        }
+      }
+    },
+    "2014": {
+      "fixtures": 1230,
+      "goalie_inventory": {
+        "games_two_valid_starters": 1230,
+        "other_played_goalies": 183,
+        "starter_rows": 2460
+      },
+      "rejected": {
+        "zero_or_unavailable_toi": 3
+      },
+      "rows": {
+        "blocked shots": 44274,
+        "hits": 44274,
+        "shots on goal": 44274
+      },
+      "source_assets": {
+        "goalies": {
+          "sha256": "811ca48cc1bb4fd8c801cea99b28dcc8c1767aeae83c272b690472d32aebbd8d",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2015.rds"
+        },
+        "schedule": {
+          "sha256": "c27f53a8fb45b2d896492632283cccd3aca571c63cc58f3cd0c27bf3560c9b4b",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2015.rds"
+        },
+        "skaters": {
+          "sha256": "46f9f9ebe96b1511276731da02519e0406ed998ce48f02519eb9b41f1c2ac2b5",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2015.rds"
+        }
+      }
+    },
+    "2015": {
+      "fixtures": 1230,
+      "goalie_inventory": {
+        "games_two_valid_starters": 1230,
+        "other_played_goalies": 183,
+        "starter_rows": 2460
+      },
+      "rejected": {
+        "zero_or_unavailable_toi": 2
+      },
+      "rows": {
+        "blocked shots": 44278,
+        "hits": 44278,
+        "shots on goal": 44278
+      },
+      "source_assets": {
+        "goalies": {
+          "sha256": "2aa4d5a70190599fd9f1cb0765df8a666ad619599535006c0a691566f5906985",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2016.rds"
+        },
+        "schedule": {
+          "sha256": "82e285272f01716f7661b3219e54eb57157eff6b76ce35672b6bcfa9205774a1",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2016.rds"
+        },
+        "skaters": {
+          "sha256": "22315649a240f0950c4d14c9f84f5f9d6495dbf5c268b6958fa344d409d409af",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2016.rds"
+        }
+      }
+    },
+    "2016": {
+      "fixtures": 1230,
+      "goalie_inventory": {
+        "games_two_valid_starters": 1230,
+        "other_played_goalies": 197,
+        "starter_rows": 2460
+      },
+      "rejected": {
+        "zero_or_unavailable_toi": 3
+      },
+      "rows": {
+        "blocked shots": 44274,
+        "hits": 44274,
+        "shots on goal": 44274
+      },
+      "source_assets": {
+        "goalies": {
+          "sha256": "50c6b1817f56ec7646fc1997d138bbad65ad7120f42b96506388b74bd56a50ad",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2017.rds"
+        },
+        "schedule": {
+          "sha256": "c50665d42250f026a8bbf7a7c970b67d6f973147f6fd9da856daf7bd6d9d5f57",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2017.rds"
+        },
+        "skaters": {
+          "sha256": "39887389f78f1992ca1f5b319a71be86d8c73322b0f92988d1e06bef9e52ffd6",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2017.rds"
+        }
+      }
+    },
+    "2017": {
+      "fixtures": 1271,
+      "goalie_inventory": {
+        "games_two_valid_starters": 1271,
+        "other_played_goalies": 217,
+        "starter_rows": 2542
+      },
+      "rejected": {},
+      "rows": {
+        "blocked shots": 45756,
+        "hits": 45756,
+        "shots on goal": 45756
+      },
+      "source_assets": {
+        "goalies": {
+          "sha256": "78ce22db115a6d78555ec2274b7acdbf0d432f256453ce2cfe430bae4d0e4be9",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2018.rds"
+        },
+        "schedule": {
+          "sha256": "819518ad674ddeb8d018d3297ada7ca506dfdc612315f82b490dceb1d57d5e29",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2018.rds"
+        },
+        "skaters": {
+          "sha256": "362e4e305acd03b6b6b10fa2675d6a88fb9ee5586bbbfe0690dd13b36abf01a9",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2018.rds"
+        }
+      }
+    },
+    "2018": {
+      "fixtures": 1271,
+      "rejected": {
+        "zero_or_unavailable_toi": 1
+      },
+      "rows": {
+        "blocked shots": 45755,
+        "hits": 45755,
+        "shots on goal": 45755
+      },
+      "source_assets": {
+        "schedule": {
+          "sha256": "a6e68939ce122c46dde1e04282bd9e6690e0921ba54eaaaa738d1a2598cad104",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_2019.rds"
+        },
+        "skaters": {
+          "sha256": "a664a17deeed0266bb71f6515beeb15f77747e8129fc697bfae831223ed88e89",
+          "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2019.rds"
+        }
+      }
+    }
+  }
+}
