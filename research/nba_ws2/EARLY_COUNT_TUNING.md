@@ -1,0 +1,13 @@
+# Early-only NBA count tuning and fixed decade evaluation
+
+Selection protocol frozen before examining early count scores. Each stat starts from empty state at the first 2013–14 slate. Use only 2013–14 through 2015–16 snapshots and the existing fixed update rule, five-game histories, 60-day latest observed team eligibility, and the reconstructed two-Toronto-midnight availability embargo. Choose exactly one setting per stat across all eligible common played rows by mean discrete CRPS. Treat differences within 1e-10 as ties, preferring the existing value 1, then the smaller remaining setting. Keep all denominator and excluded calendar gaps.
+
+| Market | Fixed grid | Mechanism |
+| --- | --- | --- |
+| Assists | Pool weights 1, 0.5, 0 | Average the existing equal-weight team-rate mixture with its same-mean single Poisson. Changing the weight preserves the mean. |
+| Rebounds | Pool weights 1, 0.5, 0 | Same interpolation on the existing independent combined-team rebound marginal. It makes no claim to allocate a shared pool. |
+| Points | NB excess-variance multipliers 1, 0.5, 1.5 | Scale the extra-Poisson variance of the existing matched-moment NB while holding the mean fixed. Preserve its Poisson limit. |
+
+Commit and publish the chosen settings and early input/forecast hashes before generating or scoring any selected-law decade forecasts. Use the already verified frozen 2016–17 through 2025–26 forecast streams as the prior-only feature source. Their state, game, candidate, outcome join, and cutoff stay fixed. The decade has been viewed by earlier studies, so this is a locked retrospective comparison. Never reselect on decade losses. The decade check uses one selected law per stat beside all existing fixed comparators, with same-row metrics for prioritized comparisons: selected versus existing default, assist/rebound pool versus same-mean Poisson, normalized rebound versus standalone pool, role adjustment versus normalized, points paired versus default NB, and crossed versus paired.
+
+Use tail events of at least 8 assists, 12 rebounds, and 25 points, inherited from the original mechanism studies. Report zero/tail probability and Brier, interval coverage and width, count CRPS and structural infinite log loss with common finite log loss for comparisons. Report matched appearances, games, dates, game wins and a descriptive 95% paired date-block bootstrap interval on mean CRPS difference using 1,000 draws and fixed seed 20261203. Keep the existing 2016–17/2017–18 missing-game and reconstructed date/clock limitations. The unobserved target roster and original contract side/line remain unavailable. No minutes or NHL evaluation is in this protocol.
