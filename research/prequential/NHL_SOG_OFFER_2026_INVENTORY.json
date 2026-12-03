@@ -1,0 +1,97 @@
+{
+  "dates_with_pre_cutoff_over_A_B_pair": 2,
+  "dates_with_pre_cutoff_quotes": 3,
+  "eligible_bundle_objects": 19,
+  "error_counts_by_date": {},
+  "first_readable_afternoon_by_date": {
+    "2026-11-05": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-06T00:00:00+00:00",
+      "frozen_sog_sides": 354,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 0,
+      "precutoff_unique_over_A_B_pairs": 0,
+      "precutoff_unique_quote_keys": 0,
+      "sog_quote_archive_rows": 0,
+      "source_sog_quotes": 584
+    },
+    "2026-11-06": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-07T00:00:00+00:00",
+      "frozen_sog_sides": 92,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 0,
+      "precutoff_unique_over_A_B_pairs": 0,
+      "precutoff_unique_quote_keys": 0,
+      "sog_quote_archive_rows": 0,
+      "source_sog_quotes": 157
+    },
+    "2026-11-07": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-07T22:00:00+00:00",
+      "frozen_sog_sides": 338,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 0,
+      "precutoff_unique_over_A_B_pairs": 0,
+      "precutoff_unique_quote_keys": 0,
+      "sog_quote_archive_rows": 0,
+      "source_sog_quotes": 539
+    },
+    "2026-11-09": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-10T01:00:00+00:00",
+      "frozen_sog_sides": 100,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 117,
+      "precutoff_unique_over_A_B_pairs": 0,
+      "precutoff_unique_quote_keys": 57,
+      "sog_quote_archive_rows": 119,
+      "source_sog_quotes": 167
+    },
+    "2026-11-10": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-11T00:00:00+00:00",
+      "frozen_sog_sides": 238,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 378,
+      "precutoff_unique_over_A_B_pairs": 118,
+      "precutoff_unique_quote_keys": 141,
+      "sog_quote_archive_rows": 379,
+      "source_sog_quotes": 385
+    },
+    "2026-11-11": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-12T00:00:00+00:00",
+      "frozen_sog_sides": 174,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 270,
+      "precutoff_unique_over_A_B_pairs": 87,
+      "precutoff_unique_quote_keys": 105,
+      "sog_quote_archive_rows": 281,
+      "source_sog_quotes": 316
+    },
+    "2026-11-12": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-12T17:00:00+00:00",
+      "frozen_sog_sides": 300,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 0,
+      "precutoff_unique_over_A_B_pairs": 0,
+      "precutoff_unique_quote_keys": 0,
+      "sog_quote_archive_rows": 328,
+      "source_sog_quotes": 589
+    },
+    "2026-11-23": {
+      "ambiguous_over_pair_keys": 0,
+      "earliest_covered_nhl_start": "2026-11-24T00:00:00+00:00",
+      "frozen_sog_sides": 0,
+      "nhl_rows_without_start": 0,
+      "precutoff_sog_quote_rows": 0,
+      "precutoff_unique_over_A_B_pairs": 0,
+      "precutoff_unique_quote_keys": 0,
+      "sog_quote_archive_rows": 191,
+      "source_sog_quotes": 317
+    }
+  },
+  "git_pin": "6610adf56ad62c1e786aeaa7f3190a77eedb421f"
+}
