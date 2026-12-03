@@ -44,9 +44,34 @@ def _validate_starter(packet, source_root):
 def _validate_draw(draw):
     _require(isinstance(draw, dict) and set(draw) == DRAW_FIELDS, "SCENARIO_DRAW_FIELDS_INVALID")
     _require(all(type(count) is int and count >= 0 for count in draw.values()), "GOALIE_COUNT_INVALID")
-    _require(0 < draw["goalie_seconds"] <= draw["game_seconds"], "GOALIE_EXPOSURE_INVALID")
+    _validate_exposure(draw["game_seconds"], draw["goalie_seconds"])
     _require(draw["saves"] + draw["goals_against"] == draw["goalie_shots_against"],
              "GOALIE_SHOT_ACCOUNTING_MISMATCH")
+
+
+def _validate_exposure(game_seconds, goalie_seconds):
+    _require(0 < goalie_seconds <= game_seconds, "GOALIE_EXPOSURE_INVALID")
+
+
+def _load_fixture(body, expected_sha256, schema, fields, source_root):
+    _require(isinstance(body, bytes) and hashlib.sha256(body).hexdigest() == expected_sha256,
+             "SCENARIO_DIGEST_MISMATCH")
+    packet = json.loads(body)
+    _require(isinstance(packet, dict) and set(packet) == fields
+             and packet["schema"] == schema and canonical(packet) == body,
+             "SCENARIO_PACKET_SCHEMA_INVALID")
+    _require(packet["source_class"] == "synthetic_fixture", "ORIGINAL_SCENARIOS_NOT_ADMITTED")
+    _require(packet["conditioning"] == "conditional_on_starting"
+             and packet["count_scope"] == "on_ice_goalie_only_excludes_empty_net",
+             "GOALIE_CONDITION_OR_COUNT_SCOPE_INVALID")
+    for field in ("event_id", "team_id", "player_id"):
+        require_id(packet[field], field)
+    cutoff, freeze, generated, start = (utc(packet[k], k) for k in
+        ("model_cutoff_at", "input_freeze_at", "generated_at", "event_start_at"))
+    _require(generated < start, "SCENARIO_AFTER_PUCK_DROP")
+    _require(cutoff <= freeze <= generated, "SCENARIO_TIME_ORDER")
+    _validate_starter(packet, source_root)
+    return packet
 
 
 def check_frozen_scenarios(body: bytes, *, expected_sha256: str, source_root) -> dict:
@@ -59,23 +84,7 @@ def check_frozen_scenarios(body: bytes, *, expected_sha256: str, source_root) ->
     result = {"schema": SCHEMA, "status": "ABSTAIN", "research_only": True,
               "start_probability": None}
     try:
-        _require(isinstance(body, bytes) and hashlib.sha256(body).hexdigest() == expected_sha256,
-                 "SCENARIO_DIGEST_MISMATCH")
-        packet = json.loads(body)
-        _require(isinstance(packet, dict) and set(packet) == PACKET_FIELDS
-                 and packet["schema"] == SCHEMA and canonical(packet) == body,
-                 "SCENARIO_PACKET_SCHEMA_INVALID")
-        _require(packet["source_class"] == "synthetic_fixture", "ORIGINAL_SCENARIOS_NOT_ADMITTED")
-        _require(packet["conditioning"] == "conditional_on_starting"
-                 and packet["count_scope"] == "on_ice_goalie_only_excludes_empty_net",
-                 "GOALIE_CONDITION_OR_COUNT_SCOPE_INVALID")
-        for field in ("event_id", "team_id", "player_id"):
-            require_id(packet[field], field)
-        cutoff, freeze, generated, start = (utc(packet[k], k) for k in
-            ("model_cutoff_at", "input_freeze_at", "generated_at", "event_start_at"))
-        _require(generated < start, "SCENARIO_AFTER_PUCK_DROP")
-        _require(cutoff <= freeze <= generated, "SCENARIO_TIME_ORDER")
-        _validate_starter(packet, source_root)
+        packet = _load_fixture(body, expected_sha256, SCHEMA, PACKET_FIELDS, source_root)
         scenarios = packet["scenarios"]
         _require(isinstance(scenarios, list) and bool(scenarios), "GOALIE_SCENARIOS_MISSING")
         for draw in scenarios:
