@@ -1,0 +1,5 @@
+# NBA Phase 7 mean-preserving dispersion comparison
+
+Research only. Lock the M2 law, frozen prior-ten mean threshold below 14 minutes, and the following single challenger before scoring. Multiply both shapes of M2's played-conditional Beta minute share by **0.75** in the low-role stratum. This moderate 25% concentration reduction leaves the shape ratio, and therefore the mean at each game length, unchanged. Keep M2's pregame overtime mixture and eligible support at each length. Outside the stratum, return M2. DNP and occurrence probabilities stay outside the conditional law. No joint or team allocation use.
+
+Compare against M2 on the same previously viewed 2024–25 chronological development appearance archive. No sweep or row-level tuning. Report paired CRPS, 90% coverage and width, bias, counts and seeded game/date block intervals using the earlier protocol. The complete theoretical law preserves all overtime mass. Numerical replay uses the archived grid and the same existing small-tail omission as M2. Retain M2 as research champion pending independent untouched evidence.
