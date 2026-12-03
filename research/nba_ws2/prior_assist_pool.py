@@ -36,9 +36,13 @@ def load(root, pins=PINS):
     return rows
 
 
+def pool_share(counts, pools):
+    return (sum(counts) + .5) / (sum(pools) + 1)
+
+
 def count_parameters(history, team_pool):
     counts, minutes, pools = zip(*history)
-    share = (sum(counts) + .5) / (sum(pools) + 1)
+    share = pool_share(counts, pools)
     return sum(counts) / sum(minutes) * median(minutes), share, tuple(team_pool)
 
 
