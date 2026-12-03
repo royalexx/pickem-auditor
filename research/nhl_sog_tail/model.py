@@ -17,6 +17,7 @@ PRIOR_RATE = 0.5
 class Mixture:
     histogram: tuple
     sample_size: int
+    tail_weight: float = TAIL_WEIGHT
 
     @property
     def parameters(self):
@@ -28,8 +29,8 @@ class Mixture:
         _count(count)
         shape, rate = self.parameters
         empirical = dict(self.histogram).get(count, 0) / self.sample_size
-        predictive = math.log(TAIL_WEIGHT) + nbinom.logpmf(count, shape, rate / (rate + 1))
-        return float(logsumexp([math.log((1 - TAIL_WEIGHT) * empirical) if empirical else -math.inf,
+        predictive = math.log(self.tail_weight) + nbinom.logpmf(count, shape, rate / (rate + 1))
+        return float(logsumexp([math.log((1 - self.tail_weight) * empirical) if empirical else -math.inf,
                                 predictive]))
 
     def probabilities(self):
@@ -38,8 +39,8 @@ class Mixture:
         zero = dict(self.histogram).get(0, 0) / self.sample_size
         tail = sum(n for k, n in self.histogram if k >= 5) / self.sample_size
         return {"empirical": {"zero": zero, "five_plus": tail},
-                "challenger": {"zero": (1 - TAIL_WEIGHT) * zero + TAIL_WEIGHT * float(nbinom.pmf(0, shape, p)),
-                               "five_plus": (1 - TAIL_WEIGHT) * tail + TAIL_WEIGHT * float(nbinom.sf(4, shape, p))}}
+                "challenger": {"zero": (1 - self.tail_weight) * zero + self.tail_weight * float(nbinom.pmf(0, shape, p)),
+                               "five_plus": (1 - self.tail_weight) * tail + self.tail_weight * float(nbinom.sf(4, shape, p))}}
 
     def score(self, count):
         _count(count)
@@ -51,13 +52,13 @@ class Mixture:
         # For k >= end the observed/empirical survival terms are zero.
         # Bound sum(S(k)^2) by S(end) * sum(S(k)), with the NB first-moment identity.
         tail = float(nbinom.sf(end, shape, p))
-        bound = TAIL_WEIGHT**2 * tail * shape / rate * float(nbinom.sf(end - 1, shape + 1, p))
+        bound = self.tail_weight**2 * tail * shape / rate * float(nbinom.sf(end - 1, shape + 1, p))
         if bound > 1e-9:
             raise ArithmeticError("CRPS_TAIL_UNBOUNDED")
         k = np.arange(end)
         empirical = sum((k < value) * frequency for value, frequency in self.histogram) / self.sample_size
         observed = k < count
-        mixture = (1 - TAIL_WEIGHT) * empirical + TAIL_WEIGHT * nbinom.sf(k, shape, p)
+        mixture = (1 - self.tail_weight) * empirical + self.tail_weight * nbinom.sf(k, shape, p)
         mass = dict(self.histogram).get(count, 0) / self.sample_size
         return {"empirical": {"crps": float(np.sum((empirical - observed) ** 2)),
                               "log_loss": -math.log(mass) if mass else None, "infinite_log_loss": not bool(mass)},

@@ -2,7 +2,7 @@
 
 **Scope locked before outcome matching.** Separate unpriced research cohort under the owner waiver of repeated admission review. The estimand is full-game official SOG conditional on an explicit played observation. The Phase 5 and C10 cohorts, criteria and historical audit statuses retain their original scope. This study covers SOG only and estimates no participation probability.
 
-Both arms use exactly the published #217 worker's empirical histogram after screening its original dated count history. The comparator preserves the histogram and its zeros. The challenger is the fixed 90/10 empirical and Gamma–Poisson mixture, with the original half-count/half-exposure prior from `ba5bb1a56c8d8b87f71f9fff5183fe796f4abb32`. The upstream SOG module is copied byte-for-byte. The adapter does not refit, expand the candidate universe or replace any historical count.
+Both arms use exactly the published #217 worker's empirical histogram after screening its original dated count history. The comparator preserves the histogram and its zeros. The challenger is the fixed 80/20 empirical and Gamma–Poisson mixture, with the original half-count/half-exposure prior from `ba5bb1a56c8d8b87f71f9fff5183fe796f4abb32`. The weight was selected on the 2013–15 historical seasons at `41e69f8`, and applies only to this narrow pilot. The original C10 model keeps its 90/10 default. The adapter does not refit, expand the candidate universe or replace any historical count.
 
 ## Locked eligibility and clocks
 

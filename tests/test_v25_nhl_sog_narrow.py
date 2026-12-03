@@ -40,6 +40,9 @@ def test_forecast_only_cli(pregame, monkeypatch, tmp_path, capsys):
     pair = report["rows"][0]
     assert pair["comparator"]["histogram"] == row["histogram"]
     assert pair["challenger"]["nb_shape"] == 3.5 and pair["challenger"]["nb_p"] == 5.5 / 6.5
+    assert pair["challenger"]["family"] == "nhl-sog-empirical-gamma-poisson-80-20-v1"
+    assert pair["challenger"]["tail_weight"] == 0.20
+    assert pair["challenger"]["empirical_weight"] == 0.80
     assert report["dispositions"] == {"FORECAST": 1, "ABSTAIN": 1}
     assert report["participation_probability"] is None
 
@@ -65,3 +68,26 @@ def test_no_invented_or_ineligible_input(pregame, cause):
     result = cli.emit(seal, day=seal["plan"]["day"], issued_at=start - timedelta(minutes=25))
     assert result["dispositions"] == {"ABSTAIN": 1}
     assert "challenger" not in result["rows"][0]
+
+
+def test_selected_weight_has_exact_analytical_tail(pregame):
+    from math import exp, lgamma, log
+    from research.nhl_sog_tail.model import forecast as c10_forecast
+
+    _, row, _ = pregame
+    law = cli.forecast(row)
+    shape, p = 3.5, 5.5 / 6.5
+
+    def nb_mass(k):
+        return exp(lgamma(k + shape) - lgamma(shape) - lgamma(k + 1)
+                   + shape * log(p) + k * log(1 - p))
+
+    assert law.tail_weight == 0.20
+    assert c10_forecast(row).tail_weight == 0.10
+    assert exp(law.log_mass(9)) == pytest.approx(0.2 * nb_mass(9), rel=1e-12, abs=0)
+    assert exp(law.log_mass(0)) == pytest.approx(0.8 * (2 / 5) + 0.2 * nb_mass(0))
+    assert law.probabilities()["challenger"]["five_plus"] == pytest.approx(
+        0.2 * (1 - sum(nb_mass(k) for k in range(5))))
+    score = law.score(9)
+    assert score["challenger"]["log_loss"] == pytest.approx(-log(0.2 * nb_mass(9)))
+    assert score["empirical"]["infinite_log_loss"]

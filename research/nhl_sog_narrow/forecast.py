@@ -2,17 +2,25 @@
 
 import argparse
 from collections import Counter
+from dataclasses import replace
 from datetime import timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
 
-from research.nhl_sog_tail.model import MODEL, TAIL_WEIGHT, forecast
+from research.nhl_sog_tail.model import forecast as empirical_sog_law
 from v2.freeze_pipeline import TORONTO, instant, now, stamp
 from v2.hosted_audit_evidence import require, unique_fields
 
 SCHEMA = "nhl-sog-hosted-count-pair/1"
 SOG = "shots on goal"
+MODEL = "nhl-sog-empirical-gamma-poisson-80-20-v1"
+TAIL_WEIGHT = 0.20
+
+
+def forecast(row):
+    """Reuse the frozen count prior with the 2013–15-selected pilot weight."""
+    return replace(empirical_sog_law(row), tail_weight=TAIL_WEIGHT)
 
 
 def paired_row(row, event, as_of, day):
