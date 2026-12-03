@@ -1,13 +1,13 @@
 """Plan one prespecified fixed-horizon family of Tier claims offline."""
 
 import argparse
+from decimal import Decimal, DecimalException
 from fractions import Fraction
 import hashlib
 import json
 import math
 from pathlib import Path
 
-from scripts.phase15_diagnostics import binomial_power
 from v2.hosted_audit_evidence import require, unique_fields
 
 
@@ -16,9 +16,67 @@ def fields(value, names, label):
 
 
 def probability(value, label, *, endpoints=False):
-    require(type(value) in (int, float) and (0 <= value <= 1 if endpoints else 0 < value < 1),
+    require(type(value) in (int, float, Decimal), f"INVALID_PROBABILITY {label}")
+    decimal = Decimal(str(value))
+    require(decimal.is_finite() and (0 <= decimal <= 1 if endpoints else 0 < decimal < 1),
             f"INVALID_PROBABILITY {label}")
-    return Fraction(str(value))
+    if decimal.is_zero():
+        return Fraction(0)
+    # Bound integer growth before converting an arbitrarily precise JSON token.
+    _, digits, exponent = decimal.as_tuple()
+    end = len(digits)
+    while digits[end - 1] == 0:
+        end -= 1
+        exponent += 1
+    require(exponent >= -64, f"PROBABILITY_PRECISION_EXCEEDS_64_PLACES {label}")
+    return Fraction(Decimal((0, digits[:end], exponent)))
+
+
+class BinomialTail:
+    """Track P(X >= k) and P(X = k-1) over a common integer denominator."""
+
+    def __init__(self, probability):
+        self.hit = probability.numerator
+        self.base = probability.denominator
+        self.denominator = 1
+        self.tail = 0
+        self.boundary_mass = 1  # At n=0, k=1.
+
+    def add_trial(self):
+        self.tail = self.tail * self.base + self.boundary_mass * self.hit
+        self.denominator *= self.base
+
+    def update_boundary(self, n, k, raise_cutoff):
+        # boundary_mass still refers to n-1. Both ratios are exact integers.
+        if raise_cutoff:
+            self.boundary_mass = self.boundary_mass * n * self.hit // k
+            self.tail -= self.boundary_mass
+        else:
+            self.boundary_mass = self.boundary_mass * n * (self.base - self.hit) // (n - k + 1)
+
+    def compare(self, threshold):
+        return self.tail * threshold.denominator - self.denominator * threshold.numerator
+
+
+def exact_fixed_n(p0, p1, *, alpha, target, maximum):
+    null, alternative = BinomialTail(p0), BinomialTail(p1)
+    k = 1
+    parameters = {"null_rate": float(p0), "true_rate": float(p1)}
+    for n in range(1, maximum + 1):
+        null.add_trial()
+        alternative.add_trial()
+        # Coupling consecutive binomials by one Bernoulli trial gives
+        # X_n <= X_(n+1) <= X_n + 1. The smallest valid k moves by at most one.
+        raise_cutoff = null.compare(alpha) > 0
+        null.update_boundary(n, k, raise_cutoff)
+        alternative.update_boundary(n, k, raise_cutoff)
+        k += int(raise_cutoff)
+        if alternative.compare(target) >= 0:
+            return {**parameters, "independent_events": n, "minimum_hits_for_rejection": k,
+                    "actual_alpha": null.tail / null.denominator,
+                    "achieved_power": alternative.tail / alternative.denominator,
+                    "target_power": float(target), "test": "one_sided_exact_binomial_fixed_n"}
+    return {**parameters, "status": "not_reached_with_maximum", "maximum": maximum}
 
 
 def profile_sensitivity(profile, icc):
@@ -79,7 +137,6 @@ def plan(spec):
     mean, profile = profile_sensitivity(spec["gradeable_game_sizes_by_date"], icc)
 
     allocated_alpha = alpha / len(claims)
-    require(float(allocated_alpha) > 0, "ALPHA_TOO_SMALL")
     compiled = {}
     for claim in claims:
         fields(claim, "id null_rate alternative_rate", "claim")
@@ -88,11 +145,11 @@ def plan(spec):
                 "INVALID_OR_DUPLICATE_CLAIM_ID")
         p0 = probability(claim["null_rate"], "null_rate")
         p1 = probability(claim["alternative_rate"], "alternative_rate")
-        require(float(p0) < float(p1), "NULL_MUST_BE_BELOW_ALTERNATIVE")
-        compiled[label] = (float(p0), float(p1))
+        require(p0 < p1, "NULL_MUST_BE_BELOW_ALTERNATIVE")
+        compiled[label] = (p0, p1)
     results = {}
     for label, (p0, p1) in compiled.items():
-        exact = binomial_power(p0, p1, alpha=float(allocated_alpha), target=float(target), maximum=maximum)
+        exact = exact_fixed_n(p0, p1, alpha=allocated_alpha, target=target, maximum=maximum)
         results[label] = {"exact_independent_fixed_n": exact, "assumptions_only": [
             scenario_accrual(exact.get("independent_events"), mean, rho, weekly, selection, gradeable)
             for rho in icc]}
@@ -101,9 +158,11 @@ def plan(spec):
         "design": {"family_alpha": float(alpha), "claims": len(claims),
                    "per_claim_alpha": float(allocated_alpha), "method": "equal_bonferroni",
                    "target_marginal_power": float(target), "maximum_independent_n": maximum,
+                   "per_claim_alpha_exact": str(allocated_alpha), "target_marginal_power_exact": str(target),
                    "fixed_looks_per_claim": 1, "sequential_monitoring": "outside_this_design"},
         "assumed_weekly_accrual_per_claim": {
-            **accrual, "selected_legs_per_week": float(weekly * selection),
+            "eligible_legs_per_week": weekly, "selected_fraction_of_eligible": float(selection),
+            "gradeable_fraction_of_selected": float(gradeable), "selected_legs_per_week": float(weekly * selection),
             "gradeable_legs_per_week": float(weekly * selection * gradeable),
         },
         "assumed_gradeable_cluster_profile_per_claim": profile,
@@ -121,9 +180,9 @@ def main():
         with args.design.open("rb") as stream:
             raw = stream.read(262145)
         require(len(raw) <= 262144, "DESIGN_FILE_TOO_LARGE")
-        report = plan(json.loads(raw, object_pairs_hook=unique_fields))
+        report = plan(json.loads(raw, parse_float=Decimal, object_pairs_hook=unique_fields))
         report["design_file_sha256"] = hashlib.sha256(raw).hexdigest()
-    except (OSError, ValueError, RecursionError) as exc:
+    except (OSError, ValueError, DecimalException, RecursionError) as exc:
         print(json.dumps({"status": "BLOCKED", "reason": str(exc)}))
         return 1
     print(json.dumps(report, sort_keys=True, allow_nan=False))

@@ -23,7 +23,7 @@ def design():
 
 def cli(tmp_path, design):
     path = tmp_path / "assumptions.json"
-    original = (json.dumps(design) + "\n").encode()
+    original = ((design if isinstance(design, str) else json.dumps(design)) + "\n").encode()
     path.write_bytes(original)
     run = subprocess.run([sys.executable, "-m", "scripts.phase15_tier_power_plan", str(path)],
                          capture_output=True, text=True, check=False)
@@ -92,3 +92,53 @@ def test_invalid_or_unsupported_design_is_blocked(tmp_path, design, defect):
     status, report, _ = cli(tmp_path, design)
     assert status == 1
     assert report["status"] == "BLOCKED"
+
+
+@pytest.mark.parametrize(("family_alpha", "target", "admitted"), [
+    ("0.02", "0.49", True),
+    ("0.019999999999999999999999999999", "0.49", False),
+    ("0.020000000000000000000000000001", "0.49", True),
+    ("0.02", "0.489999999999999999999999999999", True),
+    ("0.02", "0.490000000000000000000000000001", False),
+])
+def test_decimal_boundary_via_cli(tmp_path, design, family_alpha, target, admitted):
+    design.update(family_alpha="ALPHA", target_power="TARGET", maximum_independent_n=2)
+    for claim in design["claims"]:
+        claim.update(null_rate=.10, alternative_rate=.70)
+    raw = json.dumps(design).replace('"ALPHA"', family_alpha).replace('"TARGET"', target)
+    status, report, _ = cli(tmp_path, raw)
+    assert status == 0
+    null = Fraction(1, 10)**2
+    power = Fraction(7, 10)**2
+    assert admitted == (null <= Fraction(family_alpha) / 2 and power >= Fraction(target))
+    for result in report["claims"].values():
+        exact = result["exact_independent_fixed_n"]
+        if admitted:
+            assert (exact["independent_events"], exact["minimum_hits_for_rejection"]) == (2, 2)
+            assert (exact["actual_alpha"], exact["achieved_power"]) == (float(null), float(power))
+        else:
+            assert exact["status"] == "not_reached_with_maximum"
+
+
+@pytest.mark.parametrize(("p0", "p1", "answer"), [
+    (.70, .80, 119), (.75, .80, 437), (.80, .85, 365), (.85, .90, 281), (.90, .95, 179),
+])
+def test_standard_phase15_reference_sizes(tmp_path, design, p0, p1, answer):
+    design.update(family_alpha=.05, target_power=.80, maximum_independent_n=5000,
+                  claims=[{"id": "A", "null_rate": p0, "alternative_rate": p1}])
+    status, report, _ = cli(tmp_path, design)
+    assert status == 0
+    assert report["claims"]["A"]["exact_independent_fixed_n"]["independent_events"] == answer
+
+
+def test_precision_bound_and_full_search_without_a_candidate(tmp_path, design):
+    design.update(maximum_independent_n=5000, target_power=.8,
+                  claims=[{"id": "A", "null_rate": "P0", "alternative_rate": "P1"}])
+    raw = json.dumps(design).replace('"P0"', "0.5").replace('"P1"', "0.5" + "0" * 62 + "1")
+    status, report, _ = cli(tmp_path, raw)
+    assert status == 0
+    assert report["claims"]["A"]["exact_independent_fixed_n"]["status"] == "not_reached_with_maximum"
+    bad = raw.replace("0.5" + "0" * 62 + "1", "1e-65")
+    status, report, _ = cli(tmp_path, bad)
+    assert status == 1
+    assert "PROBABILITY_PRECISION_EXCEEDS_64_PLACES" in report["reason"]
