@@ -4,7 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
-from itertools import islice
+from itertools import islice, zip_longest
 import json
 from pathlib import Path
 
@@ -122,7 +122,47 @@ def blocks(rows, size=2048):
         yield batch
 
 
-def matched_rows(root, stat, seasons, source, ledger, mode, setting=None):
+def game_records(stream):
+    return (record for record in map(json.loads, stream) if record["kind"] == "game")
+
+
+def source_hash(source):
+    digest = sha256()
+    with gzip.open(source, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def lock(stat, source, config, expected_hash, destination):
+    """Freeze all named selected forecasts before using any decade outcome."""
+    if source_hash(source) != expected_hash:
+        raise ValueError("published prior-only decade artifact hash mismatch")
+    digest = sha256()
+    with gzip.open(source, "rt") as prior, gzip.open(destination, "xb", compresslevel=3) as output:
+        manifest = json.loads(next(prior))
+        if manifest["stat"] != stat or set(manifest["inputs"]) != set(map(str, DECADE)):
+            raise ValueError("wrong prior-only decade forecast scope")
+
+        def write(row):
+            payload = encode(row) + b"\n"
+            digest.update(payload)
+            output.write(payload)
+
+        write({**manifest, "selection": config, "prior_forecast_sha256": expected_hash})
+        for game in game_records(prior):
+            candidates = []
+            for candidate in game["forecasts"]:
+                laws = candidate["laws"]
+                candidates.append([candidate["team"], candidate["player_id"],
+                                   transform(stat, laws, config["setting"]) if laws else None])
+            write({"kind": "game", "day": game["day"], "game_id": game["game_id"],
+                   "state_sha256": game["state_sha256"], "confidence": None,
+                   "forecasts": candidates})
+    return digest.hexdigest()
+
+
+def matched_rows(root, stat, seasons, source, ledger, selected=None):
     rows, manifest = input_rows(root, stat, seasons)
     if set(manifest) != set(map(str, seasons)):
         raise ValueError("season archive missing")
@@ -133,17 +173,24 @@ def matched_rows(root, stat, seasons, source, ledger, mode, setting=None):
         header = json.loads(next(stream))
         if header["inputs"] != manifest or header["stat"] != stat:
             raise ValueError("forecast input manifest mismatch")
-        for game in map(json.loads, stream):
-            if game["kind"] != "game":
-                continue
+        prior = game_records(stream)
+        games = ((game, None) for game in prior) if selected is None else zip_longest(prior, selected)
+        for game, tuned_game in games:
             day, event = game["day"], game["game_id"]
+            tuned = {}
+            if selected is not None:
+                if (day, event, game["state_sha256"]) != (
+                        tuned_game["day"], tuned_game["game_id"], tuned_game["state_sha256"]):
+                    raise ValueError("selected forecast lineage mismatch")
+                tuned = {(team, player): law for team, player, law in tuned_game["forecasts"]}
             observed = actual[event]
             ledger["games"] += 1
             ledger["played_outcomes"] += len(observed)
             covered = 0
             for candidate in game["forecasts"]:
                 ledger["named"] += 1
-                outcome = observed.get((candidate["team"], candidate["player_id"]))
+                key = candidate["team"], candidate["player_id"]
+                outcome = observed.get(key)
                 if outcome is None:
                     ledger["named_without_played_stat"] += 1
                 laws = candidate["laws"]
@@ -152,10 +199,12 @@ def matched_rows(root, stat, seasons, source, ledger, mode, setting=None):
                 if outcome is None or not laws:
                     continue
                 covered += 1
-                if mode == "early":
+                if selected is None:
                     arms = {str(s): transform(stat, laws, s) for s in GRID[stat]}
                 else:
-                    arms = {**laws, TUNED: transform(stat, laws, setting)}
+                    if tuned[key] is None:
+                        raise ValueError("selected forecast unexpectedly abstained")
+                    arms = {**laws, TUNED: tuned[key]}
                 yield day, event, outcome, arms
             ledger["played_without_distribution"] += len(observed) - covered
 
@@ -164,7 +213,7 @@ def select(root, stat, artifact):
     metadata = freeze(root, stat, EARLY, artifact, None)
     ledger, totals = Counter(), Counter()
     selected_rows = 0
-    for block in blocks(matched_rows(root, stat, EARLY, artifact, ledger, "early")):
+    for block in blocks(matched_rows(root, stat, EARLY, artifact, ledger)):
         selected_rows += len(block)
         for setting, values in scored(block, TAIL[stat]).items():
             totals[float(setting)] += float(values[:, 0].sum())
@@ -185,49 +234,43 @@ def paired_interval(by_date):
     return np.quantile(totals[:, 0] / totals[:, 1], [.025, .975]).tolist()
 
 
-def evaluate(root, stat, source, config, expected_hash):
+def evaluate(root, stat, source, config, expected_hash, selected_path):
     ledger, rows_by_arm, infinities = Counter(), Counter(), Counter()
     outcomes_by_arm = defaultdict(lambda: np.zeros(2))
     metrics = defaultdict(lambda: np.zeros(len(METRICS)))
     dates = {pair: defaultdict(lambda: np.zeros(2)) for pair in PAIRS[stat]}
     games = {pair: Counter() for pair in PAIRS[stat]}
     common_loss = {pair: np.zeros(3) for pair in PAIRS[stat]}
-    with gzip.open(source, "rb") as handle:
-        digest = sha256()
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    if digest.hexdigest() != expected_hash:
-        raise ValueError("published prior-only decade artifact hash mismatch")
-    forecast = sha256()
-    forecast.update(encode({"prior_forecast_sha256": expected_hash, "selection": config, "stat": stat}))
-    for block in blocks(matched_rows(root, stat, DECADE, source, ledger, "decade", config["setting"])):
-        # Store the matched comparison audit as a deterministic hash. Historical priors
-        # and outcome-free output are frozen separately by the prior forecast artifact.
-        arrays = scored(block, TAIL[stat])
-        actual = np.asarray([game[2] for game in block])
-        for name, values in arrays.items():
-            present = ~np.isnan(values[:, 0])
-            subset = values[present]
-            rows_by_arm[name] += int(present.sum())
-            infinities[name] += int(np.isinf(subset[:, 1]).sum())
-            outcomes_by_arm[name] += [int((actual[present] == 0).sum()),
-                                      int((actual[present] >= TAIL[stat]).sum())]
-            metrics[name] += np.where(np.isfinite(subset), subset, 0.).sum(axis=0)
-        for pair in PAIRS[stat]:
-            challenger, reference = pair
-            if challenger not in arrays or reference not in arrays:
-                continue
-            left, right = arrays[challenger], arrays[reference]
-            delta = left[:, 0] - right[:, 0]
-            paired = ~np.isnan(delta)
-            finite = paired & np.isfinite(left[:, 1]) & np.isfinite(right[:, 1])
-            common_loss[pair] += [left[finite, 1].sum(), right[finite, 1].sum(), finite.sum()]
-            for i in np.flatnonzero(paired):
-                day, game, _, _ = block[i]
-                dates[pair][day] += [delta[i], 1]
-                games[pair][game] += delta[i]
-        for day, game, _, arms in block:
-            forecast.update(encode([day, game, arms[TUNED]]))
+    lock_hash = lock(stat, source, config, expected_hash, selected_path)
+    if source_hash(selected_path) != lock_hash:
+        raise ValueError("selected forecast readback hash mismatch")
+    with gzip.open(selected_path, "rt") as locked:
+        next(locked)
+        audit = blocks(matched_rows(root, stat, DECADE, source, ledger, game_records(locked)))
+        for block in audit:
+            arrays = scored(block, TAIL[stat])
+            actual = np.asarray([game[2] for game in block])
+            for name, values in arrays.items():
+                present = ~np.isnan(values[:, 0])
+                subset = values[present]
+                rows_by_arm[name] += int(present.sum())
+                infinities[name] += int(np.isinf(subset[:, 1]).sum())
+                outcomes_by_arm[name] += [int((actual[present] == 0).sum()),
+                                          int((actual[present] >= TAIL[stat]).sum())]
+                metrics[name] += np.where(np.isfinite(subset), subset, 0.).sum(axis=0)
+            for pair in PAIRS[stat]:
+                challenger, reference = pair
+                if challenger not in arrays or reference not in arrays:
+                    continue
+                left, right = arrays[challenger], arrays[reference]
+                delta = left[:, 0] - right[:, 0]
+                paired = ~np.isnan(delta)
+                finite = paired & np.isfinite(left[:, 1]) & np.isfinite(right[:, 1])
+                common_loss[pair] += [left[finite, 1].sum(), right[finite, 1].sum(), finite.sum()]
+                for i in np.flatnonzero(paired):
+                    day, game, _, _ = block[i]
+                    dates[pair][day] += [delta[i], 1]
+                    games[pair][game] += delta[i]
     arms = {}
     for name, values in metrics.items():
         count = rows_by_arm[name]
@@ -254,7 +297,7 @@ def evaluate(root, stat, source, config, expected_hash):
             "common_finite_log_loss_reference": float(right / finite) if finite else None,
         }
     return {"ledger": dict(ledger), "arms": arms, "pairs": pairs, "tail_threshold": TAIL[stat],
-            "prior_forecast_sha256": expected_hash, "matched_tuned_law_sha256": forecast.hexdigest()}
+            "prior_forecast_sha256": expected_hash, "selected_forecast_sha256": lock_hash}
 
 
 def main():
@@ -265,6 +308,7 @@ def main():
     parser.add_argument("artifact", type=Path)
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--prior-result", type=Path)
+    parser.add_argument("--selected-output", type=Path)
     args = parser.parse_args()
     if args.phase == "select":
         result = select(args.root, args.stat, args.artifact)
@@ -272,7 +316,7 @@ def main():
         settings = json.loads(args.selection.read_bytes())
         prior = json.loads(args.prior_result.read_bytes())
         result = evaluate(args.root, args.stat, args.artifact, settings[args.stat],
-                          prior["markets"][args.stat]["forecast"]["forecast_sha256"])
+                          prior["markets"][args.stat]["forecast"]["forecast_sha256"], args.selected_output)
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 
 
