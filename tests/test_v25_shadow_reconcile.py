@@ -1,0 +1,189 @@
+"""Offline archive fixtures. No sports provider or hosted execution is called."""
+from datetime import timedelta
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from scripts import v25_deadline_hosted as hosted, v25_shadow_reconcile as audit
+from v2 import freeze_pipeline as core, freeze_sources as source
+from test_v25_freeze_pipeline import DAY, TIP, event, espn_event
+
+
+class ReconciliationTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.game = event()
+        self.eid = self.game["id"]
+        self.now = TIP - timedelta(hours=3)
+        self.archive = hosted.Archive(self.root, clock=lambda: self.now, fetch=self.fetch)
+        self.plan, = core.plans(DAY, "NBA", [self.game], {}, self.now)
+        self.key = hosted.name(self.plan)
+        observations = []
+        for i in range(4):
+            start = self.now - timedelta(days=i + 1)
+            observations.append({"sport": "NBA", "event": event(str(401800000 + i), start),
+                                 "rows": [{"player": player, "team": "PHI", "stat": "points", "value": i}
+                                          for player in ["42", "43"]],
+                                 "source": {"observed_at": core.stamp(start + timedelta(hours=2)),
+                                            "sha256": "fixture"}})
+        model = core.parameters(observations, self.now)
+        model_ref = self.archive.put(f"models/{core.digest(model)}.json", model)
+        self.day = {"day": DAY, "plans": [self.plan], "model": model_ref,
+                    "sports": {s: {"status": "VERIFIED", "events": int(s == "NBA"), "canceled": 0}
+                               for s in audit.SPORTS}}
+        self.day_path = f"days/{DAY}.json"
+        self.archive.put(self.day_path, self.day)
+        self.now = core.instant(self.plan["opens_at"])
+        hosted.dispatch(self.archive, self.plan, model_ref)
+        self.now = core.instant(self.plan["seal_at"])
+        hosted.finalize(self.archive, self.plan)
+        self.now = TIP + timedelta(hours=4)
+        self.final = self.fetch(source.box_url("NBA", self.eid))
+        hosted.grade(self.archive, [self.plan], DAY)
+        self.grade_path, = (self.root / "grades" / DAY).glob("*.json")
+        self.grade = self.archive.get(self.grade_path)
+        self.final_path = f"sources/{core.digest(self.final)}.json"
+
+    def fetch(self, url):
+        if url == source.board_url("NBA", DAY):
+            doc = {"events": [espn_event(self.game)]}
+        else:
+            self.assertEqual(url, source.box_url("NBA", self.eid))
+            doc = {"header": espn_event(self.game, "STATUS_FINAL", True), "boxscore": {
+                "players": [{"team": {"id": "20", "abbreviation": "PHI"}, "statistics": [{
+                    "labels": ["MIN", "PTS", "REB", "AST", "3PT"],
+                    "athletes": [{"athlete": {"id": p}, "stats": ["20", "0", "0", "0", "0-1"]}
+                                 for p in ("42", "43")]}]}]}}
+        return source.source(url, json.dumps(doc).encode(), self.now)
+
+    def replace(self, path, body):
+        (self.root / path).unlink()
+        self.archive.put(path, body)
+
+    def update_grade(self, *, retain_old=False):
+        if not retain_old:
+            self.grade_path.unlink()
+        body = {k: v for k, v in self.grade.items() if k != "report_sha256"}
+        self.grade["report_sha256"] = core.digest({"kind": "shadow_grade", **body})
+        self.grade_path = self.root / "grades" / DAY / f"{self.key}-{core.digest(self.grade)}.json"
+        self.archive.put(self.grade_path, self.grade)
+
+    def sport(self):
+        return audit.reconcile(self.root, DAY)["sports"]["NBA"]
+
+    def original_final(self):
+        self.archive.put(self.final_path, self.final)
+
+    def test_hosted_grader_alone_loses_exact_final_source_in_temporary_journal(self):
+        self.assertEqual(self.grade["status"], "GRADED")
+        self.assertFalse((self.root / self.final_path).exists())
+        result = self.sport()
+        self.assertEqual((result["known_sealed_forecasts"], result["known_unresolved"], result["officially_graded"]),
+                         (2, 2, 0))
+
+    def test_cli_exact_final_read_only_zero_is_scored(self):
+        self.original_final()
+        def hashes():
+            return {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in self.root.rglob("*.json")}
+        before = hashes()
+        run = subprocess.run([sys.executable, "-m", "scripts.v25_shadow_reconcile", "--day", DAY,
+                              "--root", str(self.root)], capture_output=True, text=True, check=True)
+        report = json.loads(run.stdout)
+        self.assertEqual(hashes(), before)
+        self.assertEqual(report["gate"], "MATCHED")
+        self.assertEqual(report["sports"]["NFL"]["status"], "NO_PLANNED_EVENTS")
+        rows = report["sports"]["NBA"]["scopes"][0]["events"][0]["rows"]
+        self.assertEqual([r["actual"] for r in rows], [0, 0])
+
+    def test_late_check_blocks_even_when_flag_is_true(self):
+        path = f"seals/{self.key}.check.json"
+        self.replace(path, {**self.archive.get(path), "observed_at": self.plan["deadline"]})
+        self.assertEqual(self.sport()["events_with_unknown_seals"], 1)
+
+    def test_missing_seal_does_not_create_zero_forecast_denominator(self):
+        (self.root / f"seals/{self.key}.json").unlink()
+        result = self.sport()
+        self.assertEqual((result["planned_events"], result["events_with_unknown_seals"]), (1, 1))
+
+    def test_mismatched_ready_hash_retains_unknown_event(self):
+        path = f"stages/{self.key}/{self.eid}.ready.json"
+        self.replace(path, {**self.archive.get(path), "packet_sha256": "0" * 64})
+        self.assertIsNone(self.sport()["scopes"][0]["events"][0]["sealed_forecasts"])
+
+    def test_missing_grade_retains_every_sealed_row(self):
+        self.grade_path.unlink()
+        self.assertEqual(self.sport()["known_unresolved"], 2)
+
+    def test_partial_grade_preserves_matched_side(self):
+        self.original_final()
+        self.grade["events"][self.eid]["rows"].pop()
+        self.update_grade()
+        sport = self.sport()
+        self.assertEqual((sport["officially_graded"], sport["known_unresolved"]), (1, 1))
+        self.assertEqual(sport["scopes"][0]["events"][0]["rows"][1]["status"], "MISSING_GRADE_ROW")
+
+    def test_duplicate_grade_row_never_offsets_missing_identity(self):
+        self.original_final()
+        rows = self.grade["events"][self.eid]["rows"]
+        rows[1] = rows[0]
+        self.update_grade()
+        sport = self.sport()
+        self.assertEqual(sport["officially_graded"], 0)
+        self.assertEqual([r["status"] for r in sport["scopes"][0]["events"][0]["rows"]],
+                         ["DUPLICATE_GRADE_IDENTITY", "MISSING_GRADE_ROW"])
+
+    def test_duplicate_grade_attempts_cannot_be_picked_by_filename(self):
+        self.grade["events"][self.eid]["rows"].pop()
+        self.update_grade(retain_old=True)
+        self.assertIn("AMBIGUOUS_GRADE_RECEIPTS", self.sport()["scopes"][0]["issues"][0])
+
+    def test_actual_disagreement_is_row_local(self):
+        self.original_final()
+        self.grade["events"][self.eid]["rows"][0]["actual"] = False
+        self.update_grade()
+        self.assertEqual(self.sport()["officially_graded"], 1)
+
+    def test_mismatched_official_event_with_correct_hash_is_blocked(self):
+        doc = source.decode(self.final)
+        doc["header"]["competitions"][0]["id"] = "401999999"
+        invalid = source.source(self.final["url"], json.dumps(doc).encode(), self.now)
+        ref = self.archive.put(f"sources/{core.digest(invalid)}.json", invalid)
+        link = self.grade["events"][self.eid]["final_source"]
+        link.update(ref=ref, sha256=invalid["sha256"])
+        self.update_grade()
+        self.assertEqual(self.sport()["known_unresolved"], 2)
+
+    def test_bad_grade_seal_hash_and_corrupt_envelope(self):
+        self.grade["seal_sha256"] = "0" * 64
+        self.update_grade()
+        self.assertIn("GRADE_SEAL_MISMATCH", self.sport()["scopes"][0]["issues"])
+        self.grade_path.write_text('{"sha256":"x","body":{},"body":{}}')
+        self.assertIn("DUPLICATE_JSON_KEY", self.sport()["scopes"][0]["issues"])
+
+    def test_grouping_and_deadlines_for_all_three_sports(self):
+        events = [self.game, event("401909318", TIP + timedelta(hours=3))]
+        for sport, minutes in [("NBA", 60), ("NHL", 15), ("NFL", 30)]:
+            with self.subTest(sport=sport):
+                plans = core.plans(DAY, sport, events, {}, TIP - timedelta(hours=4))
+                day = {**self.day, "plans": plans, "sports": {sport: {"status": "VERIFIED", "events": 2, "canceled": 0}}}
+                report = audit.audit_sport(audit.Evidence(self.root), day, DAY, sport)
+                self.assertEqual(len(report["scopes"]), 1 if sport == "NBA" else 2)
+                for plan in plans:
+                    self.assertEqual(core.instant(plan["deadline"]),
+                                     core.instant(plan["events"][0]["start"]) - timedelta(minutes=minutes))
+                plans[0]["deadline"] = plans[0]["events"][-1]["start"]
+                self.assertEqual(audit.audit_sport(audit.Evidence(self.root), day, DAY, sport)["issues"],
+                                 ["PLAN_BOUNDARY_MISMATCH"])
+
+    def test_absent_plan_entrypoint_emits_blocked_report(self):
+        run = subprocess.run([sys.executable, "-m", "scripts.v25_shadow_reconcile", "--day", DAY,
+                              "--root", str(self.root / "missing")], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertEqual(json.loads(run.stdout)["gate"], "BLOCKED")
+        self.assertFalse((self.root / "missing").exists())
