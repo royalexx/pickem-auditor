@@ -156,6 +156,7 @@ def dispatch(archive, plan, model_ref):
         raise
     try:
         seen, link = schedule(archive, plan["day"], plan["sport"])
+        schedule_at = core.instant(link["observed_at"])
         active = [row for row in seen if row["status"] not in app.CANCELED]
         expected = {row["id"]: row for row in plan["events"]}
         checked = {row["id"]: row for row in active if row["id"] in expected}
@@ -173,6 +174,8 @@ def dispatch(archive, plan, model_ref):
             break
         rows = []
         reason = blocker
+        if reason is None and not at <= schedule_at <= now_at:
+            reason = "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW"
         if reason is None:
             try:
                 rows = core.forecast(event, plan, model)

@@ -252,7 +252,7 @@ class ReconciliationTests(unittest.TestCase):
         sport = self.sport()
         self.assertEqual((sport["known_unresolved"], sport["officially_graded"]), (1, 1))
 
-    def test_actual_hosted_nfl_dispatch_stages_claim_clock_violations(self):
+    def test_hosted_nfl_dispatch_refuses_claim_clock_violations(self):
         for skew in (-1, 1):
             with self.subTest(skew=skew), tempfile.TemporaryDirectory() as tmp:
                 at = TIP - timedelta(hours=2)
@@ -274,11 +274,35 @@ class ReconciliationTests(unittest.TestCase):
                     s: {"status": "VERIFIED", "events": int(s == "NFL"), "canceled": 0} for s in audit.SPORTS}}
                 archive.put(f"days/{DAY}.json", bundle)
                 at = core.instant(plan["opens_at"]) + timedelta(minutes=1)
-                self.assertEqual(hosted.dispatch(archive, plan, ref), {"FORECAST": 1})
+                reason = "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW"
+                self.assertEqual(hosted.dispatch(archive, plan, ref), {reason: 1})
                 at = core.instant(plan["seal_at"])
-                self.assertEqual(hosted.finalize(archive, plan)["rows"], {"FORECAST": 1})
-                result = audit.reconcile(Path(tmp), DAY)["sports"]["NFL"]
-                row = result["scopes"][0]["events"][0]
-                self.assertEqual(row["sealed_forecasts"], 1)
-                self.assertEqual(row["dispatch_lineage"], "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW")
-                self.assertEqual((row["officially_graded"], row["unresolved"]), (0, 1))
+                close = hosted.finalize(archive, plan)
+                self.assertEqual(close["rows"], {})
+                self.assertEqual(close["events"], {reason: 1})
+                self.assertEqual(archive.get(f"seals/{hosted.name(plan)}.json")["events"][self.eid]["result"]["rows"], [])
+
+    def test_preexisting_staged_forecasts_remain_counted_but_ineligible_for_grading(self):
+        self.original_final()
+        key = self.key
+        prefix = f"stages/{key}/{self.eid}"
+        packet = self.archive.get(prefix + ".json")
+        link = packet["result"]["recheck"]
+        board = self.archive.get("sources/" + link["ref"] + ".json")
+        board["observed_at"] = core.stamp(core.instant(packet["at"]) - timedelta(seconds=1))
+        ref = self.archive.put(f"sources/{core.digest(board)}.json", board)
+        link.update(ref=ref, observed_at=board["observed_at"])
+        self.replace(prefix + ".json", packet)
+        ready = self.archive.get(prefix + ".ready.json")
+        self.replace(prefix + ".ready.json", {**ready, "packet_sha256": core.digest(packet)})
+        seal = self.archive.get(f"seals/{key}.json")
+        seal["events"][self.eid] = packet
+        self.replace(f"seals/{key}.json", seal)
+        check = self.archive.get(f"seals/{key}.check.json")
+        self.replace(f"seals/{key}.check.json", {**check, "sha256": core.digest(seal)})
+        self.grade["seal_sha256"] = core.digest(seal)
+        self.update_grade()
+        event_report = self.sport()["scopes"][0]["events"][0]
+        self.assertEqual(event_report["dispatch_lineage"], "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW")
+        self.assertEqual((event_report["sealed_forecasts"], event_report["officially_graded"], event_report["unresolved"]),
+                         (2, 0, 2))
