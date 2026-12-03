@@ -1,0 +1,5 @@
+# NBA Phase 7 low-role minutes blend
+
+Offline development comparison, frozen before this comparison was scored. Use existing WS2 M0 and M2 conditional-minute laws and their frozen overtime weights. For pregame last-ten played mean below 14 minutes (the existing WS2 low-role definition), use a 50/50 mixture of the complete M0 and M2 CDFs. Else retain M2. No outcome-derived gate or tuned weight. The mixture is a univariate law conditional on play. It makes no participation, joint lineup or team-minute claim. Do not feed it into the team sampler.
+
+Evaluate the archived 2024–25 development cohort in date order using frozen 2023–24-trained parameters, with last observation strictly before target day. This previously viewed archive is descriptive evidence. Compare paired CRPS, central 90% coverage/width, and signed expected-minus-actual minutes for all rows and the pregame low-role subset. Report date- and game-block paired CRPS intervals, 2,000 resamples with seed 20261203, as descriptive dependence sensitivity. Preserve archived rows and scores. No deployment, training or model selection on these outcomes.
