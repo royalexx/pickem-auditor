@@ -59,7 +59,7 @@ def mixture(player_counts, team_counts=()):
     return {"kind": "poisson_mixture", "components": [[rate, p] for rate, p in sorted(masses.items())]}
 
 
-def forecast(bundle, root):
+def forecast(bundle, root, *, starter_resolver=starter):
     if bundle["schema"] != "nfl-qb-starter-volume-1":
         raise ContractError("unsupported_input_schema")
     cutoff = utc(bundle["baseline_cutoff_at"], "baseline_cutoff_at")
@@ -95,11 +95,11 @@ def forecast(bundle, root):
             row["status"] = "missing_starter_evidence"
             continue
         try:
-            named = starter(source, target, freeze, kickoff, root)
+            named = starter_resolver(source, target, freeze, kickoff, root)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             row.update(status="invalid_starter_evidence", reason=str(exc))
             continue
-        row["starter_sha256"] = source["sha256"]
+        row["starter_sha256"] = source.get("sha256")
         if named != identity[2]:
             row["status"] = "not_confirmed_starter"
             continue
@@ -127,15 +127,22 @@ def scores(distribution, y):
     # Count CRPS = sum of squared CDF errors, with a far-right Poisson tail cutoff.
     stop = max(y, math.ceil(upper_rate + 15 * math.sqrt(upper_rate) + 25))
     cdf = crps = 0.0
+    lower = upper = None
     for k in range(stop + 1):
         normalizer = math.lgamma(k + 1)
         cdf = min(1.0, cdf + sum(w * math.exp(-rate + k * math.log(rate) - normalizer)
                                  for rate, w in terms))
         crps += (cdf - (k >= y)) ** 2
+        if lower is None and cdf >= 0.1:
+            lower = k
+        if upper is None and cdf >= 0.9:
+            upper = k
     log_terms = [math.log(w) - rate + y * math.log(rate) - math.lgamma(y + 1) for rate, w in terms if w]
     top = max(log_terms)
     return {"crps": crps, "log_loss": -(top + math.log(sum(math.exp(x - top) for x in log_terms))),
-            "bias": sum(rate * w for rate, w in terms) - y}
+            "bias": sum(rate * w for rate, w in terms) - y,
+            "p_zero": sum(w * math.exp(-rate) for rate, w in terms),
+            "central_80_covered": lower <= y <= upper}
 
 
 def summary(rows):
