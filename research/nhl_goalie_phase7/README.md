@@ -1,0 +1,16 @@
+# NHL Phase 7 goalie scenario conformance
+
+The V2.5 master plan `PA-V25-MASTER-2026-11-09 / v1.1` §4.2.3, §4.4 and Phase 7 prioritize named starter evidence, goalie exposure, shots against and conditional saves. The base for this branch is `237331c113049326e2d8945f8ea2c17bc5f36486`. Status is **implemented and tested on fixtures, research only**.
+
+The existing [NHL context challenger](../../scripts/nhl_context_model.py) already projects goalie workload and uses a negative-binomial law for shots faced with conditional beta-binomial saves. Its forecast exposes a saves marginal and an expected shots-faced value. The [local campaign audit](https://github.com/royalexx/pickem-auditor/blob/13e2bf27110f4fc5c69f2c6f46f59401817e2632/docs/NHL_CONTEXT_CAMPAIGN_AUDIT.md) records synthetic or limited smoke results. The [older saves shadow](../../docs/NHL_SAVES_POSTERIOR_DAILY_SHADOW.md) is a frozen single-season comparator with an exclusive 2026-10-29 training cutoff. The deadline shadow's NHL input covers skater SOG. These sources leave the new joint goalie scenario boundary without an original pregame packet tying starter evidence to a pinned exposure projection and paired outcomes.
+
+The C03 verification rules require independent roster membership and a named NHL starting-goalie claim. `check_frozen_scenarios` reuses the C03 receipt and claim verifier for those distinct facts. Exact packet and source-body digests, event/team/player binding, the source freeze and scenario generation clocks are checked. Every fixture draw uses positive starter ice time bounded by the simulated game, with a separate on-ice goalie shots-against count that excludes empty-net shots. The support check requires saves plus goals allowed to equal shots against. A short start and an on-ice zero-shot scenario are valid. Unknown starter evidence yields abstention. The result leaves start probability unspecified.
+
+The interface accepts the `v25_nhl_goalie_frozen_fixture_v1` schema for synthetic conformance checks. Its success status is `FIXTURE_CONFORMS`. Original inputs abstain with `ORIGINAL_SCENARIOS_NOT_ADMITTED`. It returns neither model probabilities nor an approval to start collecting, training or publishing. It uses no target-game exposure or final result. Strict packet and draw fields reject injected outcome fields. Because synthetic data carries no source authority, conformance alone establishes neither live provenance nor the accuracy of goalie-pull modeling.
+
+```sh
+python -m pytest -q tests/test_nhl_goalie_phase7_conformance.py \
+    tests/test_c03_context_cohorts.py tests/test_nhl_saves_posterior_shadow.py
+```
+
+The next dependency is one authorized, immutable pregame packet for exact game/team/goalie IDs, the C03 starter and roster receipts, and the existing model's frozen version, cutoff and jointly generated goalie TOI/shots-against/save draws. The source and model owners should supply these before the fixture check can be generalized to original research inputs. Preserve the distinction between early exit and DNP and audit team shots separately for empty-net and relief-goalie contributions. Reuse the current context family rather than training a parallel model. Rollback consists of leaving this standalone module unused.
