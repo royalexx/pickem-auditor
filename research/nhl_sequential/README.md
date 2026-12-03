@@ -80,3 +80,37 @@ and ingest only archive days whose release follows the snapshot's watermark
 and precedes or equals the next cutoff. The native scorer reads saved
 forecast bytes before joining outcomes. Game and date block uncertainty
 uses 1,000 row-weighted percentile bootstrap samples with seed 782.
+
+## Result
+
+1,353 reconstructed Toronto-date slates across eight available seasons.
+All published daily and checkpoint hashes verified against the local
+files. A separate 30-date CLI reconstruction reproduced the pilot's
+manifest byte-for-byte. The shared v1 CLI scored 40 synthetic finite
+pairs with this callback and generated zero ranks without offers.
+The full-law results below came from the NHL archive exercise.
+
+| Compared to matching reference | Pairs | Games / dates | Mean CRPS | CRPS difference | Common-finite log-loss difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 90/10 vs SOG empirical | 194,691 | 7,920 / 1,092 | 0.785314 | −0.008287 | −0.003801 |
+| Gamma–Poisson vs blocks empirical | 308,533 | 9,070 / 1,259 | 0.458510 | −0.036955 | +0.010491 |
+| Same-mean Poisson vs blocks empirical | 308,533 | 9,070 / 1,259 | 0.459058 | −0.036407 | +0.006527 |
+| Opponent-neutral vs blocks empirical | 308,533 | 9,070 / 1,259 | 0.458961 | −0.036504 | +0.011099 |
+| Prior-TOI mixture vs hits position | 310,136 | 9,177 / 1,273 | 0.627752 | +0.008578 | +0.010516 |
+
+Empirical SOG and blocks assigned zero mass to 35,703 and 32,351
+matched outcomes respectively, so their full-cohort mean log loss is
+infinite. All other rows had finite loss. For the three primary
+comparisons, observed and predicted zero / upper-event percentages were:
+
+| Stat | Observed | Reference | Challenger |
+| --- | ---: | ---: | ---: |
+| SOG zero / 5+ | 24.36 / 5.23 | 24.19 / 5.24 | 24.50 / 5.29 |
+| Blocks zero / 3+ | 51.23 / 7.58 | 51.13 / 7.63 | 51.90 / 7.93 |
+| Hits zero / 3+ | 39.73 / 15.80 | 34.76 / 14.56 | 35.47 / 14.23 |
+
+Keep SOG and blocks candidates for prospective research. Keep hits
+position as reference. No actual line, rank, Tier, release, or new
+goalie experiment was generated. Exact counts, source and state digests,
+and game/date intervals are in [result.json](result.json). Daily forecast
+and periodic state hashes are in [manifests](manifests).
