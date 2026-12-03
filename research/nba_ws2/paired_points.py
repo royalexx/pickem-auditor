@@ -25,7 +25,7 @@ def rate_parameters(history):
                        for count, exposure in history)
 
 
-def replay(rows):
+def replay(rows, *, parameters=rate_parameters):
     ordered = sorted(rows, key=lambda row: (row["game_date"], row["game_id"], row["player_id"]))
     history = defaultdict(lambda: deque(maxlen=5))
     seen, ledger, matched = set(), Counter(), []
@@ -52,8 +52,7 @@ def replay(rows):
                 if len(own) != 5:
                     ledger["insufficient_prior_history"] += 1
                 else:
-                    mean, rates = rate_parameters(own)
-                    matched.append((date, game, points, mean, rates))
+                    matched.append((date, game, points, *parameters(own)))
             pending.append((key, points, minutes))
         for key, points, minutes in pending:
             history[key].append((points, minutes))

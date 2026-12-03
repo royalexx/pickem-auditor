@@ -1,0 +1,89 @@
+{
+  "evidence": "DEVELOPMENT_DATE_ORDER_ONLY",
+  "ledger": {
+    "target_played": 26275,
+    "insufficient_prior_history": 1521,
+    "non_franchise": 44
+  },
+  "infeasible_crossed_rows": 267,
+  "raw_crossed_mean_mae": 0.21087519457499154,
+  "raw_crossed_predictive_variance_mae": 4.4527556039285185,
+  "crossed_matched": {
+    "rows": 24443,
+    "games": 1231,
+    "dates": 164,
+    "observed_zero": 0.10256515157713865,
+    "observed_tail25": 0.08644601726465655,
+    "arms": {
+      "paired": {
+        "crps": 3.5556353548485258,
+        "zero_predicted": 0.05952123286946847,
+        "zero_brier": 0.08107976897557613,
+        "coverage90": 0.7869737757231109,
+        "width90": 14.165732520558032,
+        "tail25_predicted": 0.08162994871801488,
+        "tail25_brier": 0.06120760488390484,
+        "infinite_log_loss": 53,
+        "log_loss": null,
+        "common_finite_log_loss": 3.3993901521477365
+      },
+      "control": {
+        "crps": 3.556420584912624,
+        "zero_predicted": 0.052740579637513024,
+        "zero_brier": 0.08240001347092764,
+        "coverage90": 0.7847236427607086,
+        "width90": 14.216544613999918,
+        "tail25_predicted": 0.0818064597525792,
+        "tail25_brier": 0.06106798911743265,
+        "infinite_log_loss": 53,
+        "log_loss": null,
+        "common_finite_log_loss": 3.368640066436254
+      }
+    },
+    "common_finite_rows": 24390,
+    "crps_delta": -0.0007852300640982109,
+    "date_ci95": [
+      -0.001810607342198037,
+      0.0003544280511591574
+    ]
+  },
+  "negative_binomial_matched": {
+    "rows": 24710,
+    "games": 1231,
+    "dates": 164,
+    "observed_zero": 0.1048158640226629,
+    "observed_tail25": 0.08555240793201133,
+    "arms": {
+      "paired": {
+        "crps": 3.542641660274085,
+        "zero_predicted": 0.06265771832417534,
+        "zero_brier": 0.08250522090969215,
+        "coverage90": 0.7880210441116957,
+        "width90": 14.12909753136382,
+        "tail25_predicted": 0.08080554951679741,
+        "tail25_brier": 0.060589875250307165,
+        "infinite_log_loss": 53,
+        "log_loss": null,
+        "common_finite_log_loss": 3.3918953756230943
+      },
+      "control": {
+        "crps": 3.544750270051672,
+        "zero_predicted": 0.05601922372193226,
+        "zero_brier": 0.0835506999576083,
+        "coverage90": 0.7840145690004047,
+        "width90": 14.094617563739376,
+        "tail25_predicted": 0.08070124381379788,
+        "tail25_brier": 0.060384886888697704,
+        "infinite_log_loss": 53,
+        "log_loss": null,
+        "common_finite_log_loss": 3.3279020810330673
+      }
+    },
+    "common_finite_rows": 24657,
+    "crps_delta": -0.0021086097775872225,
+    "date_ci95": [
+      -0.0036993504106090877,
+      -0.00042121763296045037
+    ]
+  }
+}
