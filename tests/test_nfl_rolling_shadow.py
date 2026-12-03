@@ -30,3 +30,16 @@ def test_zero_only_count_law_keeps_impossible_actual():
     assert result["crps"] == 2
     assert result["zero_mass_actual"] == 1
     assert result["log_loss"] is None
+
+
+def test_shared_finite_callback_exact_mass_and_abstention():
+    from scripts.nfl_wr_finite_prequential import predict
+
+    eligible = {"id": "wr", "stat": "targets", "features": {"nfl_wr_pool_parameters": {"value": {
+        "share_numerator": 1, "share_denominator": 2, "pools": [1, 1, 2],
+    }}}}
+    absent = {"id": "other", "stat": "targets", "features": {}}
+    assert predict({}, {"candidates": [eligible, absent]}) == {
+        "wr": {"mass": [[0, 5], [1, 6], [2, 1]]},
+        "other": {"abstain": "missing_clocked_wr_pool_parameters"},
+    }
