@@ -20,3 +20,5 @@ A research scorecard under the V2.5 v1.1 master plan. Each result uses its own e
 2. **NFL QB participation-risk comparison.** Keep the positive-attempt volume law frozen and compare one prior-locked participation rule against the volume and existing hurdle controls on a later unseen cohort. Fix the uncertain-group minimum, week coverage, zero calibration, CRPS and width tolerances before labels. Keep unmatched snaps distinct from verified DNP and preserve the failed 2026 gate as historical evidence.
 
 The registry records research dispositions and supplies no release decision or pooled ranking across sports.
+
+See the [prequential scorecard](V25_PREQUENTIAL_SCORECARD.md) for the later three-season initialization and ten-season research results.
