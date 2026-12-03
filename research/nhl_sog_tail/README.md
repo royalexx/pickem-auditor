@@ -23,3 +23,15 @@ Controlled illustration with history `[2, 2, 4, 4]`:
 | 3 | .500000 | .481558 | infinite | 3.914406 |
 
 The same challenger forecasts 0.814% at zero and 1.665% at five or more, compared with zero for each event under that empirical histogram. These are model probabilities from a controlled example. The log scores use the actual mixture mass and preserve infinite empirical loss. CRPS uses survival sums with a bound on the omitted tail. An independent test checks the absolute-distance definition from the NB recurrence. The focused suite passed 26 tests and 10 subtests.
+
+## Separate 2023–26 Phase 5 population replay
+
+Use the fixed opening-day 2023 skater population and the original 2023-11-01 through 2026-04-25 evaluation interval reported at `44d757991e7b2e26f8d2481d24a6a3517c70c1ee`. The adapter retains the legacy Phase 5 candidate, past-only availability, own-history, peer and exposure gates and checks the original 17,723 / 2,705 / 482 matched player-game/game/date denominator. The 90/10 law and empirical histogram then share the same latest eight prior appearances within 60 days, filtered to the most recent team. Both require at least five eligible played observations here, preserving the historical minimum. The shared scored subset omits absent explicit results and team mismatches. Compute row-weighted paired CRPS and common-finite log loss with whole-game and whole-date bootstrap intervals. Keep infinite loss and exclusions explicit.
+
+The Phase 5 run uses a retrospective schedule-plus-eight-hour availability proxy with prior local dates and the first opening on each day. The older 47-game October replay used original file-addition clocks and seven target dates. Its short history and later archive availability left every potential pair ineligible. The multi-season comparison has more lead-in history and a distinct retrospective availability assumption. It carries development exposure and played-only selection, excludes DNP from scoring, and supplies no original pregame acceptance or C10 evidence.
+
+Use the existing normalized source archive under `reports/phase5_nhl_sog_historical/20261114T222036350236Z/` in project `9cc31536-93be-44db-bdeb-06fba3f61410`. The CLI pins the existing Phase 5 digests.
+
+```sh
+python -m research.nhl_sog_tail.population "$SOURCE_DIR/observations.jsonl" "$SOURCE_DIR/schedule.jsonl"
+```
