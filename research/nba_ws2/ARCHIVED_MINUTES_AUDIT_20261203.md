@@ -21,3 +21,19 @@ python -m unittest discover -s tests -p 'test_nba_ws2_archived_minutes_audit.py'
 ```
 
 Both tests passed with Python 3.12.14 and standard-library dependencies. The original result files remain intact. The low-minute cohort is defined by realized minutes. The archive has no authenticated pregame availability/rotation clock, a complete independently observed eligible roster, or explicit DNP labels for the denominator. It also lacks full team-minute denominators needed to independently derive the inferred-overtime subset from this CSV. The next Phase 7 prerequisite is a hash-pinned, untouched minute/rotation sample with pregame source clocks and eligible roster and official team/player minutes, overtime period count, DNP and correction lineage. That evidence can distinguish lower-tail interval failure from participation uncertainty on a prespecified cohort.
+
+## Overtime population follow-up
+
+Recovered the exact 2025 played-points population at `97a8bb566826afe5a3e5a7b8c632043d8a1dca24`, Git blob `19cc088126c1e4111fda606306b1b68b8a6ef431` and gzip SHA-256 `c129a51b37fe3ef2eb4771ab02a9897342fd90eb80ed3bb510fce06412b30f6d`. An independent team-minute accounting check uses exact decimal minutes from the archive. Of 26,275 played rows, 44 non-franchise rows were excluded and 26,231 were retained. All scored appearances matched exact game, player, team, date and minutes. The published one-team threshold (257.5 minutes) and a two-team sensitivity rule yielded identical membership for this archive. The sensitivity requires both teams to infer the same nearest number of overtime periods and to be within six minutes of 240 + 25 × periods, mirroring the archived training-time tolerance. No change to the published cohort definition is implied.
+
+The retained source covers 1,171 inferred regulation games, 56 inferred single-overtime and four inferred double-overtime games. The scored overtime subset contains **1,129 appearances, 60 games and 52 dates**. Coverage rebuilt from frozen endpoints was **870/1,129 for M0, 767/1,129 for M1 and 768/1,129 for M2**. M2 had 310 outcomes above its interval versus 212 for M0, which accounts for 98 of its 102 additional misses. This is an outcome-selected workload diagnostic. The game clocks and period counts needed to verify actual overtime are still missing.
+
+```bash
+source_path=data/bayesian_warehouse/populations/nba/points/2025.jsonl.gz
+archive_dir=$(mktemp -d)
+blob=$(gh api "repos/royalexx/pickem-auditor/contents/$source_path?ref=97a8bb566826afe5a3e5a7b8c632043d8a1dca24" --jq .sha)
+gh api "repos/royalexx/pickem-auditor/git/blobs/$blob" --jq .content | base64 -d > "$archive_dir/2025.jsonl.gz"
+NBA_WS2_PLAYED_POPULATION="$archive_dir/2025.jsonl.gz" python -m unittest discover -s tests -p 'test_nba_ws2_archived_minutes_audit.py' -v
+```
+
+All three archive checks passed. The archive test skips its source-backed overtime check when no external source path is provided. The three existing fixture controls for unknown availability, exclusion of DNP from played history and unresolved underfilled rotations also passed. The recovered dataset is appearance-only. It supplies no usable DNP or roster-eligibility denominator and no pregame rotation clock, so those Phase 7 requirements remain blocked pending authentic source receipts. Preserve M0 and the no-adoption decision until an untouched cohort with those fields can test participation and workload separately.
