@@ -68,7 +68,7 @@ def aggregate(plays, opponents):
     return counts, dropped
 
 
-def season_inputs(root, pbp_root, seasons):
+def season_inputs(root, pbp_root, seasons, *, exclusion_strata=None):
     schedule = [g for g in games(root, max(seasons), first_season=min(seasons)) if g["season"] in seasons]
     defender_rows = []
     inventory = inspect(root, defender_rows=defender_rows, seasons=seasons)
@@ -125,7 +125,14 @@ def season_inputs(root, pbp_root, seasons):
         volume = defense_volumes.get(key)
         if volume is None:
             continue
-        if row["player_defensive_snaps"] > volume:
+        outside = row["player_defensive_snaps"] > volume
+        if exclusion_strata is not None:
+            for dimension, label in (("recorded_position", row["position"]),
+                                     ("season_team", f"{game['season']}/{row['team']}")):
+                bucket = exclusion_strata[dimension][label]
+                bucket["pre_pbp_bound_rows"] += 1
+                bucket["snap_above_pbp"] += outside
+        if outside:
             report[game["season"]]["snap_above_pbp"] += 1
             continue
         report[game["season"]]["qualified_after_pbp_bound"] += 1
