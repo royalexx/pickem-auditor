@@ -36,3 +36,29 @@ python -m research.nba_ws2.sequential_count_replay score ROOT assists /tmp/assis
 ```
 
 Use `--season 2019 --max-days 12` on the forecast for the cold-start pilot and `--season 2019` when scoring it. The forecast hash covers exact uncompressed JSONL. Each state hash covers the ordered eligible-update chain. The input hashes and date checkpoints permit deterministic recovery by replaying the source prefix to the checkpoint and comparing its state hash. No rolling state is exported into next-date production artifacts.
+
+To materialize terminal rolling state separately from forecasts, run:
+
+```bash
+python -m research.nba_ws2.sequential_count_replay checkpoint ROOT assists /tmp/assists.frozen.gz --state-output /tmp/assists.state.gz
+```
+
+The snapshot stores bounded prior histories, team pools and roster proxies, latest-team assignments, the input manifest, and source keys for outcomes still under embargo. State and input files stay private. The shared prequential interface at `37f38279c2f66e1b1f068917c6825891e8b2dc4e` is pending full-law support for these arms. Their complete discrete laws have infinite support, including the matched-moment NB and the Poisson limits. A finite PMF interface would omit positive tail probability.
+
+## Model cards
+
+The outcome for each card is the stated count conditional on a matched played appearance. The update is append-and-expire after the Toronto embargo, with no model fit or coefficient selection during the replay.
+
+| Model | Opportunity and history | Opponent treatment | Outcome and tradeoff |
+| --- | --- | --- | --- |
+| Workload Poisson assists/rebounds | Last five same-team appearances estimate count per minute and median exposure. | No explicit opponent adjustment. | Transparent baseline. Zero estimated rate assigns zero probability to positive outcomes. |
+| Assist prior pool | Last five team assist totals and last five same-team player shares. | Team total contains historical opponents implicitly. | Integrates pool dispersion without claiming joint player conservation. |
+| Assist same-mean Poisson | Identical assist-pool mean. | Identical to assist pool. | Isolates the shape contribution. |
+| Standalone rebound pool | Last five eligible team appearances estimate player share of combined credits. | Samples combined historical totals from the last five games of each current side. | Marginals are individually coherent. Named player shares can exceed the shared budget. |
+| Rebound same-mean Poisson | Identical standalone rebound mean. | Identical to standalone rebound. | Controls for the role and matchup mean. |
+| Normalized rebound pool | Prior eligible team rosters share one sampled pool; unassigned credits get a residual share. | Both current sides contribute historic combined totals. | Conserves sampled credits while changing individual means when raw shares exceed budget. |
+| Role-adjusted rebound pool | Same allocation with a fixed high-minute role multiplier on named shares. | Identical to normalized pool. | Conserves sampled credits and may shift high tails, at the expense of other players. Development no-go reference. |
+| Recent mean points | Last five played points. | No explicit opponent adjustment. | Simple Poisson reference with no extra dispersion. |
+| Prior paired points | Last five played minute/count pairs define Poisson components. | No explicit opponent adjustment. | Keeps workload and efficiency paired; pairing complexity was unsupported in earlier attribution. |
+| Crossed moment control | Crosses the same workloads and efficiency rates, matching moments where nonnegative. | Same as prior paired. | Shape control is absent on infeasible observations, with a separately matched paired baseline. |
+| Matched-moment NB points | Uses the paired law's mean and rate variance. | Same as prior paired. | Simpler full law with the same first two moments, using the Poisson limit at zero extra variance. |

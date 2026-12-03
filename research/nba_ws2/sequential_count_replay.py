@@ -153,20 +153,66 @@ def summarize(records):
             "width90": float(scores[:, 5].mean())}
 
 
+
+def checkpoint(root, stat, seasons, artifact, state_path):
+    """Materialize a recoverable terminal state after verifying the frozen chain."""
+    rows, manifest = input_rows(root, stat, seasons)
+    with gzip.open(artifact, "rt") as stream:
+        header = json.loads(next(stream))
+        if header["inputs"] != manifest or header["stat"] != stat:
+            raise ValueError("checkpoint sources differ from frozen manifest")
+        for line in stream:
+            terminal = line
+    last = json.loads(terminal)
+    if last["kind"] != "checkpoint":
+        raise ValueError("artifact lacks a terminal checkpoint")
+    cutoff = date.fromisoformat(last["day"])
+    model = CountHistory(stat)
+    state = sha256(b"nba-sequential-count-v1").hexdigest()
+    pending = []
+    for day, game, teams, members in game_batches(rows):
+        if day > last["day"]:
+            break
+        if game in CUP_FINAL_IDS or not set(teams) <= FRANCHISES:
+            continue
+        if available_day(day) <= cutoff:
+            model.update(members)
+            state = sha256(bytes.fromhex(state) + encode(members)).hexdigest()
+        else:
+            pending.append([day, game])
+    if state != last["state_sha256"]:
+        raise ValueError("reconstructed state disagrees with terminal checkpoint")
+    snapshot = {"stat": stat, "day": last["day"], "inputs": manifest,
+                "state_sha256": state, "pending_source_keys": pending,
+                "players": [[key, list(values)] for key, values in sorted(model.players.items())],
+                "pools": {key: list(values) for key, values in model.pools.items()},
+                "latest": model.latest, "rosters": model.rosters}
+    encoded = encode(snapshot)
+    with gzip.open(state_path, "xb") as dest:
+        dest.write(encoded)
+    return {"state_sha256": state, "snapshot_sha256": sha256(encoded).hexdigest(),
+            "last_day": last["day"], "pending_games": len(pending)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("forecast", "score"))
+    parser.add_argument("phase", choices=("forecast", "score", "checkpoint"))
     parser.add_argument("root", type=Path)
     parser.add_argument("stat", choices=STATS)
     parser.add_argument("artifact", type=Path)
     parser.add_argument("--season", type=int, action="append")
     parser.add_argument("--max-days", type=int)
+    parser.add_argument("--state-output", type=Path)
     args = parser.parse_args()
     seasons = sorted(set(args.season or range(2017, 2027)))
     if any(not 2017 <= s <= 2026 for s in seasons):
         parser.error("test season must end in 2017–2026")
     if args.phase == "forecast":
         result = freeze(args.root, args.stat, seasons, args.artifact, args.max_days)
+    elif args.phase == "checkpoint":
+        if args.state_output is None:
+            parser.error("checkpoint requires --state-output")
+        result = checkpoint(args.root, args.stat, seasons, args.artifact, args.state_output)
     else:
         result = collect_score(args.root, args.stat, seasons, args.artifact)
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
