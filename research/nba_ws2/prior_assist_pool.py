@@ -96,7 +96,13 @@ def score_model(rates, actual):
     lo, hi = ((cdf < quantile).sum(axis=1) for quantile in (.05, .95))
     zero = cdf[:, 0]
     covered = (lo <= actual) & (actual <= hi)
-    return np.column_stack((crps, loss, zero, (zero - (actual == 0)) ** 2, covered, hi - lo))
+    tail = poisson.sf(7, rates).mean(axis=1)
+    return np.column_stack((crps, loss, zero, (zero - (actual == 0)) ** 2, covered, hi - lo,
+                            tail, (tail - (actual >= 8)) ** 2))
+
+
+def same_mean_poisson(component_rates):
+    return np.mean(component_rates, axis=1, keepdims=True)
 
 
 def evaluate(rows):
@@ -108,25 +114,33 @@ def evaluate(rows):
     results, scores = {}, {}
     rates = {"baseline": data.baseline.to_numpy()[:, None],
              "assist_pool": np.asarray(data.team_rates.tolist()) * data.share.to_numpy()[:, None]}
+    rates["same_mean_poisson"] = same_mean_poisson(rates["assist_pool"])
     for name, matrix in rates.items():
         scored = np.concatenate([score_model(matrix[i:i + 512], actual[i:i + 512])
                                  for i in range(0, len(actual), 512)])
         scores[name] = scored
-        result = dict(zip(("crps", "zero_predicted", "zero_brier", "coverage90", "width90"),
-                          scored[:, [0, 2, 3, 4, 5]].mean(axis=0).tolist()))
+        result = dict(zip(("crps", "zero_predicted", "zero_brier", "coverage90", "width90",
+                           "tail8_predicted", "tail8_brier"),
+                          scored[:, [0, 2, 3, 4, 5, 6, 7]].mean(axis=0).tolist()))
         infinite = ~np.isfinite(scored[:, 1])
         result.update(log_loss=None if infinite.any() else float(scored[:, 1].mean()),
                       infinite_log_loss=int(infinite.sum()))
         results[name] = result
-    common = np.isfinite(scores["baseline"][:, 1]) & np.isfinite(scores["assist_pool"][:, 1])
-    finite = {name: float(values[common, 1].mean()) for name, values in scores.items()} if common.any() else {}
-    delta = scores["assist_pool"][:, 0] - scores["baseline"][:, 0]
+    contrasts = {}
+    for left, right in (("assist_pool", "baseline"), ("assist_pool", "same_mean_poisson"),
+                        ("same_mean_poisson", "baseline")):
+        common = np.isfinite(scores[left][:, 1]) & np.isfinite(scores[right][:, 1])
+        finite = {name: float(scores[name][common, 1].mean())
+                  for name in (left, right)} if common.any() else {}
+        delta = scores[left][:, 0] - scores[right][:, 0]
+        contrasts[f"{left}_minus_{right}"] = dict(
+            crps_delta=float(delta.mean()), date_ci95=interval(data, delta, "date"),
+            game_ci95=interval(data, delta, "game"),
+            common_finite_log_loss=dict(rows=int(common.sum()), means=finite))
     return dict(evidence="DEVELOPMENT_DATE_ORDER_ONLY", rows=len(data),
                 games=data.game.nunique(), dates=data.date.nunique(), excluded=excluded,
-                observed_zero=float((actual == 0).mean()), models=results,
-                common_finite_log_loss=dict(rows=int(common.sum()), means=finite),
-                paired_crps=dict(delta=float(delta.mean()), date_ci95=interval(data, delta, "date"),
-                                 game_ci95=interval(data, delta, "game")))
+                observed_zero=float((actual == 0).mean()), observed_tail8=float((actual >= 8).mean()),
+                models=results, contrasts=contrasts)
 
 
 def main():

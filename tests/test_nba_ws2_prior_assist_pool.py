@@ -42,3 +42,15 @@ class AssistPoolTests(unittest.TestCase):
         after, _ = replay(changed)
         self.assertNotEqual(before, after)
         self.assertEqual([r[3:] for r in before], [r[3:] for r in after])
+
+    def test_same_mean_control_keeps_row_expectation_and_full_support(self):
+        from research.nba_ws2.prior_assist_pool import same_mean_poisson
+
+        rates = np.array([[0., 2., 4.], [1., 1., 1.], [0., 0., 0.]])
+        control = same_mean_poisson(rates)
+        np.testing.assert_array_equal(control, [[2.], [1.], [0.]])
+        actual = np.array([12, 8, 0])
+        scored = score_model(control, actual)
+        self.assertTrue(np.isfinite(scored).all())
+        np.testing.assert_allclose(scored[:, 6], poisson.sf(7, control[:, 0]))
+        np.testing.assert_allclose(scored[1:], score_model(rates, actual)[1:])
