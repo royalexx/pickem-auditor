@@ -1,0 +1,501 @@
+{
+  "manifest_sha256": "42e2217c3a984d5f3b32cdd01a9f308f1a651be0788b3d483ac7233f0f98fa15",
+  "scope": "reconstructed_prior_only_coarsened_team_start_and_counts",
+  "scores": {
+    "coarsened_joint": {
+      "challenger_minus_history": -0.002800601260238622,
+      "date_95": [
+        -0.004134592089927074,
+        -0.001341256593583693
+      ],
+      "date_clusters": 1704,
+      "game_95": [
+        -0.004156225179619799,
+        -0.001319384826721614
+      ],
+      "game_clusters": 12282,
+      "history": 5.98592432596829,
+      "joint_50_50": 5.983123724708052,
+      "pairs": 24480
+    },
+    "complete_joint": {
+      "challenger_minus_history": -0.002985486798968928,
+      "date_95": [
+        -0.004489941724678664,
+        -0.0014470650147993822
+      ],
+      "date_clusters": 1652,
+      "game_95": [
+        -0.004432449738352329,
+        -0.0014032548619314458
+      ],
+      "game_clusters": 11878,
+      "history": 6.2712795993275074,
+      "joint_50_50": 6.2682941125285385,
+      "pairs": 22964
+    },
+    "complete_start": {
+      "history": 0.7667811075505174,
+      "joint_50_50": 0.7667811075505174,
+      "pairs": 22964
+    },
+    "conditional_joint": {
+      "challenger_minus_history": -0.0029854867989342893,
+      "date_95": [
+        -0.004489941724678664,
+        -0.0014470650147993846
+      ],
+      "date_clusters": 1652,
+      "game_95": [
+        -0.004432449738352327,
+        -0.0014032548619314436
+      ],
+      "game_clusters": 11878,
+      "history": 5.5044984917769755,
+      "joint_50_50": 5.501513004978041,
+      "pairs": 22964
+    },
+    "saves_crps": {
+      "challenger_minus_history": -0.004272457578151645,
+      "date_95": [
+        -0.009235536088655781,
+        0.0008447278961457003
+      ],
+      "date_clusters": 1652,
+      "game_95": [
+        -0.009122818407098002,
+        0.0009495862265344754
+      ],
+      "game_clusters": 11878,
+      "history": 4.377869928497196,
+      "joint_50_50": 4.373597470919044,
+      "pairs": 22964
+    },
+    "saves_log_loss": {
+      "challenger_minus_history": -0.0028512436813952213,
+      "date_95": [
+        -0.004433055260190726,
+        -0.0012462182169003262
+      ],
+      "date_clusters": 1652,
+      "game_95": [
+        -0.004365233749187132,
+        -0.0012418650969901266
+      ],
+      "game_clusters": 11878,
+      "history": 3.60940072470015,
+      "joint_50_50": 3.606549481018755,
+      "pairs": 22964
+    },
+    "saves_observed_upper": {
+      "history": 0.6163124891133949,
+      "joint_50_50": 0.6163124891133949,
+      "pairs": 22964
+    },
+    "saves_observed_zero": {
+      "history": 0.0006096498867793068,
+      "joint_50_50": 0.0006096498867793068,
+      "pairs": 22964
+    },
+    "saves_upper": {
+      "history": 0.6095197944217118,
+      "joint_50_50": 0.6058434667409209,
+      "pairs": 22964
+    },
+    "saves_upper_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.013086722982587352,
+            -0.0009000066938617141
+          ],
+          "game": [
+            -0.012993443654593503,
+            -0.00047249259017314427
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.0167700924982068,
+            -0.0046811656382448755
+          ],
+          "game": [
+            -0.016764973457623417,
+            -0.0042243289332022675
+          ]
+        }
+      },
+      "history": -0.006792694691679265,
+      "joint_50_50": -0.010469022372472648,
+      "pairs": 22964
+    },
+    "saves_zero": {
+      "history": 4.436657270477768e-07,
+      "joint_50_50": 4.465239299745229e-07,
+      "pairs": 22964
+    },
+    "saves_zero_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.0009286514829155232,
+            -0.0003408721681155274
+          ],
+          "game": [
+            -0.0009577620992607071,
+            -0.00030454842122025407
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.0009286489531118252,
+            -0.0003408699983351169
+          ],
+          "game": [
+            -0.0009577603711014919,
+            -0.00030454568019371784
+          ]
+        }
+      },
+      "history": -0.0006092062210522626,
+      "joint_50_50": -0.0006092033628493306,
+      "pairs": 22964
+    },
+    "shots_crps": {
+      "challenger_minus_history": -0.007366226360645989,
+      "date_95": [
+        -0.012595857554392872,
+        -0.0018331151167773078
+      ],
+      "date_clusters": 1652,
+      "game_95": [
+        -0.012355270207459199,
+        -0.0018619750931983706
+      ],
+      "game_clusters": 11878,
+      "history": 4.325190174383318,
+      "joint_50_50": 4.317823948022672,
+      "pairs": 22964
+    },
+    "shots_log_loss": {
+      "challenger_minus_history": -0.0029854867988907685,
+      "date_95": [
+        -0.004489941724678704,
+        -0.0014470650147994232
+      ],
+      "date_clusters": 1652,
+      "game_95": [
+        -0.004432449738352367,
+        -0.0014032548619314841
+      ],
+      "game_clusters": 11878,
+      "history": 3.544260549449658,
+      "joint_50_50": 3.5412750626507674,
+      "pairs": 22964
+    },
+    "shots_observed_upper": {
+      "history": 0.4878505486848981,
+      "joint_50_50": 0.4878505486848981,
+      "pairs": 22964
+    },
+    "shots_observed_zero": {
+      "history": 0.00017418568193694478,
+      "joint_50_50": 0.00017418568193694478,
+      "pairs": 22964
+    },
+    "shots_upper": {
+      "history": 0.47768259494159204,
+      "joint_50_50": 0.4764894604686878,
+      "pairs": 22964
+    },
+    "shots_upper_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.016493405513786377,
+            -0.004282275381081506
+          ],
+          "game": [
+            -0.016960711057310483,
+            -0.004246917673658997
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.017715851051313597,
+            -0.005469898686796949
+          ],
+          "game": [
+            -0.01814860232617581,
+            -0.005311493251229269
+          ]
+        }
+      },
+      "history": -0.010167953743301077,
+      "joint_50_50": -0.011361088216209039,
+      "pairs": 22964
+    },
+    "shots_zero": {
+      "history": 1.253170030770184e-07,
+      "joint_50_50": 1.2578317330484695e-07,
+      "pairs": 22964
+    },
+    "shots_zero_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.0003498137253513283,
+            -4.2696574212802895e-05
+          ],
+          "game": [
+            -0.00039129765894782337,
+            1.6538229216780556e-09
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.00034981366260312924,
+            -4.269658477268811e-05
+          ],
+          "game": [
+            -0.0003912967085698991,
+            1.947696070887916e-09
+          ]
+        }
+      },
+      "history": -0.00017406036493386708,
+      "joint_50_50": -0.0001740598987636402,
+      "pairs": 22964
+    },
+    "start": {
+      "history": 0.8226916856092613,
+      "joint_50_50": 0.8226916856092613,
+      "pairs": 24564
+    }
+  },
+  "seasons": {
+    "2016": {
+      "coverage": {
+        "COMPLETE": 2323,
+        "CONDITIONAL_ARM_UNAVAILABLE": 24,
+        "OTHER_STARTER": 113,
+        "branches_with_counts": 4980,
+        "named_branches": 5016,
+        "other_cold_start": 34,
+        "team_games": 2460
+      },
+      "dates": 172,
+      "fixture_inputs": {
+        "blocked shots": "d72179de07620f26a2265f03a9183fe1e31e1ed19289a6c80174885e47046c26",
+        "hits": "d1f482b72ebe527804ec747e3d317a33aa7a335e9b0031767c8929012ebc10f0",
+        "shots on goal": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+      },
+      "goalie_asset": {
+        "sha256": "50c6b1817f56ec7646fc1997d138bbad65ad7120f42b96506388b74bd56a50ad",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2017.rds"
+      }
+    },
+    "2017": {
+      "coverage": {
+        "COMPLETE": 2391,
+        "CONDITIONAL_ARM_UNAVAILABLE": 26,
+        "OTHER_STARTER": 125,
+        "branches_with_counts": 5263,
+        "named_branches": 5298,
+        "other_cold_start": 39,
+        "team_games": 2542
+      },
+      "dates": 179,
+      "fixture_inputs": {
+        "blocked shots": "e5709fc66ee28226f0fb2a51fb86182858e0af2a2d09d2f7df31b0da0a30ce30",
+        "hits": "2e7134d28f29123bcb11ecd34ff3058891d1be2813dc84a9bfdf90622217d1b4",
+        "shots on goal": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+      },
+      "goalie_asset": {
+        "sha256": "78ce22db115a6d78555ec2274b7acdbf0d432f256453ce2cfe430bae4d0e4be9",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2018.rds"
+      }
+    },
+    "2018": {
+      "coverage": {
+        "COMPLETE": 2400,
+        "CONDITIONAL_ARM_UNAVAILABLE": 29,
+        "OTHER_STARTER": 113,
+        "branches_with_counts": 5255,
+        "named_branches": 5295,
+        "other_cold_start": 35,
+        "team_games": 2542
+      },
+      "dates": 177,
+      "fixture_inputs": {
+        "blocked shots": "5c5dd907e06718e442bf9824ca3145e4b25963c81083d3efde1a6f8ff5099237",
+        "hits": "62d1cf3961b148614e0c9075fcd0131dc3f336b118f76f0508c93ba647f6cc64",
+        "saves": "861a8c7e81edcce673251b3b113d0382cf4f72862f39cfe3af202091043416fe",
+        "shots on goal": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+      },
+      "goalie_asset": {
+        "sha256": "5f4ff806e37c9b3f7c40897075bdce22c119ee86c13c167a60d6aa8a0dcb0c18",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2019.rds"
+      }
+    },
+    "2019": {
+      "coverage": {
+        "COMPLETE": 2038,
+        "CONDITIONAL_ARM_UNAVAILABLE": 28,
+        "OTHER_STARTER": 98,
+        "branches_with_counts": 4416,
+        "named_branches": 4458,
+        "other_cold_start": 35,
+        "team_games": 2164
+      },
+      "dates": 155,
+      "fixture_inputs": {
+        "blocked shots": "66f99d1df12a8d4aa7dc7657b798b8d0763ec88f59a949f7690e1a3f8fee1913",
+        "hits": "07b7f5e88341c5d70b796482937fb0ddfc1087cd84b44fd52ae32957b91866a2",
+        "saves": "e7c562dffea3638b3f57ea32227d732dd6c37274869d5b0c9850c5cca03e22d3",
+        "shots on goal": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+      },
+      "goalie_asset": {
+        "sha256": "8c80e338cddfd1981ff7adda0f671bc269950997bdab7345c65ebb02a2ab5cfb",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2020.rds"
+      }
+    },
+    "2020": {
+      "coverage": {
+        "COMPLETE": 1592,
+        "CONDITIONAL_ARM_UNAVAILABLE": 24,
+        "OTHER_STARTER": 120,
+        "branches_with_counts": 3743,
+        "named_branches": 3785,
+        "other_cold_start": 36,
+        "team_games": 1736
+      },
+      "dates": 126,
+      "fixture_inputs": {
+        "blocked shots": "0a19542a1dc7ab03be398c79fd36cfdd2fef986d1cd5652983f219224b75d129",
+        "hits": "826070bd3c70e84a0749677650cc9fb4c440e7166e71d583de286f8e7e0bf8a0",
+        "saves": "0dc0be35f505808bf0519c3251324dcc93f7edad04bb0cf1bdb6a65fc85836ea",
+        "shots on goal": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+      },
+      "goalie_asset": {
+        "sha256": "2fd391006ecca2c6882e1d35e5570c7fb67f4fe0f5d82898e26777bfd0b93a8d",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2021.rds"
+      }
+    },
+    "2021": {
+      "coverage": {
+        "COMPLETE": 2403,
+        "CONDITIONAL_ARM_UNAVAILABLE": 30,
+        "COUNT_OUTCOME_UNKNOWN": 15,
+        "OTHER_STARTER": 176,
+        "branches_with_counts": 5820,
+        "named_branches": 5867,
+        "other_cold_start": 36,
+        "team_games": 2624
+      },
+      "dates": 189,
+      "fixture_inputs": {
+        "blocked shots": "1dc10c55f9c0092c7430b020996ef29829f780c705402271dd1e9ce1b493ad41",
+        "hits": "66ed231d4732b82d15a0c147d852f13740486a9025cfcdc5f8577e4350a537ee",
+        "saves": "32d62e39c67715d0c012498250fc866122d748630759736b3adc2ddaa06df8bf",
+        "shots on goal": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+      },
+      "goalie_asset": {
+        "sha256": "ec847878c353daa8c39a213846148dbd0194fea1c3dae0e2e215fac43cab5e74",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2022.rds"
+      }
+    },
+    "2022": {
+      "coverage": {
+        "COMPLETE": 2449,
+        "CONDITIONAL_ARM_UNAVAILABLE": 26,
+        "COUNT_OUTCOME_UNKNOWN": 15,
+        "OTHER_STARTER": 134,
+        "branches_with_counts": 5800,
+        "named_branches": 5844,
+        "other_cold_start": 40,
+        "team_games": 2624
+      },
+      "dates": 178,
+      "fixture_inputs": {
+        "blocked shots": "5a7c58e51544193cdd769ce1a3305a3890076e0c92ca6c2d35c37b3ab71ffc30",
+        "hits": "81a6e96a0b4ade34fd12df7d1ea81715c05791feba4a3c8f74b2687e2f25d3ae",
+        "saves": "d4f0096d76286f42d917e0717b60e1ebf3d83e2f6ee74e12eecc2ff61b6174ee",
+        "shots on goal": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+      },
+      "goalie_asset": {
+        "sha256": "029db53babc481c2ef2ef3f7d2b5dc846305bbb3cbe0c69a47c6d7e4cd503c52",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2023.rds"
+      }
+    },
+    "2023": {
+      "coverage": {
+        "COMPLETE": 2463,
+        "CONDITIONAL_ARM_UNAVAILABLE": 27,
+        "COUNT_OUTCOME_UNKNOWN": 11,
+        "OTHER_STARTER": 123,
+        "branches_with_counts": 5693,
+        "named_branches": 5737,
+        "other_cold_start": 35,
+        "team_games": 2624
+      },
+      "dates": 183,
+      "fixture_inputs": {
+        "blocked shots": "108a3656bf86a373e0fbba9bbef05683655e54110c89c07af9767503accee6fc",
+        "hits": "d228f7aa8d1cbb8bbc1e9f25f87decf46f930e43593dd0289a37423db6459804",
+        "saves": "ced9fda031dfc50eb0216a2fd109e7975e8b990b73936dce0a5ec5d7359eb76b",
+        "shots on goal": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+      },
+      "goalie_asset": {
+        "sha256": "7333e2cb44b55007d1f5dbaa605ed8fa3acd5a2821d01c258f5a2d16d3efae5e",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2024.rds"
+      }
+    },
+    "2024": {
+      "coverage": {
+        "COMPLETE": 2449,
+        "CONDITIONAL_ARM_UNAVAILABLE": 27,
+        "COUNT_OUTCOME_UNKNOWN": 20,
+        "OTHER_STARTER": 128,
+        "branches_with_counts": 5591,
+        "named_branches": 5642,
+        "other_cold_start": 39,
+        "team_games": 2624
+      },
+      "dates": 178,
+      "fixture_inputs": {
+        "blocked shots": "84c19a4a00d677c2a4097a2458f73851c06a362adc4ea83a3ba054751e7dc81a",
+        "hits": "c3c79e52c132b4cf370ad6fb2cc725f0b7bb85b3f8f9b0a502c22451ac27962f",
+        "saves": "d7d0efd76e9f587ff7e3c568bba37f7324db2b527979180880d68e4474999e67",
+        "shots on goal": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+      },
+      "goalie_asset": {
+        "sha256": "3bed1d094358f1cb98f6027c64fdc0d3e1a9e38979f57f7b367cc3f61371ac71",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2025.rds"
+      }
+    },
+    "2025": {
+      "coverage": {
+        "COMPLETE": 2456,
+        "CONDITIONAL_ARM_UNAVAILABLE": 24,
+        "COUNT_OUTCOME_UNKNOWN": 23,
+        "OTHER_STARTER": 121,
+        "branches_with_counts": 5549,
+        "named_branches": 5602,
+        "other_cold_start": 37,
+        "team_games": 2624
+      },
+      "dates": 167,
+      "fixture_inputs": {
+        "blocked shots": "75f9d92b987631c15269dd79c5f275e7a152513b1f5874101b84e4dd46884210",
+        "hits": "168311df28371904c2a66a99b14e60f30f7c27bb3d3c622e292cab8ab0916468",
+        "saves": "02e3abd70826e984ff3b9c10168aca39a45bee2b7996c5acdf58997b57385953",
+        "shots on goal": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+      },
+      "goalie_asset": {
+        "sha256": "44c2bea4294341bbc6ced1720d906bc089b2ae0e5558b4acd31ff5e40385ee07",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2026.rds"
+      }
+    }
+  }
+}

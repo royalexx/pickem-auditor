@@ -1,0 +1,341 @@
+{
+  "manifest_sha256": "62d70293d54985e27a3e2e99a6d529cdebc4a38db5d37b8e0685ad6c535f5a54",
+  "scope": "reconstructed_prior_only_coarsened_team_start_and_counts",
+  "scores": {
+    "coarsened_joint": {
+      "challenger_minus_history": -0.002144936285151111,
+      "date_95": [
+        -0.004970617251558501,
+        0.0008183547285133703
+      ],
+      "date_clusters": 532,
+      "game_95": [
+        -0.00512369912054005,
+        0.00035946040019708134
+      ],
+      "game_clusters": 3690,
+      "history": 5.902870729262126,
+      "joint_50_50": 5.900725792976975,
+      "pairs": 7380
+    },
+    "complete_joint": {
+      "challenger_minus_history": -0.002283229451091273,
+      "date_95": [
+        -0.005248015076508774,
+        0.0004828435937532207
+      ],
+      "date_clusters": 517,
+      "game_95": [
+        -0.005361954684021055,
+        0.0004108597770858339
+      ],
+      "game_clusters": 3578,
+      "history": 6.17347262948105,
+      "joint_50_50": 6.1711894000299585,
+      "pairs": 6933
+    },
+    "complete_start": {
+      "history": 0.7083866140222106,
+      "joint_50_50": 0.7083866140222106,
+      "pairs": 6933
+    },
+    "conditional_joint": {
+      "challenger_minus_history": -0.0022832294510939377,
+      "date_95": [
+        -0.005248015076508772,
+        0.00048284359375322654
+      ],
+      "date_clusters": 517,
+      "game_95": [
+        -0.005361954684021043,
+        0.00041085977708584366
+      ],
+      "game_clusters": 3578,
+      "history": 5.46508601545883,
+      "joint_50_50": 5.462802786007736,
+      "pairs": 6933
+    },
+    "saves_crps": {
+      "challenger_minus_history": 0.0023317098115196444,
+      "date_95": [
+        -0.006555245849447961,
+        0.011065023275436335
+      ],
+      "date_clusters": 517,
+      "game_95": [
+        -0.007207679199529483,
+        0.011502871706691729
+      ],
+      "game_clusters": 3578,
+      "history": 4.4434822283473645,
+      "joint_50_50": 4.445813938158884,
+      "pairs": 6933
+    },
+    "saves_log_loss": {
+      "challenger_minus_history": -0.0019794319120913784,
+      "date_95": [
+        -0.004864343997761384,
+        0.0009011955951382174
+      ],
+      "date_clusters": 517,
+      "game_95": [
+        -0.0051208423998672465,
+        0.0008109030439353264
+      ],
+      "game_clusters": 3578,
+      "history": 3.6492269947138336,
+      "joint_50_50": 3.6472475628017422,
+      "pairs": 6933
+    },
+    "saves_observed_upper": {
+      "history": 0.6082503966536853,
+      "joint_50_50": 0.6082503966536853,
+      "pairs": 6933
+    },
+    "saves_observed_zero": {
+      "history": 0.0010096639261502956,
+      "joint_50_50": 0.0010096639261502956,
+      "pairs": 6933
+    },
+    "saves_upper": {
+      "history": 0.5913756332222343,
+      "joint_50_50": 0.5895730515745523,
+      "pairs": 6933
+    },
+    "saves_upper_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.028303329556406798,
+            -0.0059446740116552875
+          ],
+          "game": [
+            -0.028540423405748565,
+            -0.005541951750645673
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.029784764947878413,
+            -0.007708822869133008
+          ],
+          "game": [
+            -0.030271010542067305,
+            -0.007359428851733737
+          ]
+        }
+      },
+      "history": -0.01687476343145161,
+      "joint_50_50": -0.01867734507913353,
+      "pairs": 6933
+    },
+    "saves_zero": {
+      "history": 1.0847952733228576e-05,
+      "joint_50_50": 1.0802200846706885e-05,
+      "pairs": 6933
+    },
+    "saves_zero_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.0018065936303559898,
+            -0.0002922921783926346
+          ],
+          "game": [
+            -0.0017395328631735682,
+            -0.00028848422259390174
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.0018067044123352399,
+            -0.0002920891177486984
+          ],
+          "game": [
+            -0.0017393382796790226,
+            -0.00028848716936536
+          ]
+        }
+      },
+      "history": -0.0009988159734170634,
+      "joint_50_50": -0.0009988617253035889,
+      "pairs": 6933
+    },
+    "shots_crps": {
+      "challenger_minus_history": -0.0009237317026009606,
+      "date_95": [
+        -0.010343533217469567,
+        0.008073713080035858
+      ],
+      "date_clusters": 517,
+      "game_95": [
+        -0.010766527302100466,
+        0.008248432531603051
+      ],
+      "game_clusters": 3578,
+      "history": 4.381369714259297,
+      "joint_50_50": 4.380445982556696,
+      "pairs": 6933
+    },
+    "shots_log_loss": {
+      "challenger_minus_history": -0.0022832294510881646,
+      "date_95": [
+        -0.0052480150765088045,
+        0.00048284359375318507
+      ],
+      "date_clusters": 517,
+      "game_95": [
+        -0.005361954684021079,
+        0.00041085977708580534
+      ],
+      "game_clusters": 3578,
+      "history": 3.580049880784195,
+      "joint_50_50": 3.577766651333107,
+      "pairs": 6933
+    },
+    "shots_observed_upper": {
+      "history": 0.4572335208423482,
+      "joint_50_50": 0.4572335208423482,
+      "pairs": 6933
+    },
+    "shots_observed_zero": {
+      "history": 0.0002884754074715131,
+      "joint_50_50": 0.0002884754074715131,
+      "pairs": 6933
+    },
+    "shots_upper": {
+      "history": 0.4432908578932281,
+      "joint_50_50": 0.44494866106786163,
+      "pairs": 6933
+    },
+    "shots_upper_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.025334369067411,
+            -0.0022338476521110667
+          ],
+          "game": [
+            -0.025031990614197832,
+            -0.002218974817374117
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.023674494693948486,
+            -0.0005651122151631222
+          ],
+          "game": [
+            -0.02356735109549829,
+            -0.00045995195689341
+          ]
+        }
+      },
+      "history": -0.013942662949119859,
+      "joint_50_50": -0.012284859774485957,
+      "pairs": 6933
+    },
+    "shots_zero": {
+      "history": 3.7322871869066862e-06,
+      "joint_50_50": 3.7003538764272978e-06,
+      "pairs": 6933
+    },
+    "shots_zero_error": {
+      "error_95": {
+        "history": {
+          "date": [
+            -0.0007231901294506607,
+            7.243767760335706e-06
+          ],
+          "game": [
+            -0.0007206662843323851,
+            7.19360540982002e-06
+          ]
+        },
+        "joint_50_50": {
+          "date": [
+            -0.0007231255820068986,
+            7.131359665983348e-06
+          ],
+          "game": [
+            -0.0007206657835528704,
+            7.108183630520213e-06
+          ]
+        }
+      },
+      "history": -0.000284743120284606,
+      "joint_50_50": -0.0002847750535950856,
+      "pairs": 6933
+    },
+    "start": {
+      "history": 0.7688000862843117,
+      "joint_50_50": 0.7688000862843117,
+      "pairs": 7380
+    }
+  },
+  "seasons": {
+    "2013": {
+      "coverage": {
+        "COMPLETE": 2293,
+        "CONDITIONAL_ARM_UNAVAILABLE": 28,
+        "OTHER_STARTER": 139,
+        "branches_with_counts": 5021,
+        "named_branches": 5057,
+        "other_cold_start": 38,
+        "team_games": 2460
+      },
+      "dates": 176,
+      "fixture_inputs": {
+        "blocked shots": "2af1b5371ae5d2f85e6226fd366b54314f644bcc26e942b1ead8de4188a0c4fb",
+        "hits": "905ae5b063e3c764190a9e3b76d2eeea3acddd1de10634aa5997a6e5e0e62769",
+        "shots on goal": "6fcb061f826a0220b559013e46cdb17fe4bdefa3a9cd96ac9afbe0f79f7a0091"
+      },
+      "goalie_asset": {
+        "sha256": "2696bfc706eab1fdc155497ebbe85dc02a7b838c6ae3a918222ac07f99130259",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2014.rds"
+      }
+    },
+    "2014": {
+      "coverage": {
+        "COMPLETE": 2313,
+        "CONDITIONAL_ARM_UNAVAILABLE": 20,
+        "OTHER_STARTER": 127,
+        "branches_with_counts": 5060,
+        "named_branches": 5091,
+        "other_cold_start": 36,
+        "team_games": 2460
+      },
+      "dates": 178,
+      "fixture_inputs": {
+        "blocked shots": "75323d4e9e31a6e5bcae70f9444493c12704f4db2af8ae1a6d3d0f410a145b81",
+        "hits": "478e22f87e24c66ef227755e10e673f8635c5cd6869481a5e2194559c033ddaa",
+        "shots on goal": "5d319c66b4d1a25beebbe18f37afc900f20d69b33a612fe8db272947ff64b0e4"
+      },
+      "goalie_asset": {
+        "sha256": "811ca48cc1bb4fd8c801cea99b28dcc8c1767aeae83c272b690472d32aebbd8d",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2015.rds"
+      }
+    },
+    "2015": {
+      "coverage": {
+        "COMPLETE": 2327,
+        "CONDITIONAL_ARM_UNAVAILABLE": 24,
+        "OTHER_STARTER": 109,
+        "branches_with_counts": 5016,
+        "named_branches": 5050,
+        "other_cold_start": 36,
+        "team_games": 2460
+      },
+      "dates": 178,
+      "fixture_inputs": {
+        "blocked shots": "00b737bcfc2cb3fc83200249c97c44d91db732842dc4f4867edbc07970efd12d",
+        "hits": "1764b106d84dfd8b3be424eb8ba39ea15c0062e244b62fd5f1cbb838834d3e6b",
+        "shots on goal": "9f2a89a1af5ac25220c7097aeb40427dd0743a67a7e3dc8bd256dbe8d53bb318"
+      },
+      "goalie_asset": {
+        "sha256": "2aa4d5a70190599fd9f1cb0765df8a666ad619599535006c0a691566f5906985",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2016.rds"
+      }
+    }
+  }
+}
