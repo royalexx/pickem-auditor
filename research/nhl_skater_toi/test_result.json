@@ -1,0 +1,479 @@
+{
+  "coverage": {
+    "2016": {
+      "candidate": 52749,
+      "forecast": 47335,
+      "forecast_peer_league": 13697,
+      "forecast_peer_team": 32259,
+      "forecast_peer_unavailable": 1379,
+      "forecast_without_played_pair": 7927,
+      "paired": 39408,
+      "played_without_pair": 4866,
+      "thin_history": 5414
+    },
+    "2017": {
+      "candidate": 54048,
+      "forecast": 48784,
+      "forecast_peer_league": 14175,
+      "forecast_peer_team": 33215,
+      "forecast_peer_unavailable": 1394,
+      "forecast_without_played_pair": 8034,
+      "paired": 40750,
+      "played_without_pair": 5006,
+      "thin_history": 5264
+    },
+    "2018": {
+      "candidate": 54274,
+      "forecast": 48761,
+      "forecast_peer_league": 13803,
+      "forecast_peer_team": 33697,
+      "forecast_peer_unavailable": 1261,
+      "forecast_without_played_pair": 8182,
+      "paired": 40579,
+      "played_without_pair": 5176,
+      "thin_history": 5513
+    },
+    "2019": {
+      "candidate": 45949,
+      "forecast": 40687,
+      "forecast_peer_league": 13983,
+      "forecast_peer_team": 25320,
+      "forecast_peer_unavailable": 1384,
+      "forecast_without_played_pair": 6621,
+      "paired": 34066,
+      "played_without_pair": 4883,
+      "thin_history": 5262
+    },
+    "2020": {
+      "candidate": 38423,
+      "forecast": 32615,
+      "forecast_peer_league": 13566,
+      "forecast_peer_team": 17745,
+      "forecast_peer_unavailable": 1304,
+      "forecast_without_played_pair": 6273,
+      "paired": 26342,
+      "played_without_pair": 4884,
+      "thin_history": 5808
+    },
+    "2021": {
+      "candidate": 57768,
+      "forecast": 51340,
+      "forecast_peer_league": 15150,
+      "forecast_peer_team": 34796,
+      "forecast_peer_unavailable": 1394,
+      "forecast_without_played_pair": 9790,
+      "paired": 41550,
+      "played_without_pair": 5658,
+      "thin_history": 6428
+    },
+    "2022": {
+      "candidate": 55600,
+      "forecast": 49821,
+      "forecast_peer_league": 14609,
+      "forecast_peer_team": 33842,
+      "forecast_peer_unavailable": 1370,
+      "forecast_without_played_pair": 7943,
+      "paired": 41878,
+      "played_without_pair": 5330,
+      "thin_history": 5779
+    },
+    "2023": {
+      "candidate": 55513,
+      "forecast": 50003,
+      "forecast_peer_league": 14793,
+      "forecast_peer_team": 33993,
+      "forecast_peer_unavailable": 1217,
+      "forecast_without_played_pair": 7834,
+      "paired": 42169,
+      "played_without_pair": 5052,
+      "thin_history": 5510
+    },
+    "2024": {
+      "candidate": 54926,
+      "forecast": 49409,
+      "forecast_peer_league": 14352,
+      "forecast_peer_team": 33777,
+      "forecast_peer_unavailable": 1280,
+      "forecast_without_played_pair": 7450,
+      "paired": 41959,
+      "played_without_pair": 5265,
+      "thin_history": 5517
+    },
+    "2025": {
+      "candidate": 55527,
+      "forecast": 49804,
+      "forecast_peer_league": 14720,
+      "forecast_peer_team": 33666,
+      "forecast_peer_unavailable": 1418,
+      "forecast_without_played_pair": 8211,
+      "paired": 41593,
+      "played_without_pair": 5637,
+      "thin_history": 5723
+    }
+  },
+  "inputs": {
+    "2016": {
+      "dates": 172,
+      "first": "2016-10-12",
+      "games": 1230,
+      "last": "2017-04-09",
+      "rows": 44274,
+      "sha256": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+    },
+    "2017": {
+      "dates": 179,
+      "first": "2017-10-04",
+      "games": 1271,
+      "last": "2018-04-08",
+      "rows": 45756,
+      "sha256": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+    },
+    "2018": {
+      "dates": 177,
+      "first": "2018-10-03",
+      "games": 1271,
+      "last": "2019-04-06",
+      "rows": 45755,
+      "sha256": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+    },
+    "2019": {
+      "dates": 155,
+      "first": "2019-10-02",
+      "games": 1082,
+      "last": "2020-03-11",
+      "rows": 38949,
+      "sha256": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+    },
+    "2020": {
+      "dates": 126,
+      "first": "2021-01-13",
+      "games": 868,
+      "last": "2021-05-19",
+      "rows": 31226,
+      "sha256": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+    },
+    "2021": {
+      "dates": 189,
+      "first": "2021-10-12",
+      "games": 1312,
+      "last": "2022-05-01",
+      "rows": 47208,
+      "sha256": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+    },
+    "2022": {
+      "dates": 178,
+      "first": "2022-10-07",
+      "games": 1312,
+      "last": "2023-04-14",
+      "rows": 47208,
+      "sha256": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+    },
+    "2023": {
+      "dates": 183,
+      "first": "2023-10-10",
+      "games": 1312,
+      "last": "2024-04-18",
+      "rows": 47221,
+      "sha256": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+    },
+    "2024": {
+      "dates": 178,
+      "first": "2024-10-04",
+      "games": 1312,
+      "last": "2025-04-17",
+      "rows": 47224,
+      "sha256": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+    },
+    "2025": {
+      "dates": 167,
+      "first": "2025-10-07",
+      "games": 1312,
+      "last": "2026-04-16",
+      "rows": 47230,
+      "sha256": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+    }
+  },
+  "manifest_sha256": "215c78e4cf684d74b737ef82ef480f83967071c70678971b88ac30d9622b5a8c",
+  "paired_crps": {
+    "D_high": {
+      "date_95": [
+        -0.04182999117207184,
+        -0.037238322756548536
+      ],
+      "game_95": [
+        -0.041805738591643396,
+        -0.03713888579722665
+      ]
+    },
+    "D_low": {
+      "date_95": [
+        -0.050860240904387836,
+        -0.044880078226150345
+      ],
+      "game_95": [
+        -0.05096732854094648,
+        -0.04523482603586091
+      ]
+    },
+    "D_mid": {
+      "date_95": [
+        -0.03153167530947946,
+        -0.028005119299070378
+      ],
+      "game_95": [
+        -0.03140024482373003,
+        -0.027999775478876707
+      ]
+    },
+    "F_high": {
+      "date_95": [
+        -0.037888263546163994,
+        -0.03486766585319504
+      ],
+      "game_95": [
+        -0.03781843868169093,
+        -0.03477920925178572
+      ]
+    },
+    "F_low": {
+      "date_95": [
+        -0.041282230907541344,
+        -0.037066432456297455
+      ],
+      "game_95": [
+        -0.0410916925650505,
+        -0.03719813165010612
+      ]
+    },
+    "F_mid": {
+      "date_95": [
+        -0.025388684778211136,
+        -0.022797466981447127
+      ],
+      "game_95": [
+        -0.025290334202804104,
+        -0.022932868028766377
+      ]
+    },
+    "all": {
+      "date_95": [
+        -0.03401878954272131,
+        -0.03217230598300002
+      ],
+      "game_95": [
+        -0.03392791552030721,
+        -0.03215449939707137
+      ]
+    },
+    "peer_league": {
+      "date_95": [
+        -0.042010389281187055,
+        -0.038917038384120486
+      ],
+      "game_95": [
+        -0.04195031032977184,
+        -0.03887803769126779
+      ]
+    },
+    "peer_team": {
+      "date_95": [
+        -0.032570601967544015,
+        -0.030292742087664682
+      ],
+      "game_95": [
+        -0.03238244258702284,
+        -0.03027351841677655
+      ]
+    },
+    "peer_unavailable": {
+      "date_95": [
+        0.0,
+        0.0
+      ],
+      "game_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scores": {
+    "D_high": {
+      "0.0": {
+        "bias": 0.31100550449451775,
+        "coverage_80": 0.7626257014278571,
+        "crps": 1.5230707979422575,
+        "pairs": 35998,
+        "width_80": 6.566004592847742
+      },
+      "0.25": {
+        "bias": 0.2485038951400399,
+        "coverage_80": 0.7685982554586366,
+        "crps": 1.4836048485818731,
+        "pairs": 35998,
+        "width_80": 6.15392151415826
+      }
+    },
+    "D_low": {
+      "0.0": {
+        "bias": -0.40285218374907733,
+        "coverage_80": 0.7419236864561746,
+        "crps": 1.7036317869090176,
+        "pairs": 32812,
+        "width_80": 7.019821508391304
+      },
+      "0.25": {
+        "bias": -0.32976135612412594,
+        "coverage_80": 0.7524381323905888,
+        "crps": 1.6557436080027401,
+        "pairs": 32812,
+        "width_80": 6.880878946726834
+      }
+    },
+    "D_mid": {
+      "0.0": {
+        "bias": -0.012026218903030813,
+        "coverage_80": 0.7587289827997166,
+        "crps": 1.5154687639550368,
+        "pairs": 62092,
+        "width_80": 6.5484345809445195
+      },
+      "0.25": {
+        "bias": -0.010123350157969193,
+        "coverage_80": 0.7659118727050184,
+        "crps": 1.4857773490074362,
+        "pairs": 62092,
+        "width_80": 6.237409274410124
+      }
+    },
+    "F_high": {
+      "0.0": {
+        "bias": 0.21797471789340517,
+        "coverage_80": 0.7642856330273142,
+        "crps": 1.3829066112406236,
+        "pairs": 87903,
+        "width_80": 5.986422533929488
+      },
+      "0.25": {
+        "bias": 0.15933777694356754,
+        "coverage_80": 0.7699054639773386,
+        "crps": 1.346613750960064,
+        "pairs": 87903,
+        "width_80": 5.7278505853044175
+      }
+    },
+    "F_low": {
+      "0.0": {
+        "bias": -0.3585236016893338,
+        "coverage_80": 0.746729142578957,
+        "crps": 1.407926644025627,
+        "pairs": 49299,
+        "width_80": 5.801587591364264
+      },
+      "0.25": {
+        "bias": -0.2752434163649728,
+        "coverage_80": 0.7564859327775412,
+        "crps": 1.3687485415983704,
+        "pairs": 49299,
+        "width_80": 5.725944407256406
+      }
+    },
+    "F_mid": {
+      "0.0": {
+        "bias": -0.019540897145611125,
+        "coverage_80": 0.755544643587855,
+        "crps": 1.3440057587708494,
+        "pairs": 122190,
+        "width_80": 5.7208546798700395
+      },
+      "0.25": {
+        "bias": -0.014210375541501598,
+        "coverage_80": 0.7690154677142156,
+        "crps": 1.319900460553678,
+        "pairs": 122190,
+        "width_80": 5.622764956215698
+      }
+    },
+    "all": {
+      "0.0": {
+        "bias": -0.009406927396856148,
+        "coverage_80": 0.756414395302003,
+        "crps": 1.43486867439365,
+        "pairs": 390294,
+        "width_80": 6.109678900179345
+      },
+      "0.25": {
+        "bias": -0.009742368117430877,
+        "coverage_80": 0.7657073898138327,
+        "crps": 1.4018096971451508,
+        "pairs": 390294,
+        "width_80": 5.912009194777774
+      }
+    },
+    "peer_league": {
+      "0.0": {
+        "bias": -0.04200831856142145,
+        "coverage_80": 0.7538020185261993,
+        "crps": 1.489132441039083,
+        "pairs": 115728,
+        "width_80": 6.2887873577123745
+      },
+      "0.25": {
+        "bias": -0.03354222722227115,
+        "coverage_80": 0.7668239319784322,
+        "crps": 1.448707866969218,
+        "pairs": 115728,
+        "width_80": 6.131454070464081
+      }
+    },
+    "peer_team": {
+      "0.0": {
+        "bias": 0.007262431167728382,
+        "coverage_80": 0.7610888442280044,
+        "crps": 1.4089520604807406,
+        "pairs": 262223,
+        "width_80": 6.076749941843465
+      },
+      "0.25": {
+        "bias": 0.0030267831921763524,
+        "coverage_80": 0.7691735660106093,
+        "crps": 1.3775876669749971,
+        "pairs": 262223,
+        "width_80": 5.851973956009317
+      }
+    },
+    "peer_unavailable": {
+      "0.0": {
+        "bias": -0.05787127270903506,
+        "coverage_80": 0.6816009073969052,
+        "crps": 1.476681447927778,
+        "pairs": 12343,
+        "width_80": 5.129922493180979
+      },
+      "0.25": {
+        "bias": -0.05787127270903506,
+        "coverage_80": 0.6816009073969052,
+        "crps": 1.476681447927778,
+        "pairs": 12343,
+        "width_80": 5.129922493180979
+      }
+    }
+  },
+  "selected": 0.25,
+  "selection_sha256": "deb2d7df0ccbf250e90e09cd4204221d5d478a32e862e51e9144d845fba85585",
+  "weights": [
+    0.0,
+    0.25
+  ],
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ]
+}
