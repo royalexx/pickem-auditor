@@ -1,0 +1,1191 @@
+{
+  "lock_manifest_sha256": "1cbbc67b0bd352ec0538e32b12f86ea7a31d1046d2c2bfa46c6bb31cfbe91982",
+  "models": {
+    "blocked shots": {
+      "count": {
+        "0.0": {
+          "crps": 0.45962892934255783,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "upper_error": {
+              "date": [
+                0.0029036386163614394,
+                0.004508243110530143
+              ],
+              "game": [
+                0.0028617865659444335,
+                0.004523459448070873
+              ]
+            },
+            "zero_error": {
+              "date": [
+                0.00453802039158954,
+                0.007752567214255277
+              ],
+              "game": [
+                0.004492544380830496,
+                0.007597303374412973
+              ]
+            }
+          },
+          "log_loss": 1.1389966611558078,
+          "observed_upper": 0.07633116139213622,
+          "observed_zero": 0.512623603706116,
+          "pairs": 388439,
+          "upper": 0.08003348131100459,
+          "zero": 0.5187058821301945
+        },
+        "1.0": {
+          "crps": 0.4591959104293715,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                -0.00048005644811707163,
+                -0.0003793955237872522
+              ],
+              "game": [
+                -0.0004816194635885252,
+                -0.000384794390417752
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                -0.000752958210971954,
+                -0.0006023832386778688
+              ],
+              "game": [
+                -0.0007561653408188276,
+                -0.0006093865899136991
+              ]
+            },
+            "upper_error": {
+              "date": [
+                0.0027901200298566203,
+                0.004385137083828861
+              ],
+              "game": [
+                0.0027305157006699697,
+                0.00440551527450333
+              ]
+            },
+            "zero_error": {
+              "date": [
+                0.004888042264569882,
+                0.008078991910802743
+              ],
+              "game": [
+                0.0048196458626807845,
+                0.007909450452174607
+              ]
+            }
+          },
+          "log_loss": 1.138315997189185,
+          "observed_upper": 0.07633116139213622,
+          "observed_zero": 0.512623603706116,
+          "pairs": 388439,
+          "upper": 0.07991207295212693,
+          "zero": 0.5190448955768181
+        }
+      }
+    },
+    "goalie": {
+      "joint": {
+        "0.0": {
+          "intervals": {
+            "log_loss_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "log_loss": 5.509277461198806,
+          "pairs": 23113
+        },
+        "0.5": {
+          "intervals": {
+            "log_loss_delta": {
+              "date": [
+                -0.00468117938524261,
+                -0.0016490804536675023
+              ],
+              "game": [
+                -0.004547568813100248,
+                -0.0016138116199017167
+              ]
+            }
+          },
+          "log_loss": 5.506097504914227,
+          "pairs": 23113
+        },
+        "1.0": {
+          "intervals": {
+            "log_loss_delta": {
+              "date": [
+                0.0039478384958155635,
+                0.009977603533042743
+              ],
+              "game": [
+                0.004060130203372535,
+                0.010043080425805732
+              ]
+            }
+          },
+          "log_loss": 5.51615014360309,
+          "pairs": 23113
+        }
+      },
+      "saves": {
+        "0.0": {
+          "crps": 4.384361526381723,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.01340753343076255,
+                -0.0014584778958217604
+              ],
+              "game": [
+                -0.013363344103448044,
+                -0.0006255032300254162
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.000994716495909002,
+                -0.0003448793442007012
+              ],
+              "game": [
+                -0.0009960579082103885,
+                -0.0003448852271980057
+              ]
+            }
+          },
+          "log_loss": 3.6134030564395867,
+          "observed_upper": 0.6165794141824947,
+          "observed_zero": 0.0006489854194609094,
+          "pairs": 23113,
+          "upper": 0.609394749802777,
+          "zero": 5.081267553627456e-07
+        },
+        "0.5": {
+          "crps": 4.3796305488792635,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                -0.00965504462918676,
+                0.00040734916998585525
+              ],
+              "game": [
+                -0.009445950167160488,
+                0.00035140024281456926
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                -0.0046293642681828106,
+                -0.0014774616615408393
+              ],
+              "game": [
+                -0.004464768936729466,
+                -0.0014609467915458697
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.017192049063165606,
+                -0.005041571356612018
+              ],
+              "game": [
+                -0.016979504758336147,
+                -0.004320392916484618
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.0009947175597369853,
+                -0.0003448944200589953
+              ],
+              "game": [
+                -0.0009960554994794292,
+                -0.00034489308060888185
+              ]
+            }
+          },
+          "log_loss": 3.610352720162885,
+          "observed_upper": 0.6165794141824947,
+          "observed_zero": 0.0006489854194609094,
+          "pairs": 23113,
+          "upper": 0.6057294395404748,
+          "zero": 5.052715481426568e-07
+        },
+        "1.0": {
+          "crps": 4.4062353696764065,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.012084779838022369,
+                0.032162236375124734
+              ],
+              "game": [
+                0.012581607812868476,
+                0.032007618701365176
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.005049408849757071,
+                0.011303479698405798
+              ],
+              "game": [
+                0.00518439198631776,
+                0.011413359346652507
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.020863428456278997,
+                -0.008780348949636835
+              ],
+              "game": [
+                -0.020676872776284317,
+                -0.007971015674601588
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.0009947186235649671,
+                -0.0003449094959172901
+              ],
+              "game": [
+                -0.0009960530907484708,
+                -0.00034490093401975795
+              ]
+            }
+          },
+          "log_loss": 3.621519408076734,
+          "observed_upper": 0.6165794141824947,
+          "observed_zero": 0.0006489854194609094,
+          "pairs": 23113,
+          "upper": 0.6020641292781701,
+          "zero": 5.024163409222319e-07
+        }
+      },
+      "shots": {
+        "0.0": {
+          "crps": 4.331510223948441,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.016754040233516506,
+                -0.004795251072919839
+              ],
+              "game": [
+                -0.016404785414680392,
+                -0.004415440053413251
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.0003474042721271291,
+                -4.24227974619918e-05
+              ],
+              "game": [
+                -0.0003462184634559501,
+                -4.292098055401809e-05
+              ]
+            }
+          },
+          "log_loss": 3.547813635606761,
+          "observed_upper": 0.4882966296023883,
+          "observed_zero": 0.00017306277852290918,
+          "pairs": 23113,
+          "upper": 0.4778288163982326,
+          "zero": 1.3463310905809543e-07
+        },
+        "0.5": {
+          "crps": 4.323638114937138,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                -0.01313031531395063,
+                -0.0023112406229273855
+              ],
+              "game": [
+                -0.012740239465768266,
+                -0.0024723500919368287
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                -0.004681179385242605,
+                -0.0016490804536675005
+              ],
+              "game": [
+                -0.004547568813100246,
+                -0.0016138116199017132
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.017878062659542747,
+                -0.006006816808500665
+              ],
+              "game": [
+                -0.01754761876903684,
+                -0.005546959993842611
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.000347406203277112,
+                -4.2423387385403774e-05
+              ],
+              "game": [
+                -0.00034621590207306385,
+                -4.2920533125521765e-05
+              ]
+            }
+          },
+          "log_loss": 3.5446336793222293,
+          "observed_upper": 0.4882966296023883,
+          "observed_zero": 0.00017306277852290918,
+          "pairs": 23113,
+          "upper": 0.47663562112822966,
+          "zero": 1.3464487429310288e-07
+        },
+        "1.0": {
+          "crps": 4.351474777028367,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.009868588490347175,
+                0.03104390186496246
+              ],
+              "game": [
+                0.01037625533133067,
+                0.030424092146328612
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.003947838495815565,
+                0.009977603533042745
+              ],
+              "game": [
+                0.004060130203372535,
+                0.010043080425805732
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.019054780403951328,
+                -0.007120550516192127
+              ],
+              "game": [
+                -0.018844896580419896,
+                -0.006734845286504861
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.0003474081344270946,
+                -4.2423977308815415e-05
+              ],
+              "game": [
+                -0.0003462133406901773,
+                -4.292008569702525e-05
+              ]
+            }
+          },
+          "log_loss": 3.5546863180110497,
+          "observed_upper": 0.4882966296023883,
+          "observed_zero": 0.00017306277852290918,
+          "pairs": 23113,
+          "upper": 0.47544242585822166,
+          "zero": 1.3465663952811993e-07
+        }
+      }
+    },
+    "hits": {
+      "count": {
+        "0.0": {
+          "crps": 0.6179344592301772,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.0,
+                0.0
+              ],
+              "game": [
+                0.0,
+                0.0
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.013530368101832006,
+                -0.010915278552208823
+              ],
+              "game": [
+                -0.013616578984115911,
+                -0.010915618081574126
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.05047453292670852,
+                -0.0465908834431653
+              ],
+              "game": [
+                -0.05047692022284862,
+                -0.04669589030593544
+              ]
+            }
+          },
+          "log_loss": 1.3959507106493978,
+          "observed_upper": 0.1569483517553434,
+          "observed_zero": 0.39640886101246753,
+          "pairs": 390294,
+          "upper": 0.1447215908693094,
+          "zero": 0.34786477617527783
+        },
+        "1.0": {
+          "crps": 0.6263551061012869,
+          "intervals": {
+            "crps_delta": {
+              "date": [
+                0.008158451924422173,
+                0.00869434780599842
+              ],
+              "game": [
+                0.008155009763443929,
+                0.00867283512267108
+              ]
+            },
+            "log_loss_delta": {
+              "date": [
+                0.010030925893353687,
+                0.010746263087378461
+              ],
+              "game": [
+                0.010031061598714648,
+                0.01072454128064979
+              ]
+            },
+            "upper_error": {
+              "date": [
+                -0.016692997009699412,
+                -0.014111670514484117
+              ],
+              "game": [
+                -0.016749164513288846,
+                -0.014060888593546763
+              ]
+            },
+            "zero_error": {
+              "date": [
+                -0.043371225489782415,
+                -0.03952670527897333
+              ],
+              "game": [
+                -0.04342852528048321,
+                -0.03959295419836361
+              ]
+            }
+          },
+          "log_loss": 1.4063378342841635,
+          "observed_upper": 0.1569483517553434,
+          "observed_zero": 0.39640886101246753,
+          "pairs": 390294,
+          "upper": 0.14156498536544354,
+          "zero": 0.35493811819314125
+        }
+      }
+    }
+  },
+  "seasons": {
+    "2016": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5519,
+          "attempted": 52749,
+          "pairs": 39305,
+          "unmatched": 7925
+        },
+        "goalie": {
+          "attempted": 5754,
+          "pairs": 2343,
+          "starter_without_forecast": 117
+        },
+        "hits": {
+          "abstained": 5414,
+          "attempted": 52749,
+          "pairs": 39408,
+          "unmatched": 7927
+        }
+      },
+      "goalie_manifest_sha256": "7667fac07000e3a36f191a4dceeae7fcecac10ba493c30368d261336b459e4f2",
+      "goalie_source": {
+        "sha256": "50c6b1817f56ec7646fc1997d138bbad65ad7120f42b96506388b74bd56a50ad",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2017.rds"
+      },
+      "skater_manifest_sha256": "cceb55024849c98bd091ed12b54ebc237c82f476853dd74b202ce8351987dffd",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 172,
+          "first": "2016-10-12",
+          "games": 1230,
+          "last": "2017-04-09",
+          "rows": 44274,
+          "sha256": "d72179de07620f26a2265f03a9183fe1e31e1ed19289a6c80174885e47046c26"
+        },
+        "hits": {
+          "dates": 172,
+          "first": "2016-10-12",
+          "games": 1230,
+          "last": "2017-04-09",
+          "rows": 44274,
+          "sha256": "d1f482b72ebe527804ec747e3d317a33aa7a335e9b0031767c8929012ebc10f0"
+        },
+        "shots on goal": {
+          "dates": 172,
+          "first": "2016-10-12",
+          "games": 1230,
+          "last": "2017-04-09",
+          "rows": 44274,
+          "sha256": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+        }
+      }
+    },
+    "2017": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5420,
+          "attempted": 54048,
+          "pairs": 40601,
+          "unmatched": 8027
+        },
+        "goalie": {
+          "attempted": 5893,
+          "pairs": 2415,
+          "starter_without_forecast": 127
+        },
+        "hits": {
+          "abstained": 5264,
+          "attempted": 54048,
+          "pairs": 40750,
+          "unmatched": 8034
+        }
+      },
+      "goalie_manifest_sha256": "47b628051bfeed1265b3c84f956973f567ac9db717e14968e12fbffe52405dad",
+      "goalie_source": {
+        "sha256": "78ce22db115a6d78555ec2274b7acdbf0d432f256453ce2cfe430bae4d0e4be9",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2018.rds"
+      },
+      "skater_manifest_sha256": "620a0fceadf43df9d92957d8d1d35147c87a5e5b971c2c9282c8f0f033adadd6",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 179,
+          "first": "2017-10-04",
+          "games": 1271,
+          "last": "2018-04-08",
+          "rows": 45756,
+          "sha256": "e5709fc66ee28226f0fb2a51fb86182858e0af2a2d09d2f7df31b0da0a30ce30"
+        },
+        "hits": {
+          "dates": 179,
+          "first": "2017-10-04",
+          "games": 1271,
+          "last": "2018-04-08",
+          "rows": 45756,
+          "sha256": "2e7134d28f29123bcb11ecd34ff3058891d1be2813dc84a9bfdf90622217d1b4"
+        },
+        "shots on goal": {
+          "dates": 179,
+          "first": "2017-10-04",
+          "games": 1271,
+          "last": "2018-04-08",
+          "rows": 45756,
+          "sha256": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+        }
+      }
+    },
+    "2018": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5783,
+          "attempted": 54274,
+          "pairs": 40327,
+          "unmatched": 8164
+        },
+        "goalie": {
+          "attempted": 6027,
+          "pairs": 2416,
+          "starter_without_forecast": 126
+        },
+        "hits": {
+          "abstained": 5513,
+          "attempted": 54274,
+          "pairs": 40579,
+          "unmatched": 8182
+        }
+      },
+      "goalie_manifest_sha256": "9ecd5c75334272fb94f127030e2a139bd8ad8e91a2cf5ea5c2ae7e357b2ed6f6",
+      "goalie_source": {
+        "sha256": "5f4ff806e37c9b3f7c40897075bdce22c119ee86c13c167a60d6aa8a0dcb0c18",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2019.rds"
+      },
+      "skater_manifest_sha256": "8dd6084d36a6a35de840fedf82362a047de05c6ac4f1baea7642ebb12e2255ed",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 45755,
+          "sha256": "5c5dd907e06718e442bf9824ca3145e4b25963c81083d3efde1a6f8ff5099237"
+        },
+        "hits": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 45755,
+          "sha256": "62d1cf3961b148614e0c9075fcd0131dc3f336b118f76f0508c93ba647f6cc64"
+        },
+        "saves": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 2720,
+          "sha256": "861a8c7e81edcce673251b3b113d0382cf4f72862f39cfe3af202091043416fe"
+        },
+        "shots on goal": {
+          "dates": 177,
+          "first": "2018-10-03",
+          "games": 1271,
+          "last": "2019-04-06",
+          "rows": 45755,
+          "sha256": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+        }
+      }
+    },
+    "2019": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5482,
+          "attempted": 45949,
+          "pairs": 33860,
+          "unmatched": 6607
+        },
+        "goalie": {
+          "attempted": 4851,
+          "pairs": 2046,
+          "starter_without_forecast": 118
+        },
+        "hits": {
+          "abstained": 5262,
+          "attempted": 45949,
+          "pairs": 34066,
+          "unmatched": 6621
+        }
+      },
+      "goalie_manifest_sha256": "17843b1d7f0cd54aeb900b6c203761a97db9d014b1952493fde5483ee11b6724",
+      "goalie_source": {
+        "sha256": "8c80e338cddfd1981ff7adda0f671bc269950997bdab7345c65ebb02a2ab5cfb",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2020.rds"
+      },
+      "skater_manifest_sha256": "924e2c5a496fd5b6922d7fd854a5cc6a0f968cff3ed12edb48585b342caf907e",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 38949,
+          "sha256": "66f99d1df12a8d4aa7dc7657b798b8d0763ec88f59a949f7690e1a3f8fee1913"
+        },
+        "hits": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 38949,
+          "sha256": "07b7f5e88341c5d70b796482937fb0ddfc1087cd84b44fd52ae32957b91866a2"
+        },
+        "saves": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 2306,
+          "sha256": "e7c562dffea3638b3f57ea32227d732dd6c37274869d5b0c9850c5cca03e22d3"
+        },
+        "shots on goal": {
+          "dates": 155,
+          "first": "2019-10-02",
+          "games": 1082,
+          "last": "2020-03-11",
+          "rows": 38949,
+          "sha256": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+        }
+      }
+    },
+    "2020": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 6001,
+          "attempted": 38423,
+          "pairs": 26162,
+          "unmatched": 6260
+        },
+        "goalie": {
+          "attempted": 4028,
+          "pairs": 1609,
+          "starter_without_forecast": 127
+        },
+        "hits": {
+          "abstained": 5808,
+          "attempted": 38423,
+          "pairs": 26342,
+          "unmatched": 6273
+        }
+      },
+      "goalie_manifest_sha256": "babcbdbf23d44b08a88c265a5368d96b8c1adac6b3625737dbaba9175014d753",
+      "goalie_source": {
+        "sha256": "2fd391006ecca2c6882e1d35e5570c7fb67f4fe0f5d82898e26777bfd0b93a8d",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2021.rds"
+      },
+      "skater_manifest_sha256": "80132e716e9b191fb9c210d9f70e019125f98061021e6056a0bf9c93cc2c7414",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 31226,
+          "sha256": "0a19542a1dc7ab03be398c79fd36cfdd2fef986d1cd5652983f219224b75d129"
+        },
+        "hits": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 31226,
+          "sha256": "826070bd3c70e84a0749677650cc9fb4c440e7166e71d583de286f8e7e0bf8a0"
+        },
+        "saves": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 1852,
+          "sha256": "0dc0be35f505808bf0519c3251324dcc93f7edad04bb0cf1bdb6a65fc85836ea"
+        },
+        "shots on goal": {
+          "dates": 126,
+          "first": "2021-01-13",
+          "games": 868,
+          "last": "2021-05-19",
+          "rows": 31226,
+          "sha256": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+        }
+      }
+    },
+    "2021": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 6596,
+          "attempted": 57768,
+          "pairs": 41393,
+          "unmatched": 9779
+        },
+        "goalie": {
+          "attempted": 7534,
+          "games_without_two_valid_starters": 15,
+          "invalid_starter_count_or_exposure": 15,
+          "pairs": 2440,
+          "starter_without_forecast": 154
+        },
+        "hits": {
+          "abstained": 6428,
+          "attempted": 57768,
+          "pairs": 41550,
+          "unmatched": 9790
+        }
+      },
+      "goalie_manifest_sha256": "b2719d855937917ac72d75e17c413c5feb5153784a5f634ee7f8edc680a73b36",
+      "goalie_source": {
+        "sha256": "ec847878c353daa8c39a213846148dbd0194fea1c3dae0e2e215fac43cab5e74",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2022.rds"
+      },
+      "skater_manifest_sha256": "22bdd3e46d42713983710eb026a1b19c9eeecf0e9f3ca4dd7867abd36a21adc1",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 47208,
+          "sha256": "1dc10c55f9c0092c7430b020996ef29829f780c705402271dd1e9ce1b493ad41"
+        },
+        "hits": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 47208,
+          "sha256": "66ed231d4732b82d15a0c147d852f13740486a9025cfcdc5f8577e4350a537ee"
+        },
+        "saves": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 2818,
+          "sha256": "32d62e39c67715d0c012498250fc866122d748630759736b3adc2ddaa06df8bf"
+        },
+        "shots on goal": {
+          "dates": 189,
+          "first": "2021-10-12",
+          "games": 1312,
+          "last": "2022-05-01",
+          "rows": 47208,
+          "sha256": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+        }
+      }
+    },
+    "2022": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 6075,
+          "attempted": 55600,
+          "pairs": 41595,
+          "unmatched": 7930
+        },
+        "goalie": {
+          "attempted": 6479,
+          "games_without_two_valid_starters": 16,
+          "invalid_starter_count_or_exposure": 16,
+          "pairs": 2460,
+          "starter_without_forecast": 132
+        },
+        "hits": {
+          "abstained": 5779,
+          "attempted": 55600,
+          "pairs": 41878,
+          "unmatched": 7943
+        }
+      },
+      "goalie_manifest_sha256": "69c9b00bb3d71f67cc1ec524073c03afe40f7981b015bf223e5509d15e9b600a",
+      "goalie_source": {
+        "sha256": "029db53babc481c2ef2ef3f7d2b5dc846305bbb3cbe0c69a47c6d7e4cd503c52",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2023.rds"
+      },
+      "skater_manifest_sha256": "2e2570c240f85d415625c854fa642b449324a079233640fee6e00db47beab38f",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 47208,
+          "sha256": "5a7c58e51544193cdd769ce1a3305a3890076e0c92ca6c2d35c37b3ab71ffc30"
+        },
+        "hits": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 47208,
+          "sha256": "81a6e96a0b4ade34fd12df7d1ea81715c05791feba4a3c8f74b2687e2f25d3ae"
+        },
+        "saves": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 2785,
+          "sha256": "d4f0096d76286f42d917e0717b60e1ebf3d83e2f6ee74e12eecc2ff61b6174ee"
+        },
+        "shots on goal": {
+          "dates": 178,
+          "first": "2022-10-07",
+          "games": 1312,
+          "last": "2023-04-14",
+          "rows": 47208,
+          "sha256": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+        }
+      }
+    },
+    "2023": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5673,
+          "attempted": 55513,
+          "pairs": 42010,
+          "unmatched": 7830
+        },
+        "goalie": {
+          "attempted": 6568,
+          "games_without_two_valid_starters": 11,
+          "invalid_starter_count_or_exposure": 11,
+          "pairs": 2477,
+          "starter_without_forecast": 125
+        },
+        "hits": {
+          "abstained": 5510,
+          "attempted": 55513,
+          "pairs": 42169,
+          "unmatched": 7834
+        }
+      },
+      "goalie_manifest_sha256": "023908f06ac75ffed3a15aab22500395313dc1f0167a41d5d2f6be1479db4c0a",
+      "goalie_source": {
+        "sha256": "7333e2cb44b55007d1f5dbaa605ed8fa3acd5a2821d01c258f5a2d16d3efae5e",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2024.rds"
+      },
+      "skater_manifest_sha256": "f1feec63362b80bd8b6d8b6185b6454b8ae8867c815f115a673207bdab069b8b",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 47221,
+          "sha256": "108a3656bf86a373e0fbba9bbef05683655e54110c89c07af9767503accee6fc"
+        },
+        "hits": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 47221,
+          "sha256": "d228f7aa8d1cbb8bbc1e9f25f87decf46f930e43593dd0289a37423db6459804"
+        },
+        "saves": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 2797,
+          "sha256": "ced9fda031dfc50eb0216a2fd109e7975e8b990b73936dce0a5ec5d7359eb76b"
+        },
+        "shots on goal": {
+          "dates": 183,
+          "first": "2023-10-10",
+          "games": 1312,
+          "last": "2024-04-18",
+          "rows": 47221,
+          "sha256": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+        }
+      }
+    },
+    "2024": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5744,
+          "attempted": 54926,
+          "pairs": 41743,
+          "unmatched": 7439
+        },
+        "goalie": {
+          "attempted": 6445,
+          "games_without_two_valid_starters": 20,
+          "invalid_starter_count_or_exposure": 20,
+          "pairs": 2450,
+          "starter_without_forecast": 134
+        },
+        "hits": {
+          "abstained": 5517,
+          "attempted": 54926,
+          "pairs": 41959,
+          "unmatched": 7450
+        }
+      },
+      "goalie_manifest_sha256": "381042a8b08950ce4092bf162c446b905bf44f814d2ececa19142307be93618c",
+      "goalie_source": {
+        "sha256": "3bed1d094358f1cb98f6027c64fdc0d3e1a9e38979f57f7b367cc3f61371ac71",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2025.rds"
+      },
+      "skater_manifest_sha256": "4afbdddbfd6d056b9df197ec6ecb41125369bec21d808c71ca5e85b21be69bb8",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 47224,
+          "sha256": "84c19a4a00d677c2a4097a2458f73851c06a362adc4ea83a3ba054751e7dc81a"
+        },
+        "hits": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 47224,
+          "sha256": "c3c79e52c132b4cf370ad6fb2cc725f0b7bb85b3f8f9b0a502c22451ac27962f"
+        },
+        "saves": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 2764,
+          "sha256": "d7d0efd76e9f587ff7e3c568bba37f7324db2b527979180880d68e4474999e67"
+        },
+        "shots on goal": {
+          "dates": 178,
+          "first": "2024-10-04",
+          "games": 1312,
+          "last": "2025-04-17",
+          "rows": 47224,
+          "sha256": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+        }
+      }
+    },
+    "2025": {
+      "coverage": {
+        "blocked shots": {
+          "abstained": 5877,
+          "attempted": 55527,
+          "pairs": 41443,
+          "unmatched": 8207
+        },
+        "goalie": {
+          "attempted": 6376,
+          "games_without_two_valid_starters": 24,
+          "invalid_starter_count_or_exposure": 24,
+          "pairs": 2457,
+          "starter_without_forecast": 119
+        },
+        "hits": {
+          "abstained": 5723,
+          "attempted": 55527,
+          "pairs": 41593,
+          "unmatched": 8211
+        }
+      },
+      "goalie_manifest_sha256": "9a93165e660df0a9658c749caabe19fa480ea781ef74ff8813b3fcd317f0d3c5",
+      "goalie_source": {
+        "sha256": "44c2bea4294341bbc6ced1720d906bc089b2ae0e5558b4acd31ff5e40385ee07",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2026.rds"
+      },
+      "skater_manifest_sha256": "b8507f52708473efa0746eddb800475a6bf69b7d789470be084d4875405d9dbc",
+      "skater_source": {
+        "blocked shots": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 47230,
+          "sha256": "75f9d92b987631c15269dd79c5f275e7a152513b1f5874101b84e4dd46884210"
+        },
+        "hits": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 47230,
+          "sha256": "168311df28371904c2a66a99b14e60f30f7c27bb3d3c622e292cab8ab0916468"
+        },
+        "saves": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 2768,
+          "sha256": "02e3abd70826e984ff3b9c10168aca39a45bee2b7996c5acdf58997b57385953"
+        },
+        "shots on goal": {
+          "dates": 167,
+          "first": "2025-10-07",
+          "games": 1312,
+          "last": "2026-04-16",
+          "rows": 47230,
+          "sha256": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+        }
+      }
+    }
+  },
+  "selected": {
+    "blocked shots": 1.0,
+    "goalie": 0.5,
+    "hits": 0.0
+  },
+  "selection_sha256": "c090dd692e891403556a1e2755ba6e6c490f7aefd9848533f32c7c60d68a3eda"
+}
