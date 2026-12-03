@@ -1,0 +1,103 @@
+{
+  "evidence": "DEVELOPMENT_DATE_ORDER_ONLY",
+  "rows": 24710,
+  "games": 1231,
+  "dates": 164,
+  "excluded": {
+    "insufficient_prior_history": 1521,
+    "non_franchise": 44
+  },
+  "observed_zero": 0.10299473897207609,
+  "observed_tail12": 0.04378794010522056,
+  "models": {
+    "baseline": {
+      "crps": 1.4585518765574141,
+      "zero_predicted": 0.10279424434309145,
+      "zero_brier": 0.08372748593963562,
+      "coverage90": 0.8590044516390125,
+      "width90": 6.226264670174019,
+      "tail12_predicted": 0.042731183866035284,
+      "tail12_brier": 0.03346061862899203,
+      "log_loss": null,
+      "infinite_log_loss": 50
+    },
+    "rebound_pool": {
+      "crps": 1.433406172603002,
+      "zero_predicted": 0.08542354792563653,
+      "zero_brier": 0.08142212400566032,
+      "coverage90": 0.8774180493727236,
+      "width90": 6.515742614326184,
+      "tail12_predicted": 0.04272319283615889,
+      "tail12_brier": 0.032657813891021875,
+      "log_loss": 2.3294965324508707,
+      "infinite_log_loss": 0
+    },
+    "same_mean_poisson": {
+      "crps": 1.4370701730941777,
+      "zero_predicted": 0.08401538554701377,
+      "zero_brier": 0.08150284904246112,
+      "coverage90": 0.8702144880615136,
+      "width90": 6.357102387697289,
+      "tail12_predicted": 0.04155762064952155,
+      "tail12_brier": 0.03276373113924606,
+      "log_loss": 2.341822323340105,
+      "infinite_log_loss": 0
+    }
+  },
+  "contrasts": {
+    "rebound_pool_minus_baseline": {
+      "crps_delta": -0.025145703954412013,
+      "date_ci95": [
+        -0.030142632613164518,
+        -0.020607596219618586
+      ],
+      "game_ci95": [
+        -0.029350564642277647,
+        -0.021042171435782228
+      ],
+      "common_finite_log_loss": {
+        "rows": 24660,
+        "means": {
+          "rebound_pool": 2.322878430608148,
+          "baseline": 2.383087677329191
+        }
+      }
+    },
+    "rebound_pool_minus_same_mean_poisson": {
+      "crps_delta": -0.003664000491175792,
+      "date_ci95": [
+        -0.003928750614940472,
+        -0.003407359681760414
+      ],
+      "game_ci95": [
+        -0.0039216323971848705,
+        -0.0034019032772010056
+      ],
+      "common_finite_log_loss": {
+        "rows": 24710,
+        "means": {
+          "rebound_pool": 2.3294965324508707,
+          "same_mean_poisson": 2.341822323340105
+        }
+      }
+    },
+    "same_mean_poisson_minus_baseline": {
+      "crps_delta": -0.02148170346323622,
+      "date_ci95": [
+        -0.026404698407949147,
+        -0.017005748926074732
+      ],
+      "game_ci95": [
+        -0.025663852892115365,
+        -0.017364015694625815
+      ],
+      "common_finite_log_loss": {
+        "rows": 24660,
+        "means": {
+          "same_mean_poisson": 2.3351856862819376,
+          "baseline": 2.383087677329191
+        }
+      }
+    }
+  }
+}
