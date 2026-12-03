@@ -118,6 +118,14 @@ def score_joint(rates, p, outcome, counts):
 
 def report_pair(values, days):
     common = np.isfinite(values).all(axis=1)
+    digest = {
+        "matched_common_finite": int(common.sum()),
+        "infinite_baseline": int(np.isinf(values[:, 0]).sum()),
+        "infinite_challenger": int(np.isinf(values[:, 1]).sum()),
+    }
+    if not common.any():
+        return {**digest, "baseline": None, "challenger": None, "change": None,
+                "date_block_ci95": None}
     paired = values[common]
     block = defaultdict(lambda: np.zeros(2))
     for day, difference in zip(days[common], paired[:, 1] - paired[:, 0]):
@@ -127,9 +135,7 @@ def report_pair(values, days):
         "challenger": float(paired[:, 1].mean()),
         "change": float((paired[:, 1] - paired[:, 0]).mean()),
         "date_block_ci95": paired_interval(block),
-        "matched_common_finite": int(common.sum()),
-        "infinite_baseline": int(np.isinf(values[:, 0]).sum()),
-        "infinite_challenger": int(np.isinf(values[:, 1]).sum()),
+        **digest,
     }
 
 
@@ -153,6 +159,8 @@ def evaluate(frame, outcome, expected):
                 state, count = box.get(key, ("unresolved", None))
                 ledger["union_candidates"] += 1
                 ledger[f"union_{state}"] += 1
+                if state == "played" and count is None:
+                    ledger["union_played_count_unknown"] += 1
                 if state == "unresolved":
                     ledger["candidate_with_unknown_box_row" if key in box else "no_same_team_player_box_row"] += 1
                 if role is not None and state != "unresolved":
@@ -186,6 +194,8 @@ def evaluate(frame, outcome, expected):
         state = np.asarray([row[3] for row in batch])
         counts = np.asarray([row[4] if row[4] is not None else 0 for row in batch])
         arrays.append(score_joint(rates, p, state, counts))
+    if not arrays:
+        raise ValueError("no explicit joint outcomes matched")
     brier, loss, crps = (np.concatenate(metric) for metric in zip(*arrays))
     days = np.asarray([row[0] for row in scored])
     role = np.asarray([row[1] for row in scored])
