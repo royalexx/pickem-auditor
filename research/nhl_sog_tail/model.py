@@ -46,6 +46,8 @@ class Mixture:
         shape, rate = self.parameters
         p = rate / (rate + 1)
         end = max(count, self.histogram[-1][0], int(nbinom.isf(1e-12, shape, p)))
+        if end > 10000:
+            raise ValueError("CRPS_SUPPORT_TOO_EXPENSIVE")
         # For k >= end the observed/empirical survival terms are zero.
         # Bound sum(S(k)^2) by S(end) * sum(S(k)), with the NB first-moment identity.
         tail = float(nbinom.sf(end, shape, p))

@@ -3,3 +3,23 @@
 Prespecified research diagnostic under P1-01/P1.5-04 and Phase 7. Freeze this rule before revealing any scores. Use the exact same played-with-explicit-SOG sample for both distributions. Keep 90% of the empirical mass and add 10% posterior predictive Gamma–Poisson mass, using a Gamma(shape 0.5, rate 0.5) prior and one unit of exposure per observed played game. The fixed mixture keeps most empirical mass while providing positive probability to every nonnegative count, even after an all-zero history. The fixed values are engineering choices and are independent of the December 2 observations. Do not tune the rule using this replay.
 
 The baseline and challenger share the roster-free latest-team history rule, up to eight prior observations in 60 days and at least four for the latest team. Missing participation stays unresolved. Use the checked-in October 25–31 official NHL normalized finals at Git pin 56b6cb9b33d257b34130f2238d2d610fde137c6f. Use each file's original adding commit bytes and its committer time as an archive-availability proxy. Restrict history to earlier Toronto dates and commits strictly before midnight Toronto on the target date. This cutoff is conservative and date-level. It differs from the live deadline opening and carries no original as-of certification. The same historical event universe and selected rows go to both laws. Preserve game/date and player-game denominators, zero and 5+ calibration, CRPS, true infinite log loss and the matched finite-log-loss subset. December 2 and C10 are outside scope. No outcomes enter the forecast function.
+
+## Reproduce
+
+Use the existing SciPy validation environment.
+
+```sh
+python -m research.nhl_sog_tail.replay
+python -m pytest -q tests/test_nhl_sog_tail_mixture.py tests/test_nhl_sog_p4_forecasts.py tests/test_nhl_sog_p4_slate.py
+```
+
+The rule and replay protocol were pinned at `2e8e4528a8187eb189f2f6ce3796a62074846a3d`. The replay found 47 archived games on seven dates. It yielded zero paired player-games, games or dates, with 871 thin-history attempts and 1,692 explicit played rows without an eligible forecast pair. Actual cohort CRPS, log loss and zero/5+ calibration are unavailable. The later CBJ-only packet has a common November 19 receipt for all its older observations, so it cannot furnish earlier chronological pairs. The checks were kept at the pinned sample minimum and clock.
+
+Controlled illustration with history `[2, 2, 4, 4]`:
+
+| Probe count | Empirical CRPS | Challenger CRPS | Empirical log loss | Challenger log loss |
+|---|---:|---:|---:|---:|
+| 2 | .500000 | .482869 | .693147 | .749285 |
+| 3 | .500000 | .481558 | infinite | 3.914406 |
+
+The same challenger forecasts 0.814% at zero and 1.665% at five or more, compared with zero for each event under that empirical histogram. These are model probabilities from a controlled example. The log scores use the actual mixture mass and preserve infinite empirical loss. CRPS uses survival sums with a bound on the omitted tail. An independent test checks the absolute-distance definition from the NB recurrence. The focused suite passed 26 tests and 10 subtests.
