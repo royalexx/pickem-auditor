@@ -22,3 +22,26 @@ python -m pytest -q tests/test_nhl_goalie_phase7_conformance.py tests/test_nhl_g
 ```
 
 The next dependency is one authorized, immutable pregame packet for exact game/team/goalie IDs, C03 starter and roster receipts, and the existing model's frozen version, cutoff and jointly generated goalie components. The original scenario exporter and its provenance remain to be verified before original-bank admission. A future team-level check also needs empty-net and relief-goalie shot accounting. Rollback consists of leaving the standalone research modules unused.
+
+## Prespecified earlier-date matchup pilot
+
+Use the 47 original normalized official box scores archived at main pin
+`237331c113049326e2d8945f8ea2c17bc5f36486`, October 25–31, 2026. This
+reconstructs conditions from earlier Toronto dates. It evaluates verified
+historical starters and has no original pregame starter or source-availability
+claim. Form forecast candidates from prior starts and their latest teams
+before matching results. Require at least one prior start and two prior games
+per team within this input archive. Use at most ten prior games per team and
+ten prior starts per goalie. Team counts are sums of explicit skater-attributed
+SOG from the earlier final boxes. They can differ from goalie shots faced.
+
+Both laws use the goalie’s average previous starter TOI, prior starter
+shots per minute shrunk toward the earlier pooled goalie rate by 60 minutes,
+save conversion shrunk with 9 saves in 10 prior shots, and NB shape 60.
+The challenger multiplies the control shot rate by the average of the goalie
+team’s allowed-shot ratio and opponent’s shot-for ratio. Each team rate uses
+five games of shrinkage toward the earlier league mean. These fixed choices
+precede scoring. The same existing NB/binomial joint law enforces saves at
+most equal to shots faced. Actual starter labels select the retrospective
+scoring population only. Target workload and xG are absent from the predictors.
+Hold the shots-faced ≥30 and saves ≥25 calibration thresholds fixed.

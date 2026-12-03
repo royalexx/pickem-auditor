@@ -95,18 +95,21 @@ class GoalieDistribution:
 
         line = finite(line, "line")
         _require(line >= 0, "GOALIE_LINE_INVALID")
+        parameters = self._marginal_parameters(stat)
+        # Use the survival function directly to preserve small upper-tail probabilities.
+        over = nbinom.sf(float(math.floor(line)), *parameters).mean()
+        under = nbinom.cdf(float(math.ceil(line) - 1), *parameters).mean()
+        push = nbinom.pmf(line, *parameters).mean() if line.is_integer() else 0.0
+        return EventProbabilities(float(over), float(under), float(push))
+
+    def _marginal_parameters(self, stat):
         if stat == "shots_faced":
             probabilities = [s.shots_nb_probability for s in self._scenarios]
         elif stat == "saves":
             probabilities = [s.saves_nb_probability for s in self._scenarios]
         else:
             raise ContractError("GOALIE_STAT_UNSUPPORTED")
-        parameters = ([s.dispersion for s in self._scenarios], probabilities)
-        # Use the survival function directly to preserve small upper-tail probabilities.
-        over = nbinom.sf(float(math.floor(line)), *parameters).mean()
-        under = nbinom.cdf(float(math.ceil(line) - 1), *parameters).mean()
-        push = nbinom.pmf(line, *parameters).mean() if line.is_integer() else 0.0
-        return EventProbabilities(float(over), float(under), float(push))
+        return [s.dispersion for s in self._scenarios], probabilities
 
 
 @dataclass(frozen=True)
