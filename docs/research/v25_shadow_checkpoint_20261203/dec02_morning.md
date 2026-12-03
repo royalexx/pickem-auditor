@@ -44,3 +44,9 @@ The same replay now classifies the 12 infinite log losses within the 56 scored r
 The signed gap is the observed shot count minus its nearest count with positive forecast mass. Ties use the lower support point. The two-game result describes this frozen sample and supplies no basis for tuning or selecting a model. The earlier grade-envelope limitation still applies.
 
 Reproduce with the same archived replay command above. The independent two-point reference, adverse grade tests and existing reconciliation tests ran with `python -m pytest -q tests/test_v25_hosted_support_gap.py tests/test_v25_shadow_reconcile.py`.
+
+### Checkpoint authenticity
+
+For the checkpoint recipe, use a dedicated local directory containing exactly the 32 files named in `audit_file_sha256` and `morning-run.json`. Keep additional archive material outside that directory. The script pins the committed aggregate metadata, checks the original stdout digest and every required file digest, confirms the four producer summaries, then compares the whole replay result with the checkpoint before printing. The archive supplies no trusted digests. The previously unavailable originals are outside this bounded manifest.
+
+The regression command is `python -m pytest -q tests/test_v25_dec02_checkpoint.py tests/test_v25_hosted_support_gap.py tests/test_v25_shadow_reconcile.py`. Set `V25_DEC02_REPLAY_INPUT` to the authorized originals directory if it differs from the staged local path. The positive case uses original files and reproduces the committed result byte for byte.

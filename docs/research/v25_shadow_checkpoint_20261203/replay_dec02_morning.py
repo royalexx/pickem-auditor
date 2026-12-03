@@ -9,22 +9,46 @@ from statistics import fmean
 
 from scripts.v25_shadow_reconcile import row_key, verified_seal, verify_dispatch, read_official_final
 from v2 import freeze_pipeline as core
-from v2.hosted_audit_evidence import Evidence
+from v2.hosted_audit_evidence import Evidence, unique_fields
 from v2.hosted_score_audit import verified_support_gap
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
 
 root = Path(sys.argv[1])
-run = json.loads((root / "morning-run.json").read_bytes())
+anchor = Path(__file__).with_name("dec02_morning_aggregate.json").read_bytes()
+assert hashlib.sha256(anchor).hexdigest() == (
+    "d2d8d989c7d3bf965d1701f0d4b237be55a7c8edad9c39225e3ae6471025f3e3"
+), "CHECKPOINT_METADATA_HASH_MISMATCH"
+expected = json.loads(anchor)
+required = expected["audit_file_sha256"]
+entries = list(root.rglob("*"))
+assert not any(path.is_symlink() for path in entries), "ARCHIVE_SYMLINK"
+observed_paths = {path.relative_to(root).as_posix() for path in entries if not path.is_dir()}
+assert observed_paths == required.keys() | {"morning-run.json"}, "ARCHIVE_INVENTORY_MISMATCH"
+for path, digest in required.items():
+    assert hashlib.sha256((root / path).read_bytes()).hexdigest() == digest, f"ARCHIVE_FILE_HASH_MISMATCH {path}"
+run = json.loads((root / "morning-run.json").read_bytes(), object_pairs_hook=unique_fields)
 block, = [b for b in run["snapshotBlocks"] if b["id"] == "c8b690f09e37412fb155b59b51d6a212"]
 assert (run["runId"], run["notebookId"], run["status"], block["contentHash"]) == (
     "bd9c63c3-e015-4faa-b393-ec0780fa92ca", "1d5e062bd3a64a8db441069f971a046d", "success",
     "sha256:7239887630c062bb90ebb66c4cfb42c4a282a71109c92c74fb80d5b3e7427ef8")
 output, = block["outputs"]
 assert output["name"] == "stdout" and not output.get("truncated")
-summary = json.loads(output["text"])
+assert hashlib.sha256(output["text"].encode()).hexdigest() == expected["stdout_sha256"], "STDOUT_HASH_MISMATCH"
+summary = json.loads(output["text"], object_pairs_hook=unique_fields)
 assert summary["day"] == "2026-12-03"
+expected_dispositions = {
+    "2026-12-02:NBA:slate": (656, 96, 11),
+    "2026-12-02:NHL:2026020445": (26, 4, 1),
+    "2026-12-02:NHL:2026020446": (30, 2, 1),
+    "2026-12-02:NHL:2026020447": (33, 3, 1),
+}
+assert summary["grades"].keys() == expected_dispositions.keys(), "GRADE_SUMMARY_SCOPE_MISMATCH"
+for key, (scored, unresolved, finals) in expected_dispositions.items():
+    item = summary["grades"][key]
+    assert item["status"] == "GRADED" and list(item["events"].values()) == ["FINAL"] * finals
+    assert item["rows"] == {"SCORED": scored, "NO_EXPLICIT_PLAYED_STAT": unresolved}, "GRADE_DISPOSITION_MISMATCH"
 start, end = (core.instant(run[field]) for field in ("createdAt", "completedAt"))
 e = Evidence(root)
 day = "2026-12-02"
@@ -122,4 +146,5 @@ for plan in bundle["plans"]:
         }
 
 assert len(report["nba_collector"]) == 11 and len(report["nhl"]) == 3
+assert json.loads(json.dumps(report)) == expected, "CHECKPOINT_REPLAY_MISMATCH"
 print(json.dumps(report, indent=2, sort_keys=True))
