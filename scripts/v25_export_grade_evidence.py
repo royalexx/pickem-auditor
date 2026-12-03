@@ -24,6 +24,26 @@ def journal_body(db, sql, key):
     return json.loads(row[0], object_pairs_hook=unique_fields)
 
 
+def retain_final_sources(db, archive, evidence, plan, report):
+    """Persist exact FINAL receipts and validate each archived readback."""
+    require(set(report["events"]) == {e["id"] for e in plan["events"]}, "GRADE_EVENT_SET_MISMATCH")
+    retained = {}
+    for event in plan["events"]:
+        eid = event["id"]
+        item = report["events"][eid]
+        if item["status"] != "FINAL":
+            require("final_source" not in item and not item["rows"], "INVALID_NON_FINAL_EVENT")
+            continue
+        ref = item["final_source"]["ref"]
+        require(isinstance(ref, str) and re.fullmatch(r"[0-9a-f]{64}", ref), "INVALID_FINAL_REFERENCE")
+        raw = journal_body(db, "SELECT body FROM sources WHERE id=?", ref)
+        require(core.digest(raw) == ref, "FINAL_RECEIPT_HASH_MISMATCH")
+        archive.put(f"sources/{ref}.json", raw)
+        official_actuals(evidence, plan["sport"], event, item)
+        retained[eid] = ref
+    return retained
+
+
 def export(journal, key, report_ref, output):
     require(re.fullmatch(r"[a-f0-9]{64}", report_ref), "INVALID_REPORT_REFERENCE")
     match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}):(NBA|NHL|NFL):(slate|[0-9]+)", key)
@@ -48,7 +68,6 @@ def export(journal, key, report_ref, output):
                 "PLAN_BOUNDARY_MISMATCH")
         require(original["status"] == "GRADED" and original["seal_sha256"] == core.digest(seal),
                 "GRADE_SEAL_MISMATCH")
-        require(set(original["events"]) == {e["id"] for e in plan["events"]}, "GRADE_EVENT_SET_MISMATCH")
 
         marker = "v25-grade-evidence-export.json"
         if output.exists() and not (output / marker).is_file():
@@ -61,20 +80,7 @@ def export(journal, key, report_ref, output):
         archive.put(prefix + ".check.json", check)
         verified_seal(evidence, plan)
 
-        retained = {}
-        for event in plan["events"]:
-            eid = event["id"]
-            item = original["events"][eid]
-            if item["status"] != "FINAL":
-                require("final_source" not in item and not item["rows"], "INVALID_NON_FINAL_EVENT")
-                continue
-            ref = item["final_source"]["ref"]
-            require(isinstance(ref, str) and re.fullmatch(r"[0-9a-f]{64}", ref), "INVALID_FINAL_REFERENCE")
-            raw = journal_body(db, "SELECT body FROM sources WHERE id=?", ref)
-            require(core.digest(raw) == ref, "FINAL_RECEIPT_HASH_MISMATCH")
-            archive.put(f"sources/{ref}.json", raw)
-            official_actuals(evidence, sport, event, item)
-            retained[eid] = ref
+        retained = retain_final_sources(db, archive, evidence, plan, original)
 
     # Only publish the original grade after every referenced FINAL reads back.
     result = {k: value for k, value in original.items() if k != "kind"}

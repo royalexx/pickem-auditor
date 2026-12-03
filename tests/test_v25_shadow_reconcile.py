@@ -4,6 +4,7 @@ from datetime import timedelta
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -15,6 +16,7 @@ from uuid import uuid4
 from scripts import v25_deadline_hosted as hosted, v25_shadow_reconcile as audit
 from scripts.v25_close_run_evidence import compare_runs
 from scripts.v25_export_grade_evidence import export
+from scripts.v25_grade_retention_prototype import preserve_before_publication
 from v2 import freeze_pipeline as core, freeze_sources as source
 from test_v25_freeze_pipeline import DAY, TIP, event, espn_event
 
@@ -448,3 +450,77 @@ class ReconciliationTests(unittest.TestCase):
         run = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(run.returncode, 1)
         self.assertIn("RECEIPT_HASH_MISMATCH", run.stdout)
+
+    def detached_retention_fixture(self, label, fault=None):
+        destination = self.root / label
+        shutil.copytree(self.root, destination, ignore=shutil.ignore_patterns("grades", label))
+        attempts, journals = [], []
+        final_path = self.final_path
+        real_grade = hosted.app.grade
+
+        class DetachedArchive(hosted.Archive):
+            def put(adapter, path, body):
+                if path == final_path:
+                    attempts.append("source")
+                    if fault == "write":
+                        raise OSError("synthetic detached write failure")
+                    if fault == "readback":
+                        return core.digest(body)  # Acknowledged write with no visible receipt.
+                if path.startswith("grades/"):
+                    attempts.append("grade")
+                    self.assertTrue(journals[-1].is_file())
+                    self.assertEqual(adapter.get(final_path), self.final)
+                return super().put(path, body)
+
+        def run():
+            archive = DetachedArchive(destination, clock=lambda: self.now, fetch=self.fetch)
+
+            def grading_with_hook(journal, key, fetch):
+                result = real_grade(journal, key, fetch)
+                journals.append(journal.path)
+                self.assertTrue(journal.path.is_file())
+                preserve_before_publication(archive, journal, self.plan, result)
+                return result
+
+            # Insert precisely between the owner function's app.grade and Archive.put.
+            with patch.object(hosted.app, "grade", side_effect=grading_with_hook):
+                return hosted.grade(archive, [self.plan], DAY)
+
+        return destination, run, attempts, journals
+
+    def test_live_journal_preservation_survives_cleanup_and_identical_retry(self):
+        dest, run, attempts, journals = self.detached_retention_fixture("preserved")
+        result = run()
+        self.assertEqual(attempts, ["source", "grade"])
+        self.assertFalse(journals[0].exists())
+        grade_path, = (dest / "grades" / DAY).glob("*.json")
+        original = grade_path.read_bytes()
+        self.assertEqual(original, self.grade_path.read_bytes())
+        # A fresh reader has no access to either temporary journal.
+        detached_reader = hosted.Archive(dest)
+        self.assertEqual(detached_reader.get(self.final_path), self.final)
+        self.assertEqual(source.decode(detached_reader.get(self.final_path)), source.decode(self.final))
+        self.assertEqual(run(), result)
+        self.assertEqual(attempts, ["source", "grade", "source", "grade"])
+        self.assertFalse(journals[-1].exists())
+        self.assertEqual(list((dest / "grades" / DAY).glob("*.json")), [grade_path])
+        self.assertEqual(grade_path.read_bytes(), original)
+        self.assertEqual(audit.reconcile(dest, DAY)["gate"], "MATCHED")
+
+    def test_live_journal_hook_blocks_grade_on_storage_faults_or_conflict(self):
+        for fault, error, reason in (
+            ("write", OSError, "synthetic detached write failure"),
+            ("readback", ValueError, "MISSING_RECEIPT"),
+            ("conflict", RuntimeError, "immutable collision"),
+        ):
+            with self.subTest(fault=fault):
+                dest, run, attempts, journals = self.detached_retention_fixture(fault, fault)
+                if fault == "conflict":
+                    hosted.Archive(dest).put(self.final_path, {"conflict": True})
+                with self.assertRaisesRegex(error, reason):
+                    run()
+                self.assertEqual(attempts, ["source"])
+                self.assertFalse(journals[0].exists())
+                self.assertFalse((dest / "grades").exists())
+                if fault == "conflict":
+                    self.assertEqual(hosted.Archive(dest).get(self.final_path), {"conflict": True})
