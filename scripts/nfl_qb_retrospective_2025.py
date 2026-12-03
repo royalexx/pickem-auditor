@@ -21,8 +21,9 @@ def load(root, name):
         return list(csv.DictReader(f))
 
 
-def games(root, season=2025, through=None):
-    seasons = {str(year) for year in range(season - 2, season + 1)}
+def games(root, season=2025, through=None, *, first_season=None):
+    first = season - 2 if first_season is None else first_season
+    seasons = {str(year) for year in range(first, season + 1)}
     for row in load(root, "games.csv"):
         if row["game_type"] != "REG" or row["season"] not in seasons:
             continue

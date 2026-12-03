@@ -49,10 +49,7 @@ def scale(law, factor):
 def read_source(root, through):
     names = ["games.csv", "players.csv"]
     rejects = Counter()
-    schedule = [g for g in games(root, 2025) if g["season"] <= through]
-    # The shared schedule parser accepts up to three seasons per call.
-    for end in (2013, 2016, 2019, 2022):
-        schedule.extend(g for g in games(root, end) if g["season"] <= through and g["season"] >= 2013)
+    schedule = list(games(root, through, first_season=2013))
     schedule.sort(key=lambda g: (g["kickoff"], g["event_id"], g["team_id"]))
     match = {}
     for g in schedule:

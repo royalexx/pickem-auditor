@@ -43,3 +43,23 @@ def test_shared_finite_callback_exact_mass_and_abstention():
         "wr": {"mass": [[0, 5], [1, 6], [2, 1]]},
         "other": {"abstain": "missing_clocked_wr_pool_parameters"},
     }
+
+
+def test_calibration_source_does_not_parse_later_seasons(tmp_path):
+    from scripts.nfl_rolling_shadow import read_source
+
+    (tmp_path / "players.csv").write_text("gsis_id,pfr_id\n")
+    path = tmp_path / "games.csv"
+    header = ("game_id,season,game_type,week,gameday,gametime,home_team,away_team,"
+              "home_score,away_score,home_qb_id,away_qb_id,home_coach,away_coach\n")
+    initial = "baseline,2015,REG,1,2015-09-13,13:00,BUF,IND,27,14,a,b,c,d\n"
+    path.write_text(header + initial)
+    expected_schedule, expected_outcomes, expected_hashes, rejects = read_source(tmp_path, 2015)
+    assert len(expected_schedule) == 2
+    assert len(expected_outcomes) == 2
+    path.write_text(header + initial + "future,2025,REG,1,2025-09-01,INVALID,,,,,,,,\n")
+    schedule, outcomes, source_hashes, changed_rejects = read_source(tmp_path, 2015)
+    assert (schedule, outcomes, changed_rejects) == (expected_schedule, expected_outcomes, rejects)
+    assert source_hashes["games.csv"] != expected_hashes["games.csv"]
+    with pytest.raises(ValueError):
+        read_source(tmp_path, 2025)
