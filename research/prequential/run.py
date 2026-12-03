@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 
+from research.prequential.laws import analytic_law, analytic_line
 from research.prequential.scoring import compare, confidence, line_probabilities, masses, summarize_locks
 from scripts.deepnote_diagnostic_report import _publish_bytes
 from v2.freeze_pipeline import TORONTO, canonical, digest, instant
@@ -36,6 +37,8 @@ def check_design(design, slates):
     calendar = {slate["day"]: {"season": slate["season"], "event_ids": sorted(
         event["id"] for event in slate["events"])} for slate in slates}
     require(design["calendar"] == calendar, "LOCKED_CALENDAR_MISMATCH")
+    event_ids = [event["id"] for slate in slates for event in slate["events"]]
+    require(len(set(event_ids)) == len(event_ids), "DUPLICATE_GLOBAL_EVENT")
     require(design["reference"] in design["models"], "MISSING_REFERENCE")
     require(design["models"][design["reference"]]["status"] != "blocked", "BLOCKED_REFERENCE")
 
@@ -89,7 +92,14 @@ def index_outcomes(slates, outcomes):
     by_key = {}
     event_clocks = {}
     for outcome in outcomes:
-        strict_fields(outcome, "day id event_id player_id team_id stat status actual event_start_at completed_at observed_at")
+        fields = "day id event_id player_id team_id stat status actual event_start_at completed_at observed_at"
+        if "dnp_evidence" in outcome:
+            fields += " dnp_evidence"
+            evidence = outcome["dnp_evidence"]
+            strict_fields(evidence, "kind ref")
+            require(outcome["status"] == "dnp" and evidence["kind"] == "explicit_final_dnp"
+                    and isinstance(evidence["ref"], str) and bool(evidence["ref"].strip()), "INVALID_DNP_EVIDENCE")
+        strict_fields(outcome, fields)
         key = (outcome["day"], outcome["id"])
         require(key in candidates and key not in by_key, "UNKNOWN_OR_DUPLICATE_OUTCOME")
         row = candidates[key]
@@ -122,7 +132,7 @@ class Adapter:
             self.state = self.callbacks.update(parse(canonical(self.state)), parse(canonical(settled)))
         for item in settled:
             locked = item["locked"]
-            if "raw_line" not in locked:
+            if item["outcome"]["status"] != "played" or "raw_line" not in locked:
                 continue
             outcome, offer = item["outcome"], locked["offer"]
             cell = tuple(locked["confidence"]["cell"])
@@ -142,12 +152,25 @@ class Adapter:
                 require(isinstance(result["abstain"], str) and result["abstain"], "INVALID_ABSTENTION")
                 rows.append({"id": row["id"], "abstain": result["abstain"]})
                 continue
-            strict_fields(result, "mass")
-            mass = masses(result["mass"])
-            locked = {"id": row["id"], "mass": sorted(mass.items()), "offer": row["offer"]}
+            locked = {"id": row["id"], "offer": row["offer"]}
+            if result.keys() == {"mass"}:
+                mass = masses(result["mass"])
+                locked["mass"] = sorted(mass.items())
+                analytical = None
+            else:
+                strict_fields(result, "law")
+                analytical = analytic_law(result["law"], masses)
+                locked["law"] = result["law"]
             if row["offer"] is not None:
                 offer = row["offer"]
-                raw = line_probabilities(mass, Fraction(offer["line"]))
+                line = Fraction(offer["line"])
+                try:
+                    raw = (analytic_line(analytical, line, line_probabilities) if analytical is not None
+                           else line_probabilities(mass, line))
+                except ValueError as exc:
+                    locked["confidence"] = {"status": str(exc)}
+                    rows.append(locked)
+                    continue
                 locked["raw_line"] = {key: str(probability) for key, probability in raw.items()}
                 locked["confidence"] = confidence((row["stat"], offer["side"]), raw[offer["side"]], self.calibration)
             else:
@@ -176,7 +199,11 @@ def load_adapters(definitions):
             loaded[name] = Adapter(value, None)
         else:
             require(kind in {"research", "negative_shadow"}, "UNKNOWN_MODEL_STATUS")
-            strict_fields(value, "status module sha256 card")
+            fields = "status module sha256 card"
+            if "learn_explicit_dnp" in value:
+                fields += " learn_explicit_dnp"
+                require(type(value["learn_explicit_dnp"]) is bool, "INVALID_DNP_OPT_IN")
+            strict_fields(value, fields)
             spec = importlib.util.find_spec(value["module"])
             require(spec is not None and spec.origin is not None and
                     sha256(Path(spec.origin).read_bytes()).hexdigest() == value["sha256"], "ADAPTER_SHA_MISMATCH")
@@ -184,19 +211,37 @@ def load_adapters(definitions):
     return loaded
 
 
-def replay(design, slates, outcome_rows, root):
+def eligible_roster(candidate):
+    value = candidate["features"].get("eligible_pregame_roster", {}).get("value")
+    return (isinstance(value, dict) and value.get("eligible") is True
+            and isinstance(value.get("ref"), str) and bool(value["ref"].strip()))
+
+
+def replay(design, slates, outcome_rows, root, *, score_revision="initial"):
     check_design(design, slates)
     ordered = sorted(slates, key=lambda slate: slate["day"])
     season_order = [slate["season"] for slate in ordered]
     require(season_order == sorted(season_order), "SEASONS_OUT_OF_ORDER")
     inputs = [validate_slate(slate) for slate in ordered]
     outcomes = index_outcomes(ordered, outcome_rows)
-    pending = sorted((instant(row["observed_at"]), row["event_id"], key) for key, row in outcomes.items() if row["status"] == "played")
+    require(re.fullmatch(r"[A-Za-z0-9_-]{1,48}", score_revision), "INVALID_SCORE_REVISION")
+    outcome_digest = digest([outcomes[key] for key in sorted(outcomes)])
+    score_path = root / f"score-{score_revision}.json"
+    if score_path.exists():
+        require(parse(score_path.read_bytes())["outcomes_sha256"] == outcome_digest, "SCORE_OUTCOME_CONFLICT")
+    contract = {"schema": SCHEMA, "design": design, "slates_sha256": digest(ordered)}
+    if score_revision != "initial":
+        require(parse((root / "design.json").read_bytes()) == contract, "SCORE_DESIGN_MISMATCH")
+        original = parse((root / "score-initial.json").read_bytes())
+        locks = [parse((root / f"{slate['day']}.json").read_bytes()) for slate in ordered]
+        require({lock["day"]: digest(lock) for lock in locks} == original["locks_sha256"],
+                "SCORE_LOCKS_MISMATCH")
+        return score_report(design, locks, outcomes, score_path, score_revision, outcome_digest)
+    pending = sorted((instant(row["observed_at"]), row["event_id"], key) for key, row in outcomes.items() if row["status"] == "played" or "dnp_evidence" in row)
     adapters = load_adapters(design["models"])
     previous, locks, cursor = {}, [], 0
     candidates = {(slate["day"], row["id"]): row for slate, _ in inputs for row in slate["candidates"]}
     root.mkdir(parents=True, exist_ok=True)
-    contract = {"schema": SCHEMA, "design": design, "slates_sha256": digest(ordered)}
     _publish_bytes(root / "design.json", (canonical(contract) + "\n").encode())
     for slate, quote_reasons in inputs:
         day, cutoff = slate["day"], instant(slate["cutoff_at"])
@@ -210,7 +255,9 @@ def replay(design, slates, outcome_rows, root):
         for name, adapter in adapters.items():
             batch = [{"candidate": candidates[key], "locked": previous[key][name], "outcome": outcomes[key]}
                      for key in released]
-            adapter.update(batch)
+            adapter.update([item for item in batch if item["outcome"]["status"] == "played" or (
+                adapter.definition.get("learn_explicit_dnp", False)
+                and eligible_roster(item["candidate"]))])
             models[name] = adapter.lock(slate, quote_reasons)
         lock = {"schema": SCHEMA, "day": day, "season": slate["season"], "cutoff_at": slate["cutoff_at"],
                 "phase": "initial" if slate["season"] < 2016 else "evaluation",
@@ -224,19 +271,27 @@ def replay(design, slates, outcome_rows, root):
         for name, model in models.items():
             for row in model["rows"]:
                 previous.setdefault((day, row["id"]), {})[name] = row
-    result = summarize_locks(locks, outcomes, adapters, design["reference"], design["top_k"])
+    return score_report(design, locks, outcomes, score_path, score_revision, outcome_digest)
+
+
+def score_report(design, locks, outcomes, path, revision, outcome_digest):
+    manifest = {"schema": SCHEMA, "revision": revision, "outcomes_sha256": outcome_digest,
+                "locks_sha256": {lock["day"]: digest(lock) for lock in locks}}
+    _publish_bytes(path, (canonical(manifest) + "\n").encode())
+    result = summarize_locks(locks, outcomes, design["models"], design["reference"], design["top_k"])
     return {"scope": "research_only", "clock_mode": design["clock_mode"],
             "models_config": design["models"], "evaluation_dates": sum(l["phase"] == "evaluation" for l in locks),
-            "outcomes_sha256": digest(outcome_rows), **result}
+            "score_revision": revision, "outcomes_sha256": outcome_digest, **result}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("design", "slates", "outcomes", "lock_dir"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--score-revision", default="initial")
     args = parser.parse_args()
     report = replay(parse(args.design.read_bytes()), parse(args.slates.read_bytes()),
-                    parse(args.outcomes.read_bytes()), args.lock_dir)
+                    parse(args.outcomes.read_bytes()), args.lock_dir, score_revision=args.score_revision)
     print(canonical(report))
 
 

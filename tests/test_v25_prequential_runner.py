@@ -38,11 +38,11 @@ def update(state, settled):
             start_late = start + timedelta(hours=2)
             observed = (start - timedelta(hours=2)).isoformat()
             events = [{"id": ident, "start_at": clock.isoformat(), "status": "scheduled", "observed_at": observed}
-                      for ident, clock in (("b", start), ("a", start_late))]
+                      for ident, clock in ((day + "-b", start), (day + "-a", start_late))]
             candidates = []
             completed = start_late + timedelta(hours=2)
             for i in range(4):
-                identity = {"id": str(i), "event_id": "ab"[i % 2], "player_id": str(i), "team_id": "T", "stat": "count"}
+                identity = {"id": str(i), "event_id": day + "-" + "ab"[i % 2], "player_id": str(i), "team_id": "T", "stat": "count"}
                 offer = {"id": day + str(i), "side": "over", "line": "2", "kind": "genuine", "observed_at": observed}
                 candidates.append({**identity, "offer": offer,
                                    "features": {"known": {"value": i, "observed_at": observed}}})
@@ -52,7 +52,7 @@ def update(state, settled):
                                  "actual": 3, "status": "played"})
             slates.append({"day": day, "season": season, "season_type": "regular", "cutoff_at": start.isoformat(),
                            "events": events, "candidates": candidates})
-    design["calendar"] = {s["day"]: {"season": s["season"], "event_ids": ["a", "b"]} for s in slates}
+    design["calendar"] = {s["day"]: {"season": s["season"], "event_ids": sorted(e["id"] for e in s["events"])} for s in slates}
     return design, slates, outcomes
 
 
@@ -100,7 +100,7 @@ def test_delayed_and_mutated_outcome_does_not_change_frozen_rank(tmp_path, datas
     assert (a / filename).read_bytes() == (b / filename).read_bytes()
     frozen = json.loads((a / filename).read_bytes())["models"]["ref"]
     assert frozen["state"]["count"] == 35
-    assert frozen["state"]["last_events"][-4:] == ["a", "a", "b", "b"]
+    assert [value[-1] for value in frozen["state"]["last_events"][-4:]] == ["a", "a", "b", "b"]
     assert [row["confidence"]["status"] for row in frozen["rows"]][:2] == ["OFFER_INELIGIBLE"] * 2
     assert all("mass" in row for row in frozen["rows"])
     next_lock = json.loads((a / (slates[10]["day"] + ".json")).read_bytes())
@@ -125,3 +125,103 @@ def test_invalid_inputs_fail_closed(tmp_path, dataset, issue):
     with pytest.raises(ValueError):
         replay(design, slates, outcomes, tmp_path / "locks")
     assert not (tmp_path / "locks").exists()
+
+
+def test_global_reschedule_duplicate_is_rejected(tmp_path, dataset):
+    design, slates, _ = dataset
+    slates[1]["events"][0]["id"] = slates[0]["events"][0]["id"]
+    design["calendar"][slates[1]["day"]]["event_ids"] = sorted(e["id"] for e in slates[1]["events"])
+    with pytest.raises(ValueError, match="DUPLICATE_GLOBAL_EVENT"):
+        replay(design, slates, [], tmp_path / "locks")
+
+
+def test_outcome_change_requires_explicit_score_revision(tmp_path, dataset):
+    design, slates, outcomes = dataset
+    root = tmp_path / "locks"
+    first = replay(design, slates, outcomes, root)
+    locks = {path: path.read_bytes() for path in root.glob("20*.json")}
+    outcomes[-1]["actual"] = 8
+    with pytest.raises(ValueError, match="SCORE_OUTCOME_CONFLICT"):
+        replay(design, slates, outcomes, root)
+    second = replay(design, slates, outcomes, root, score_revision="correction-1")
+    assert second["outcomes_sha256"] != first["outcomes_sha256"]
+    assert second["models"]["ref"]["mean_crps"] != first["models"]["ref"]["mean_crps"]
+    assert all(path.read_bytes() == raw for path, raw in locks.items())
+
+
+def test_only_opted_in_rostered_explicit_dnp_enters_updates(tmp_path, dataset):
+    design, slates, outcomes = dataset
+    design["models"]["ref"]["learn_explicit_dnp"] = True
+    for row in outcomes[:3]:
+        row.update(status="dnp", actual=None)
+    for row in outcomes[:2]:
+        row["dnp_evidence"] = {"kind": "explicit_final_dnp", "ref": "fixture-dnp"}
+    for row in slates[0]["candidates"][::2]:
+        row["features"]["eligible_pregame_roster"] = {
+            "value": {"eligible": True, "ref": "fixture-pregame"},
+            "observed_at": row["features"]["known"]["observed_at"]}
+    root = tmp_path / "locks"
+    replay(design, slates, outcomes, root)
+    lock = json.loads((root / f"{slates[1]['day']}.json").read_bytes())
+    assert lock["models"]["ref"]["state"]["count"] == 2
+    assert lock["models"]["negative"]["state"]["count"] == 1
+    assert lock["models"]["ref"]["calibration_sha256"] == lock["models"]["negative"]["calibration_sha256"]
+
+
+def test_analytic_laws_against_independent_tail_sums():
+    import math
+    from research.prequential.laws import analytic_law, analytic_line, analytic_score
+    from research.prequential.scoring import masses
+
+    poisson = {"family": "poisson", "rate": 2}
+    nb = {"family": "negative_binomial", "shape": 2, "p": .5}
+    empirical = {"family": "empirical", "mass": [[0, 1]]}
+    mix = {"family": "mixture", "components": [
+        {"weight": .2, "law": empirical}, {"weight": .4, "law": poisson}, {"weight": .4, "law": nb}]}
+
+    def reference(k):
+        return .2 * (k == 0) + .4 * math.exp(-2) * 2**k / math.factorial(k) + .4 * (k + 1) * .5**(k + 2)
+
+    leaves = analytic_law(mix, masses)
+    probabilities = analytic_line(leaves, Fraction(2), line_probabilities)
+    terms = [reference(i) for i in range(100)]
+    assert probabilities == pytest.approx({"under": sum(terms[:2]), "push": terms[2], "over": sum(terms[3:])})
+    assert analytic_line(leaves, Fraction("2.5"), line_probabilities)["push"] == 0
+    actual = 10
+    exact = sum((sum(terms[k+1:]) - (k < actual))**2 for k in range(len(terms)))
+    score = analytic_score(leaves, actual)
+    assert score["count_log_loss"] == pytest.approx(-math.log(terms[actual]))
+    assert abs(score["crps"] - exact) <= score["crps_tail_bound"] + 1e-12
+    assert score["crps_tail_bound"] <= 1e-9
+
+
+def test_uncapped_tail_and_explicit_computation_limit():
+    from research.prequential.laws import analytic_law, analytic_line, analytic_score
+    from research.prequential.scoring import masses
+
+    large = analytic_law({"family": "poisson", "rate": 1e6}, masses)
+    score = analytic_score(large, 10)
+    assert score["crps"] is None and score["crps_status"] == "CRPS_COMPUTATION_LIMIT"
+    assert score["count_log_loss"] is not None
+    small = analytic_law({"family": "poisson", "rate": 1}, masses)
+    assert analytic_score(small, 10000)["count_log_loss"] is not None
+    with pytest.raises(ValueError, match="ANALYTIC_LINE_UNDERFLOW"):
+        analytic_line(small, Fraction(10000), line_probabilities)
+
+
+def test_mixed_analytical_and_legacy_runner(tmp_path, dataset):
+    design, slates, outcomes = dataset
+    module = tmp_path / "preq_analytic_fixture.py"
+    module.write_text("""
+def predict(state, slate):
+    return {row["id"]: {"law": {"family": "negative_binomial", "shape": 2, "p": 0.5}}
+            for row in slate["candidates"]}
+def update(state, settled):
+    return state
+""")
+    design["models"]["negative"].update(module=module.stem, sha256=sha256(module.read_bytes()).hexdigest())
+    report = replay(design, slates, outcomes, tmp_path / "locks")
+    assert report["paired"]["negative"]["crps_pairs"] == 40
+    first = json.loads((tmp_path / "locks/2016-11-02.json").read_bytes())["models"]
+    assert first["negative"]["rows"][0]["law"]["family"] == "negative_binomial"
+    assert first["ref"]["rows"][0]["raw_line"]["push"] == "3/10"
