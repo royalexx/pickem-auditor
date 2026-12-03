@@ -1,0 +1,58 @@
+{
+  "challenger_minus_baseline": {
+    "crps": {
+      "date_95": [
+        0.009816009847280366,
+        0.012150579783950458
+      ],
+      "game_95": [
+        0.009796310078419437,
+        0.012052125015086554
+      ],
+      "mean": 0.010915969277762132
+    },
+    "log_loss": {
+      "date_95": [
+        0.012015142013846597,
+        0.015076878031636915
+      ],
+      "game_95": [
+        0.012044202445449008,
+        0.01495687118485541
+      ],
+      "mean": 0.0135116993406635
+    }
+  },
+  "coverage": {
+    "candidates": 27728,
+    "explicit_played_rows_without_pair": 1237,
+    "insufficient_history": 1160,
+    "no_matched_explicit_played_hit_result": 4550
+  },
+  "evaluation_window": [
+    "2026-01-06",
+    "2026-04-16"
+  ],
+  "observed_three_plus": 0.1432918521209919,
+  "observed_zero": 0.4288309564901444,
+  "paired_dates": 81,
+  "paired_games": 644,
+  "paired_player_games": 22018,
+  "position_count_baseline": {
+    "crps": 0.5759085978272944,
+    "infinite_log_loss_count": 0,
+    "log_loss": 1.325347839102511,
+    "predicted_three_plus": 0.13057556191543856,
+    "predicted_zero": 0.37725115303119916
+  },
+  "prior_toi_mixture": {
+    "crps": 0.5868245671050565,
+    "infinite_log_loss_count": 0,
+    "log_loss": 1.3388595384431745,
+    "predicted_three_plus": 0.12553181886705325,
+    "predicted_zero": 0.3843163869907849
+  },
+  "scope": "earlier_date_retrospective_played_conditional",
+  "source_git_sha": "97a8bb566826afe5a3e5a7b8c632043d8a1dca24",
+  "source_sha256": "168311df28371904c2a66a99b14e60f30f7c27bb3d3c622e292cab8ab0916468"
+}

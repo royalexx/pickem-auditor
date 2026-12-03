@@ -42,3 +42,30 @@ dependence between dates.
 ```sh
 python -m research.nhl_hits_phase7.replay "$HITS_GZIP"
 ```
+
+## Result
+
+The comparison was frozen in `65424ec`. Both laws scored 22,018 played
+player-games across 644 games and 81 dates. Of 27,728 prior-history
+candidates, 1,160 lacked minimum history and 4,550 had no matched
+explicit played hit result. Separately, 1,237 explicit played source
+rows had no matching eligible candidate.
+
+| Law | CRPS | Log loss | P(0) | P(3+) |
+| --- | ---: | ---: | ---: | ---: |
+| Position-pooled count baseline | 0.575909 | 1.325348 | 37.73% | 13.06% |
+| Prior TOI mixture | 0.586825 | 1.338860 | 38.43% | 12.55% |
+| Observed | | | 42.88% | 14.33% |
+
+Both laws had finite count log loss on all pairs. The mixture was worse
+by 0.010916 CRPS (date-cluster 95% interval [0.009816, 0.012151]) and
+0.013512 log loss (date-cluster interval [0.012015, 0.015077]). Game-cluster
+intervals also excluded zero in the direction of harm. The mixture reduced
+the aggregate zero calibration error and increased the error at 3+ hits.
+
+Retain the baseline. This single, later-season comparison supports neither
+the combined TOI mechanism nor any release. It does not isolate rate
+normalization from the exposure mixture and cannot measure roster coverage,
+certified historical availability or venue effects. The exact aggregate
+and both types of interval are in [result.json](result.json), SHA-256
+`ef6b7c687d4628e413bd08ce4c7754166f9f55c8d8a8fa5d7e4e53206e385035`.
