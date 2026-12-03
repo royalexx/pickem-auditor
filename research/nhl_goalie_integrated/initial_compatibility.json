@@ -1,0 +1,69 @@
+{
+  "joint_score_status": "NO_SIGNED_PREGAME_CANDIDATE_SCHEDULE",
+  "scope": "reconstructed_compatibility_only",
+  "seasons": {
+    "2013": {
+      "coverage": {
+        "branches_with_counts": 5021,
+        "named_branches": 5057,
+        "named_start_arm_unavailable": 28,
+        "other_cold_start": 38,
+        "other_starter": 139,
+        "reconstructed_complete_path": 2293,
+        "team_games": 2460
+      },
+      "dates": 176,
+      "mean_forecast_mass": {
+        "named_with_counts": 0.9095127236655971,
+        "named_without_counts": 0.012450110864745012,
+        "other": 0.07803716546965792
+      },
+      "source": {
+        "sha256": "2696bfc706eab1fdc155497ebbe85dc02a7b838c6ae3a918222ac07f99130259",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2014.rds"
+      }
+    },
+    "2014": {
+      "coverage": {
+        "branches_with_counts": 5060,
+        "named_branches": 5091,
+        "named_start_arm_unavailable": 20,
+        "other_cold_start": 36,
+        "other_starter": 127,
+        "reconstructed_complete_path": 2313,
+        "team_games": 2460
+      },
+      "dates": 178,
+      "mean_forecast_mass": {
+        "named_with_counts": 0.9126950661623432,
+        "named_without_counts": 0.010975609756097562,
+        "other": 0.07632932408155918
+      },
+      "source": {
+        "sha256": "811ca48cc1bb4fd8c801cea99b28dcc8c1767aeae83c272b690472d32aebbd8d",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2015.rds"
+      }
+    },
+    "2015": {
+      "coverage": {
+        "branches_with_counts": 5016,
+        "named_branches": 5050,
+        "named_start_arm_unavailable": 24,
+        "other_cold_start": 36,
+        "other_starter": 109,
+        "reconstructed_complete_path": 2327,
+        "team_games": 2460
+      },
+      "dates": 178,
+      "mean_forecast_mass": {
+        "named_with_counts": 0.9148488538948732,
+        "named_without_counts": 0.01245380635624538,
+        "other": 0.0726973397488814
+      },
+      "source": {
+        "sha256": "2aa4d5a70190599fd9f1cb0765df8a666ad619599535006c0a691566f5906985",
+        "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2016.rds"
+      }
+    }
+  }
+}
