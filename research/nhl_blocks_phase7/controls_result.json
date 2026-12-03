@@ -1,0 +1,103 @@
+{
+  "common_finite_log_loss_pairs": 19866,
+  "coverage": {
+    "candidates": 27728,
+    "insufficient_history": 1160,
+    "no_matched_played_result": 4550,
+    "played_rows_without_pair": 1237
+  },
+  "empirical": {
+    "common_finite_log_loss": 0.9479812053208436,
+    "crps": 0.4828916197765629,
+    "infinite_log_loss_count": 2152,
+    "log_loss": "infinite",
+    "predicted_three_plus": 0.0680298911280381,
+    "predicted_zero": 0.5143956892412701
+  },
+  "evaluation_window": [
+    "2026-01-06",
+    "2026-04-16"
+  ],
+  "full_minus_control": {
+    "opponent_neutral_gamma_poisson": {
+      "crps": {
+        "date_95": [
+          -0.00078671496584543,
+          -0.00034367046218852353
+        ],
+        "game_95": [
+          -0.0007917570145175326,
+          -0.0003511146195809236
+        ],
+        "mean": -0.0005668652949553149
+      },
+      "log_loss": {
+        "date_95": [
+          -0.0012047071288105852,
+          -0.0004374655108358853
+        ],
+        "game_95": [
+          -0.001145780911853596,
+          -0.0004886275544755916
+        ],
+        "mean": -0.0008214544711806882
+      }
+    },
+    "same_mean_poisson": {
+      "crps": {
+        "date_95": [
+          -0.0005612671216923991,
+          -0.00028460855233285745
+        ],
+        "game_95": [
+          -0.0005945160166216874,
+          -0.00027571339481189717
+        ],
+        "mean": -0.00042839384995784527
+      },
+      "log_loss": {
+        "date_95": [
+          -0.0035697336578380677,
+          -0.0021255455466367952
+        ],
+        "game_95": [
+          -0.0037916624717122894,
+          -0.0021257401218219433
+        ],
+        "mean": -0.0029258087685999357
+      }
+    }
+  },
+  "gamma_poisson": {
+    "common_finite_log_loss": 0.9487552377820139,
+    "crps": 0.4464465845218452,
+    "infinite_log_loss_count": 0,
+    "log_loss": 1.122042621146979,
+    "predicted_three_plus": 0.0709907243096187,
+    "predicted_zero": 0.5253741999679405
+  },
+  "gamma_poisson_minus_empirical_crps": -0.036445035254717706,
+  "observed_three_plus": 0.06603687891724952,
+  "observed_zero": 0.5166227631937506,
+  "opponent_neutral_gamma_poisson": {
+    "common_finite_log_loss": 0.9499004280646853,
+    "crps": 0.4470134498168005,
+    "infinite_log_loss_count": 0,
+    "log_loss": 1.1228640756181596,
+    "predicted_three_plus": 0.0715720083987139,
+    "predicted_zero": 0.5239747933802011
+  },
+  "paired_dates": 81,
+  "paired_games": 644,
+  "paired_player_games": 22018,
+  "same_mean_poisson": {
+    "common_finite_log_loss": 0.9444568250220848,
+    "crps": 0.44687497837180307,
+    "infinite_log_loss_count": 0,
+    "log_loss": 1.1249684299155789,
+    "predicted_three_plus": 0.06658837395072754,
+    "predicted_zero": 0.5131956731734603
+  },
+  "scope": "earlier_date_retrospective_played_conditional",
+  "source_git_sha": "97a8bb566826afe5a3e5a7b8c632043d8a1dca24"
+}
