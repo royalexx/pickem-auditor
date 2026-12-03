@@ -104,7 +104,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("source_root", type=Path)
     parser.add_argument("output_root", type=Path)
-    parser.add_argument("season", type=int, choices=range(2018, 2026))
+    parser.add_argument("season", type=int, choices=range(2013, 2026))
     parser.add_argument("--max-slates", type=int)
     args = parser.parse_args()
     exercise(args.source_root, args.output_root, args.season, args.max_slates)
