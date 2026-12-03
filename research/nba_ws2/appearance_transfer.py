@@ -123,7 +123,7 @@ def matched(root, manifest, frame, years, ledger):
             day, event = game["day"], game["game_id"]
             labels = outcomes.pop((day, event))
             seen = set()
-            for team, player, cohort, p0, p1, s, n in game["forecasts"]:
+            for team, player, cohort, p0, p1, s, n, *selected in game["forecasts"]:
                 key = team, player
                 seen.add(key)
                 row = ledger[cohort]
@@ -135,7 +135,7 @@ def matched(root, manifest, frame, years, ledger):
                     row["unknown_same_team_box" if key in labels else "missing_same_team_box"] += 1
                     continue
                 row["played" if value > 0 else "DNP"] += 1
-                yield day, cohort, int(value > 0), p0, p1, s, n
+                yield day, cohort, int(value > 0), p0, p1, s, n, selected[0] if selected else None
             for key in labels.keys() - seen:
                 value = labels[key]
                 ledger["outside_frozen_proxy"]["unresolved" if value is None else "played" if value > 0 else "DNP"] += 1
@@ -145,7 +145,7 @@ def matched(root, manifest, frame, years, ledger):
 
 def select(root, manifest, frame):
     ledger, loss, eligible = defaultdict(Counter), Counter(), 0
-    for _, cohort, y, p0, _, s, n in matched(root, manifest, frame, range(2014, EVAL_FIRST), ledger):
+    for _, cohort, y, p0, _, s, n, _ in matched(root, manifest, frame, range(2014, EVAL_FIRST), ledger):
         if cohort != ELIGIBLE:
             continue
         eligible += 1
@@ -161,15 +161,39 @@ def select(root, manifest, frame):
             "ledger": ledger}
 
 
-def evaluate(root, manifest, frame, selection):
+def lock_selection(frame, selection, output):
+    """Freeze chosen forecasts and abstentions without opening outcome files."""
     weight = selection["weight"]
     if weight not in GRID or selection["season_end_years"] != list(range(2014, EVAL_FIRST)):
         raise ValueError("invalid frozen early selection")
+    digest = sha256()
+    with gzip.open(frame, "rt") as prior, gzip.open(output, "xb", compresslevel=3) as dest:
+        def write(row):
+            payload = encode(row) + b"\n"
+            digest.update(payload)
+            dest.write(payload)
+
+        write({**json.loads(next(prior)), "selection": selection})
+        for game in game_records(prior):
+            if game["season"] < EVAL_FIRST:
+                continue
+            rows = []
+            for row in game["forecasts"]:
+                _, _, cohort, p0, _, s, n = row
+                probability = adjust(p0, s, n, weight) if cohort == ELIGIBLE else None
+                rows.append([*row, probability])
+            write({**game, "forecasts": rows})
+    return digest.hexdigest()
+
+
+def evaluate(root, manifest, frame, weight):
     ledger, frozen, against_base, against_challenger = defaultdict(Counter), defaultdict(list), [], []
-    for day, cohort, y, p0, p1, s, n in matched(root, manifest, frame, range(EVAL_FIRST, 2027), ledger):
+    for day, cohort, y, p0, p1, _, _, transfer in matched(
+            root, manifest, frame, range(EVAL_FIRST, 2027), ledger):
         frozen[cohort].append((day, y, p0, p1))
         if cohort == ELIGIBLE:
-            transfer = adjust(p0, s, n, weight)
+            if transfer is None:
+                raise ValueError("eligible transfer forecast missing in the locked frame")
             against_base.append((day, y, p0, transfer))
             against_challenger.append((day, y, p1, transfer))
     return {"weight": weight, "ledger": ledger,
@@ -188,6 +212,7 @@ def main():
     parser.add_argument("--appearance-report", type=Path)
     parser.add_argument("--frame-report", type=Path)
     parser.add_argument("--selection", type=Path)
+    parser.add_argument("--selected-output", type=Path)
     args = parser.parse_args()
     manifest = json.loads(args.static_manifest.read_bytes())
     if args.phase == "freeze":
@@ -204,7 +229,11 @@ def main():
             selection = json.loads(args.selection.read_bytes())
             if selection["feature_sha256"] != expected:
                 raise ValueError("early selection used a different feature lock")
-            result = evaluate(args.static_root, manifest, args.frame, selection)
+            lock_hash = lock_selection(args.frame, selection, args.selected_output)
+            if source_hash(args.selected_output) != lock_hash:
+                raise ValueError("selected forecast readback hash mismatch")
+            result = evaluate(args.static_root, manifest, args.selected_output, selection["weight"])
+            result["selected_forecast_sha256"] = lock_hash
         result["feature_sha256"] = expected
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 
