@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from v2.nhl_sog_p4_forecasts import (
     SCHEMA, BUNDLE_SCHEMA, ADAPTIVE_SCHEMA, P4Blocked,
@@ -132,6 +133,55 @@ class P4Tests(unittest.TestCase):
             with self.subTest(x=x),self.assertRaises(P4Blocked):
                 three_way(law,x)
 
+    def test_frozen_laws_evaluate_integer_and_half_lines_beyond_the_stored_pmf(self):
+        model = {**self.model, "rate_a": 1.0, "rate_b": 1.0,
+                 "plugin_rate": 2.0, "plugin_exposure": 1.0,
+                 "exposure_pmf": [(0.5, 0.25), (1.5, 0.75)]}
+
+        def poisson(k, mean):
+            return math.exp(-mean) * mean**k / math.factorial(k)
+
+        references = {
+            "plugin_poisson": lambda k: poisson(k, 2),
+            "fixed_exposure_gamma_poisson": lambda k: 0.5 ** (k + 1),
+            "mixture_exposure_plugin_poisson": (
+                lambda k: 0.25 * poisson(k, 1) + 0.75 * poisson(k, 3)
+            ),
+            "full_gamma_poisson_exposure": (
+                lambda k: 0.25 * (2/3) * (1/3)**k + 0.75 * 0.4 * 0.6**k
+            ),
+            "nb2_fixed_shape4": lambda k: math.comb(k + 3, 3) * (2/3)**4 * (1/3)**k,
+        }
+        for kind, pmf in references.items():
+            # Round-trip the actual frozen representation, without a fitted model object.
+            law = json.loads(canonical(full_law(model, kind)))
+            first_omitted = law["last_enumerated_k"] + 1
+            for line in (first_omitted, first_omitted + 0.5, 80):
+                with self.subTest(kind=kind, line=line):
+                    probs = three_way(law, line)
+                    over = math.fsum(pmf(k) for k in range(math.floor(line) + 1, 160))
+                    self.assertGreater(probs["over"], 0)
+                    self.assertTrue(math.isclose(probs["over"], over, rel_tol=2e-11))
+                    if float(line).is_integer():
+                        self.assertTrue(math.isclose(probs["push"], pmf(int(line)), rel_tol=2e-11))
+                    else:
+                        self.assertEqual(probs["push"], 0)
+                    under = math.fsum(pmf(k) for k in range(math.ceil(line)))
+                    self.assertAlmostEqual(probs["under"], under, places=13)
+                    self.assertAlmostEqual(math.fsum(probs.values()), 1.0, places=13)
+
+    def test_zero_rate_retains_exact_played_zero_beyond_the_stored_pmf(self):
+        law = full_law({**self.model, "plugin_rate": 0.0}, "plugin_poisson")
+        self.assertEqual(three_way(law, 0), {"over": 0.0, "under": 0.0, "push": 1.0})
+        self.assertEqual(three_way(law, 1), {"over": 0.0, "under": 1.0, "push": 0.0})
+
+    def test_unbounded_numerical_tail_fails_closed(self):
+        law = full_law(self.model, "plugin_poisson")
+        line = law["last_enumerated_k"] + 1
+        with patch("v2.nhl_sog_p4_forecasts.MAX_COUNT", line + 2):
+            with self.assertRaisesRegex(P4Blocked, "QUOTE_TAIL_NOT_NUMERICALLY_BOUNDED"):
+                three_way(law, line)
+
     def test_08_role_changes_and_outside_cutoff_block(self):
         for flag in ("role_change","role_uncertain","subject_out",
                      "participation_unverified","context_affected"):
@@ -195,6 +245,8 @@ class P4Tests(unittest.TestCase):
         self.assertEqual(row["participation_condition"],"conditional_on_played")
         self.assertIsNone(row["dnp_probability"])
         self.assertEqual(row["cohort"],"synthetic")
+        tail_line = row["distribution"]["last_enumerated_k"] + 1
+        self.assertGreater(three_way(row["distribution"], tail_line)["push"], 0)
         same=freeze_forecast(self.model,kind="full_gamma_poisson_exposure",
             event_id="synthetic_target",player_id="101",team_id="AAA",
             opponent_id="BBB",event_start_at=self.start,

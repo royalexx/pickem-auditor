@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -174,16 +175,59 @@ def full_law(model, kind, *, tol=TAIL_TOL):
     return out
 
 
+def _upper_tail(parameters, kind, first_count):
+    """Sum P(Y >= first_count) directly to avoid cancellation near one."""
+    exposure = parameters["plugin_exposure"]
+    if kind in ("mixture_exposure_plugin_poisson", "full_gamma_poisson_exposure"):
+        exposure = max(w for w, weight in parameters["exposure_pmf"] if weight > 0)
+    mean = parameters["plugin_rate"] * exposure
+    if kind == "nb2_fixed_shape4":
+        shape, q = NATIVE_SHAPE, mean / (NATIVE_SHAPE + mean)
+    elif kind in ("fixed_exposure_gamma_poisson", "full_gamma_poisson_exposure"):
+        shape = parameters["rate_a"]
+        q = exposure / (parameters["rate_b"] + exposure)
+    else:
+        shape, q = None, None
+
+    masses = []
+    for k in range(first_count, MAX_COUNT):
+        mass = _mass_for(parameters, k, kind)
+        masses.append(mass)
+        # A mixture's next-mass ratio is bounded by its largest component
+        # ratio. These bounds hold for every later count, including shape < 1
+        # where the negative-binomial ratio increases toward q.
+        if shape is None:
+            ratio = mean / (k + 1)
+        else:
+            ratio = q * max(1.0, (k + shape) / (k + 1))
+        if ratio < 1:
+            total = math.fsum(masses)
+            if mass * ratio / (1 - ratio) <= TAIL_TOL * total:
+                return total
+    raise P4Blocked("QUOTE_TAIL_NOT_NUMERICALLY_BOUNDED")
+
+
 def three_way(law, line):
+    """Evaluate a line on the frozen played-conditional integer law."""
     _check(isinstance(line,(int,float)) and not isinstance(line,bool)
            and math.isfinite(line) and 0 <= line <= 80, "INVALID_SOG_LINE")
     ps = law["pmf_from_zero"]
-    # Integer-valued SOG: q_under is strict Y < line.
-    lower = math.ceil(line)-1
-    _check(lower < len(ps), "QUOTE_LINE_ABOVE_BOUNDED_SUPPORT")
-    under = math.fsum(ps[:max(0,lower+1)])
-    push = ps[int(line)] if float(line).is_integer() else 0.0
-    over = 1.0-under-push
+    under_end = math.ceil(line)
+    integer_line = float(line).is_integer()
+    if line < len(ps):
+        # Preserve the exact historical arithmetic for previously evaluable lines.
+        under = math.fsum(ps[:under_end])
+        push = ps[int(line)] if integer_line else 0.0
+        over = 1.0 - under - push
+    else:
+        parameters, kind = law["parameters"], law["model_kind"]
+        under = math.fsum(itertools.chain(
+            ps, (_mass_for(parameters, k, kind) for k in range(len(ps), under_end))
+        ))
+        push = _mass_for(parameters, int(line), kind) if integer_line else 0.0
+        over = _upper_tail(parameters, kind, math.floor(line) + 1)
+        _check(0 <= under <= 1 + 1e-10, "THREE_WAY_PROBABILITY_INVALID")
+        under = min(1.0, under)  # Rounding may put the lower sum just above one.
     _check(-1e-10 <= over <= 1+1e-10, "THREE_WAY_PROBABILITY_INVALID")
     over=max(0.0,min(1.0,over))
     _check(abs(math.fsum((over,under,push))-1.0)<1e-10,
