@@ -13,7 +13,7 @@ from scripts.v25_deadline_hosted import Archive, name
 from v2 import freeze_pipeline as core
 
 
-BLOCKED = {"NBA": "ADAPTER_PENDING", "NFL": "ADAPTER_PENDING", "NHL_OTHER": "NO_ENABLED_ADAPTER"}
+BLOCKED = {"NBA": "NO_VERIFIED_REGULAR_SEASON_BUNDLE", "NFL": "NO_VERIFIED_WEEKLY_AS_OF_BUNDLE", "NHL_OTHER": "NO_ENABLED_ADAPTER"}
 PREFIX = "research/nhl-sog-80-20/"
 
 
