@@ -1,0 +1,265 @@
+{
+  "coverage": {
+    "2016": {
+      "blocks_candidates": 52749,
+      "blocks_forecasts": 47230,
+      "matched_forecasts": 47230,
+      "paired_peer_league": 11004,
+      "paired_peer_team": 27125,
+      "paired_peer_unavailable": 1176,
+      "pairs": 39305,
+      "unmatched_played_outcome": 7925
+    },
+    "2017": {
+      "blocks_candidates": 54048,
+      "blocks_forecasts": 48628,
+      "matched_forecasts": 48628,
+      "paired_peer_league": 11459,
+      "paired_peer_team": 28022,
+      "paired_peer_unavailable": 1120,
+      "pairs": 40601,
+      "unmatched_played_outcome": 8027
+    },
+    "2018": {
+      "blocks_candidates": 54274,
+      "blocks_forecasts": 48491,
+      "matched_forecasts": 48491,
+      "paired_peer_league": 11218,
+      "paired_peer_team": 28194,
+      "paired_peer_unavailable": 915,
+      "pairs": 40327,
+      "unmatched_played_outcome": 8164
+    },
+    "2019": {
+      "blocks_candidates": 45949,
+      "blocks_forecasts": 40467,
+      "matched_forecasts": 40467,
+      "paired_peer_league": 11262,
+      "paired_peer_team": 21516,
+      "paired_peer_unavailable": 1082,
+      "pairs": 33860,
+      "unmatched_played_outcome": 6607
+    },
+    "2020": {
+      "blocks_candidates": 38423,
+      "blocks_forecasts": 32422,
+      "matched_forecasts": 32422,
+      "paired_peer_league": 10621,
+      "paired_peer_team": 14501,
+      "paired_peer_unavailable": 1040,
+      "pairs": 26162,
+      "unmatched_played_outcome": 6260
+    },
+    "2021": {
+      "blocks_candidates": 57768,
+      "blocks_forecasts": 51172,
+      "matched_forecasts": 51172,
+      "paired_peer_league": 11886,
+      "paired_peer_team": 28414,
+      "paired_peer_unavailable": 1093,
+      "pairs": 41393,
+      "unmatched_played_outcome": 9779
+    },
+    "2022": {
+      "blocks_candidates": 55600,
+      "blocks_forecasts": 49525,
+      "matched_forecasts": 49525,
+      "paired_peer_league": 12009,
+      "paired_peer_team": 28594,
+      "paired_peer_unavailable": 992,
+      "pairs": 41595,
+      "unmatched_played_outcome": 7930
+    },
+    "2023": {
+      "blocks_candidates": 55513,
+      "blocks_forecasts": 49840,
+      "matched_forecasts": 49840,
+      "paired_peer_league": 12256,
+      "paired_peer_team": 28747,
+      "paired_peer_unavailable": 1007,
+      "pairs": 42010,
+      "unmatched_played_outcome": 7830
+    },
+    "2024": {
+      "blocks_candidates": 54926,
+      "blocks_forecasts": 49182,
+      "matched_forecasts": 49182,
+      "paired_peer_league": 11962,
+      "paired_peer_team": 28805,
+      "paired_peer_unavailable": 976,
+      "pairs": 41743,
+      "unmatched_played_outcome": 7439
+    },
+    "2025": {
+      "blocks_candidates": 55527,
+      "blocks_forecasts": 49650,
+      "matched_forecasts": 49650,
+      "paired_peer_league": 11977,
+      "paired_peer_team": 28305,
+      "paired_peer_unavailable": 1161,
+      "pairs": 41443,
+      "unmatched_played_outcome": 8207
+    }
+  },
+  "differences": {
+    "toi_mean_minus_frozen_median/crps": {
+      "date_95": [
+        -0.00027956200142997324,
+        -0.00015973199301784214
+      ],
+      "game_95": [
+        -0.00028332130222121844,
+        -0.00015901452495001092
+      ]
+    },
+    "toi_mean_minus_frozen_median/log_loss": {
+      "date_95": [
+        -0.0005265132265685373,
+        -0.00033293577812296805
+      ],
+      "game_95": [
+        -0.0005303449734872363,
+        -0.0003319355056240787
+      ]
+    },
+    "toi_mixture_minus_frozen_median/crps": {
+      "date_95": [
+        -0.00038425030441370495,
+        -0.00025944127705429635
+      ],
+      "game_95": [
+        -0.00039046384184494664,
+        -0.000260152022655723
+      ]
+    },
+    "toi_mixture_minus_frozen_median/log_loss": {
+      "date_95": [
+        -0.0009218748081042591,
+        -0.0006968284775846914
+      ],
+      "game_95": [
+        -0.000931650021369684,
+        -0.0007037742864503151
+      ]
+    },
+    "toi_mixture_minus_toi_mean/crps": {
+      "date_95": [
+        -0.00011785502102316962,
+        -9.110373074893291e-05
+      ],
+      "game_95": [
+        -0.00011786868258281223,
+        -8.99147167088605e-05
+      ]
+    },
+    "toi_mixture_minus_toi_mean/log_loss": {
+      "date_95": [
+        -0.00044011750523195416,
+        -0.00033709933899291256
+      ],
+      "game_95": [
+        -0.0004389223486207742,
+        -0.0003368856869208178
+      ]
+    }
+  },
+  "inputs": {
+    "2016": {
+      "frozen_count_forecasts": "cceb55024849c98bd091ed12b54ebc237c82f476853dd74b202ce8351987dffd",
+      "observation_sha256": {
+        "blocked shots": "d72179de07620f26a2265f03a9183fe1e31e1ed19289a6c80174885e47046c26",
+        "shots on goal": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+      }
+    },
+    "2017": {
+      "frozen_count_forecasts": "620a0fceadf43df9d92957d8d1d35147c87a5e5b971c2c9282c8f0f033adadd6",
+      "observation_sha256": {
+        "blocked shots": "e5709fc66ee28226f0fb2a51fb86182858e0af2a2d09d2f7df31b0da0a30ce30",
+        "shots on goal": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+      }
+    },
+    "2018": {
+      "frozen_count_forecasts": "8dd6084d36a6a35de840fedf82362a047de05c6ac4f1baea7642ebb12e2255ed",
+      "observation_sha256": {
+        "blocked shots": "5c5dd907e06718e442bf9824ca3145e4b25963c81083d3efde1a6f8ff5099237",
+        "shots on goal": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+      }
+    },
+    "2019": {
+      "frozen_count_forecasts": "924e2c5a496fd5b6922d7fd854a5cc6a0f968cff3ed12edb48585b342caf907e",
+      "observation_sha256": {
+        "blocked shots": "66f99d1df12a8d4aa7dc7657b798b8d0763ec88f59a949f7690e1a3f8fee1913",
+        "shots on goal": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+      }
+    },
+    "2020": {
+      "frozen_count_forecasts": "80132e716e9b191fb9c210d9f70e019125f98061021e6056a0bf9c93cc2c7414",
+      "observation_sha256": {
+        "blocked shots": "0a19542a1dc7ab03be398c79fd36cfdd2fef986d1cd5652983f219224b75d129",
+        "shots on goal": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+      }
+    },
+    "2021": {
+      "frozen_count_forecasts": "22bdd3e46d42713983710eb026a1b19c9eeecf0e9f3ca4dd7867abd36a21adc1",
+      "observation_sha256": {
+        "blocked shots": "1dc10c55f9c0092c7430b020996ef29829f780c705402271dd1e9ce1b493ad41",
+        "shots on goal": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+      }
+    },
+    "2022": {
+      "frozen_count_forecasts": "2e2570c240f85d415625c854fa642b449324a079233640fee6e00db47beab38f",
+      "observation_sha256": {
+        "blocked shots": "5a7c58e51544193cdd769ce1a3305a3890076e0c92ca6c2d35c37b3ab71ffc30",
+        "shots on goal": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+      }
+    },
+    "2023": {
+      "frozen_count_forecasts": "f1feec63362b80bd8b6d8b6185b6454b8ae8867c815f115a673207bdab069b8b",
+      "observation_sha256": {
+        "blocked shots": "108a3656bf86a373e0fbba9bbef05683655e54110c89c07af9767503accee6fc",
+        "shots on goal": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+      }
+    },
+    "2024": {
+      "frozen_count_forecasts": "4afbdddbfd6d056b9df197ec6ecb41125369bec21d808c71ca5e85b21be69bb8",
+      "observation_sha256": {
+        "blocked shots": "84c19a4a00d677c2a4097a2458f73851c06a362adc4ea83a3ba054751e7dc81a",
+        "shots on goal": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+      }
+    },
+    "2025": {
+      "frozen_count_forecasts": "b8507f52708473efa0746eddb800475a6bf69b7d789470be084d4875405d9dbc",
+      "observation_sha256": {
+        "blocked shots": "75f9d92b987631c15269dd79c5f275e7a152513b1f5874101b84e4dd46884210",
+        "shots on goal": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+      }
+    }
+  },
+  "manifest_sha256": "f8c9e623cb19b08530dc488644ac5f45ca41859ef99bded0a34498dd6bbc5623",
+  "models": {
+    "frozen_median": {
+      "crps": 0.4591959104293715,
+      "log_loss": 1.138315997189185,
+      "three_plus": 0.07991207295212693,
+      "zero": 0.5190448955768181
+    },
+    "toi_mean": {
+      "crps": 0.4589746150712013,
+      "log_loss": 1.137886644877412,
+      "three_plus": 0.079506165010243,
+      "zero": 0.5188271650583466
+    },
+    "toi_mixture": {
+      "crps": 0.45887014804615156,
+      "log_loss": 1.137498879200493,
+      "three_plus": 0.08029880584576252,
+      "zero": 0.5213215249649888
+    }
+  },
+  "observed": {
+    "pairs": 388439,
+    "three_plus": 0.07633116139213622,
+    "zero": 0.512623603706116
+  },
+  "variance_retained": 0.945804039547702
+}
