@@ -1,0 +1,204 @@
+{
+  "advance": false,
+  "factor_range": [
+    0.8869526751073636,
+    1.154087838359099
+  ],
+  "full": {
+    "metrics": {
+      "bias": {
+        "control": 4.546384326933653,
+        "delta": 0.04211437617574326,
+        "interval": {
+          "clusters": 18,
+          "lower_95": -0.05408835285328714,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.12912528866158315
+        },
+        "opponent": 4.588498703109396
+      },
+      "crps": {
+        "control": 7.232439858806168,
+        "delta": -0.05908710314546194,
+        "interval": {
+          "clusters": 18,
+          "lower_95": -0.1837232802709417,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.048082483824261335
+        },
+        "opponent": 7.173352755660707
+      },
+      "log_loss": {
+        "control": 5.263342462619051,
+        "delta": -0.012222881413705703,
+        "interval": {
+          "clusters": 18,
+          "lower_95": -0.033610109378000345,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.0065438112422476985
+        },
+        "opponent": 5.251119581205346
+      }
+    },
+    "n": 446,
+    "weeks": 18
+  },
+  "mode": "2025_development_only",
+  "neutral_missing_factor_rows": 83,
+  "positive": {
+    "metrics": {
+      "bias": {
+        "control": 1.045520104060518,
+        "delta": 0.029508189054426974,
+        "interval": {
+          "clusters": 18,
+          "lower_95": -0.08528999916255534,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.14260796957609045
+        },
+        "opponent": 1.0750282931149449
+      },
+      "crps": {
+        "control": 4.833534288727065,
+        "delta": -0.08188160742635112,
+        "interval": {
+          "clusters": 18,
+          "lower_95": -0.20242483127812638,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.023121089034176444
+        },
+        "opponent": 4.751652681300714
+      },
+      "log_loss": {
+        "control": 3.6074071128140095,
+        "delta": -0.013836053579981617,
+        "interval": {
+          "clusters": 18,
+          "lower_95": -0.0378758500079729,
+          "replicates": 1000,
+          "status": "descriptive_bootstrap_not_a_promotion_test",
+          "upper_95": 0.007391455185543972
+        },
+        "opponent": 3.593571059234028
+      }
+    },
+    "n": 394,
+    "weeks": 18
+  },
+  "scheduled": 544,
+  "scored_start_labels": {
+    "did_not_start": 51,
+    "started": 395
+  },
+  "scored_zeros": 52,
+  "sha256": {
+    "games.csv": "6d93ff5e1cc28b56657ccf74d167de0c63bb461dd1b178b349a2ce7fdcd0fcfb",
+    "players.csv": "c07ef2620cd55c00f72921146d171025de587649202eaaf5b4c50d01db48fd61",
+    "snap_counts_2025.csv": "3fc2deb0e9ad86d34d4578cb80bb21c95253e088ee22ca028adf46f7485eff1f",
+    "stats_player_week_2023.csv": "10b5a3be2c6c42baf43246b5ddfd65773b8015af6445dd11c68dde6e3142b0e6",
+    "stats_player_week_2024.csv": "6c31b380a3bce9adada93cad353d92a0aa7b6e49d7b59d6fe5409f00abfef68f",
+    "stats_player_week_2025.csv": "f7b117394e1435efd368e31ed8a83fe14188c4f96d886b0e8930d986bb75bc1b",
+    "stats_team_week_2025.csv": "f27f6ae1d97cd606b34f25e653b3e1f590c61b8c4b3a7b4e120fe51e82467064"
+  },
+  "volume_availability": {
+    "insufficient_frozen_player_starts": 98,
+    "paired_forecast": 446
+  },
+  "weekly_counts": {
+    "2025-01": {
+      "paired": 25,
+      "positive": 13,
+      "scheduled": 32
+    },
+    "2025-02": {
+      "paired": 29,
+      "positive": 28,
+      "scheduled": 32
+    },
+    "2025-03": {
+      "paired": 29,
+      "positive": 26,
+      "scheduled": 32
+    },
+    "2025-04": {
+      "paired": 28,
+      "positive": 26,
+      "scheduled": 32
+    },
+    "2025-05": {
+      "paired": 25,
+      "positive": 22,
+      "scheduled": 28
+    },
+    "2025-06": {
+      "paired": 26,
+      "positive": 24,
+      "scheduled": 30
+    },
+    "2025-07": {
+      "paired": 25,
+      "positive": 25,
+      "scheduled": 30
+    },
+    "2025-08": {
+      "paired": 21,
+      "positive": 18,
+      "scheduled": 26
+    },
+    "2025-09": {
+      "paired": 25,
+      "positive": 22,
+      "scheduled": 28
+    },
+    "2025-10": {
+      "paired": 23,
+      "positive": 21,
+      "scheduled": 28
+    },
+    "2025-11": {
+      "paired": 23,
+      "positive": 21,
+      "scheduled": 30
+    },
+    "2025-12": {
+      "paired": 22,
+      "positive": 21,
+      "scheduled": 28
+    },
+    "2025-13": {
+      "paired": 26,
+      "positive": 24,
+      "scheduled": 32
+    },
+    "2025-14": {
+      "paired": 23,
+      "positive": 23,
+      "scheduled": 28
+    },
+    "2025-15": {
+      "paired": 26,
+      "positive": 23,
+      "scheduled": 32
+    },
+    "2025-16": {
+      "paired": 24,
+      "positive": 21,
+      "scheduled": 32
+    },
+    "2025-17": {
+      "paired": 24,
+      "positive": 20,
+      "scheduled": 32
+    },
+    "2025-18": {
+      "paired": 22,
+      "positive": 16,
+      "scheduled": 32
+    }
+  }
+}
