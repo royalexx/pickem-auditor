@@ -1,0 +1,190 @@
+{
+  "evidence": "DEVELOPMENT_PRIOR_MINUTES_ROSTER_PROXY",
+  "ledger": {
+    "target_played_rows": 26275,
+    "target_franchise_games": 1231,
+    "forecast_games": 1231,
+    "scaled_games": 847,
+    "named_forecasts": 25043,
+    "named_without_matched_played_row": 3686,
+    "target_outside_named_forecasts": 4874,
+    "non_franchise_target_rows": 44
+  },
+  "residual_share_mean": 0.0735440516742345,
+  "all_named_mean_drift": {
+    "high_role": {
+      "rows": 9581,
+      "changed": 9581,
+      "mean": 0.3426878190003255
+    },
+    "other_named": {
+      "rows": 15462,
+      "changed": 15462,
+      "mean": -0.2123458798242219
+    }
+  },
+  "cohorts": {
+    "overall": {
+      "rows": 21357,
+      "games": 1231,
+      "dates": 164,
+      "observed_zero": 0.08156576298169219,
+      "observed_tail12": 0.0464952942829049,
+      "models": {
+        "frozen": {
+          "crps": 1.4561435748277158,
+          "zero_predicted": 0.07022261855283318,
+          "zero_brier": 0.06829235532616952,
+          "coverage90": 0.8779322938614974,
+          "width90": 6.700566558973638,
+          "tail12_predicted": 0.04526143678002832,
+          "tail12_brier": 0.03449321184547883,
+          "infinite_log_loss": 0,
+          "log_loss": 2.3489546063681623
+        },
+        "normalized": {
+          "crps": 1.4503908724815509,
+          "zero_predicted": 0.07855391315231744,
+          "zero_brier": 0.0683671948753987,
+          "coverage90": 0.8745142107973967,
+          "width90": 6.464625181439341,
+          "tail12_predicted": 0.035522466442176645,
+          "tail12_brier": 0.03445762326907417,
+          "infinite_log_loss": 0,
+          "log_loss": 2.353985038448501
+        },
+        "role": {
+          "crps": 1.4612888317205406,
+          "zero_predicted": 0.08476999474338669,
+          "zero_brier": 0.06862969702368472,
+          "coverage90": 0.8692232055063913,
+          "width90": 6.43737416303788,
+          "tail12_predicted": 0.03992136631915245,
+          "tail12_brier": 0.03465099827121509,
+          "infinite_log_loss": 0,
+          "log_loss": 2.3702215940010105
+        }
+      },
+      "role_minus_normalized_crps": {
+        "delta": 0.010897959238989756,
+        "date_ci95": [
+          0.00789587076042384,
+          0.013724290155381645
+        ]
+      },
+      "mean_drift": {
+        "rows": 21357,
+        "changed": 21357,
+        "mean": 0.006583718455508042
+      }
+    },
+    "high_role": {
+      "rows": 8745,
+      "games": 1229,
+      "dates": 164,
+      "observed_zero": 0.023327615780445968,
+      "observed_tail12": 0.0823327615780446,
+      "models": {
+        "frozen": {
+          "crps": 1.5843260311867258,
+          "zero_predicted": 0.02020056502392042,
+          "zero_brier": 0.022753502805149296,
+          "coverage90": 0.8907947398513436,
+          "width90": 7.926243567753001,
+          "tail12_predicted": 0.08834541721382115,
+          "tail12_brier": 0.05691319205907434,
+          "infinite_log_loss": 0,
+          "log_loss": 2.4299797028791406
+        },
+        "normalized": {
+          "crps": 1.5764691726031324,
+          "zero_predicted": 0.024504811438223226,
+          "zero_brier": 0.022886932045364378,
+          "coverage90": 0.8872498570611779,
+          "width90": 7.644025157232704,
+          "tail12_predicted": 0.07032942115431921,
+          "tail12_brier": 0.05676497788913254,
+          "infinite_log_loss": 0,
+          "log_loss": 2.4301236073920562
+        },
+        "role": {
+          "crps": 1.583447280701138,
+          "zero_predicted": 0.02055674362945477,
+          "zero_brier": 0.022752986444322727,
+          "coverage90": 0.8887364208118925,
+          "width90": 7.894911377930246,
+          "tail12_predicted": 0.08562542210693612,
+          "tail12_brier": 0.05675821599944523,
+          "infinite_log_loss": 0,
+          "log_loss": 2.429039300510479
+        }
+      },
+      "role_minus_normalized_crps": {
+        "delta": 0.006978108098005587,
+        "date_ci95": [
+          0.0013810057574417665,
+          0.01244970982771084
+        ]
+      },
+      "mean_drift": {
+        "rows": 8745,
+        "changed": 8745,
+        "mean": 0.34107777404036854
+      }
+    },
+    "other_named": {
+      "rows": 12612,
+      "games": 1231,
+      "dates": 164,
+      "observed_zero": 0.12194735172851252,
+      "observed_tail12": 0.021646051379638438,
+      "models": {
+        "frozen": {
+          "crps": 1.367263493884206,
+          "zero_predicted": 0.10490727270049749,
+          "zero_brier": 0.09986841505470756,
+          "coverage90": 0.8690136378052649,
+          "width90": 5.85069774817634,
+          "tail12_predicted": 0.015387554057738565,
+          "tail12_brier": 0.018947483414786397,
+          "infinite_log_loss": 0,
+          "log_loss": 2.2927728374981573
+        },
+        "normalized": {
+          "crps": 1.3629697866455828,
+          "zero_predicted": 0.11603087116768009,
+          "zero_brier": 0.09990262925921174,
+          "coverage90": 0.8656834760545512,
+          "width90": 5.646844275293371,
+          "tail12_predicted": 0.011387767825170087,
+          "tail12_brier": 0.018989987988990882,
+          "infinite_log_loss": 0,
+          "log_loss": 2.3011915254916833
+        },
+        "role": {
+          "crps": 1.3765857206885614,
+          "zero_predicted": 0.12929464436210972,
+          "zero_brier": 0.10044002322226706,
+          "coverage90": 0.8556929908024105,
+          "width90": 5.426736441484301,
+          "tail12_predicted": 0.00823075675174298,
+          "tail12_brier": 0.019322135360227723,
+          "infinite_log_loss": 0,
+          "log_loss": 2.329438146219113
+        }
+      },
+      "role_minus_normalized_crps": {
+        "delta": 0.013615934042978539,
+        "date_ci95": [
+          0.010229167152834553,
+          0.01683158157844618
+        ]
+      },
+      "mean_drift": {
+        "rows": 12612,
+        "changed": 12612,
+        "mean": -0.22535019496739114
+      }
+    }
+  }
+}

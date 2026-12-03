@@ -41,7 +41,7 @@ def sample_game(plan, rng):
     return count, dict(zip(shares, map(int, credits[:-1]))), int(credits[-1])
 
 
-def replay(rows):
+def replay(rows, *, prepare=None):
     history = defaultdict(lambda: deque(maxlen=5))
     pools = defaultdict(lambda: deque(maxlen=5))
     rosters, seen = {}, set()
@@ -73,7 +73,8 @@ def replay(rows):
                 continue
             ledger["target_franchise_games"] += 1
             teams = sorted({identity for row in targets for identity in (row["team"], row["opponent"])})
-            plan = plan_game(teams, rosters, history, pools)
+            plan = (plan_game(teams, rosters, history, pools) if prepare is None
+                    else prepare(day, game, teams, rosters, history, pools))
             if plan is None:
                 ledger["unavailable_pool_games"] += 1
                 ledger["unavailable_pool_target_rows"] += len(targets)
