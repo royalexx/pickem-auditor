@@ -70,6 +70,18 @@ def bootstrap(clustered):
     return np.quantile(estimates, [.025, .975]).tolist()
 
 
+def paired_intervals(rows, metric):
+    grouped = [defaultdict(lambda: (0, 0.0)), defaultdict(lambda: (0, 0.0))]
+    deltas = []
+    for game, day, _, scores, _ in rows:
+        delta = scores["challenger"][metric] - scores["empirical"][metric]
+        deltas.append(delta)
+        for groups, key in zip(grouped, (game, day)):
+            n, total = groups[key]
+            groups[key] = (n + 1, total + delta)
+    return mean(deltas), dict(zip(("game", "date"), map(bootstrap, grouped)))
+
+
 def run(observations, events):
     schedule, histories, rejected = phase5.parse_sources(observations, events)
     attempted, legacy_admitted, plans, excluded = plan(schedule, histories)
@@ -98,20 +110,11 @@ def run(observations, events):
               "paired_games": len({p[0] for p in pairs}), "paired_dates": len({p[1] for p in pairs})}
     if not pairs:
         return result
-    finite = [scores for _, _, _, scores, _ in pairs if not scores["empirical"]["infinite_log_loss"]]
+    finite = [pair for pair in pairs if not pair[3]["empirical"]["infinite_log_loss"]]
     result["common_finite_log_loss_pairs"] = len(finite)
     result["observed_rates"] = {"zero": mean(value == 0 for _, _, value, _, _ in pairs),
                                 "five_plus": mean(value >= 5 for _, _, value, _, _ in pairs)}
-    grouped = [{}, {}]
-    deltas = []
-    for game, day, _, scores, _ in pairs:
-        delta = scores["challenger"]["crps"] - scores["empirical"]["crps"]
-        deltas.append(delta)
-        for groups, key in zip(grouped, (game, day)):
-            n, total = groups.get(key, (0, 0.0))
-            groups[key] = (n + 1, total + delta)
-    result["challenger_minus_empirical_crps"] = mean(deltas)
-    result["crps_cluster_95_percent"] = dict(zip(("game", "date"), map(bootstrap, grouped)))
+    result["challenger_minus_empirical_crps"], result["crps_cluster_95_percent"] = paired_intervals(pairs, "crps")
     for model in ("empirical", "challenger"):
         infinite = sum(s[model]["infinite_log_loss"] for _, _, _, s, _ in pairs)
         probs = {key: mean(p[model][key] for _, _, _, _, p in pairs) for key in ("zero", "five_plus")}
@@ -119,13 +122,14 @@ def run(observations, events):
             "mean_crps": mean(s[model]["crps"] for _, _, _, s, _ in pairs),
             "infinite_log_loss_count": infinite,
             "mean_log_loss": "infinite" if infinite else mean(s[model]["log_loss"] for _, _, _, s, _ in pairs),
-            "mean_log_loss_common_finite_pairs": mean(s[model]["log_loss"] for s in finite) if finite else None,
+            "mean_log_loss_common_finite_pairs": mean(p[3][model]["log_loss"] for p in finite) if finite else None,
             "mean_probabilities": probs,
             "calibration_predicted_minus_observed": {k: v - result["observed_rates"][k] for k, v in probs.items()},
         }
     if finite:
-        result["challenger_minus_empirical_log_loss_common_finite"] = mean(
-            s["challenger"]["log_loss"] - s["empirical"]["log_loss"] for s in finite)
+        delta, intervals = paired_intervals(finite, "log_loss")
+        result["challenger_minus_empirical_log_loss_common_finite"] = delta
+        result["log_loss_common_finite_cluster_95_percent"] = intervals
     return result
 
 
