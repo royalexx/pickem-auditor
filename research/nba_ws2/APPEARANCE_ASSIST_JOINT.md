@@ -1,0 +1,13 @@
+# Joint appearance and played-conditional assists
+
+This Phase 7 retrospective combines the frozen 2013–15-initialized appearance forecasts at `75a6e45` and the frozen selected prior-pool assists at `6fe75f0`. It covers 2016–17 through 2025–26 on the previously viewed archive with reconstructed Toronto dates and a two-midnight eligibility embargo. It makes no recommendation about a selection or contract.
+
+## Fixed decomposition before scoring
+
+Compare the recent-role appearance baseline with the learned appearance challenger. Both arms share the same full Poisson-mixture distribution of assists conditional on playing. Preserve the conditional law and each appearance probability as separate fields. For each arm, the complete state space is DNP with mass `1-p`, and played with exactly `k` assists with mass `p*q(k)`. Played zero is one such count category. A missing, conflicting, identityless or ambiguous result is unresolved.
+
+Generate the frame before opening any target outcome file. Verify both prior-only streams against their committed uncompressed hashes and use the union of all locked candidate keys (Toronto date, event, team, player). Join only exact keys. Keep one-component rows and both-component abstentions in the frame. Keep source state hashes from both components. Use no target minutes, lineup or player rows in frame construction. Any calendar disagreement remains an unmatched date/event rather than a remapped prediction.
+
+Score the common full-law candidates against the static ESPN-derived hoopR box labels from the appearance study. DNP uses the existing explicit DNP rule. Played requires explicit participation and an integer assist count, including zero. A played label without an explicit assist count enters appearance diagnostics only. Count absent archived candidate labels as outside the forecast frame separately. Report missing appearance/count components, unresolved outcomes, true DNP, played zero, and other played counts. Preserve the original unknown-role appearance slice over all labeled appearance predictions alongside its joint-coverage denominator.
+
+The joint log score is negative log mass at the recorded categorical outcome. The joint Brier score is the sum of squared errors over DNP and all played-count states, including the full count support. Compute the Poisson-mixture squared-mass sum analytically. Report paired date-block resampling intervals with 1,000 draws and seed 20261203. Conditional CRPS is computed on the identical played-assist distributions for both arms, only where a joint forecast and explicit played count exist. No hyperparameter is selected or changed.
