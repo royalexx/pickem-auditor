@@ -1,0 +1,104 @@
+{
+  "assists": {
+    "early_inputs": {
+      "2014": "8fbc8635c507f2a3ed87681fa1fb06fb52a1849b493e16e20073989a2fef0d54",
+      "2015": "c2ab2c3b5849538f69dff41d4fddcdde4c0a868f5ee0100351142279ab9a6a1c",
+      "2016": "2727c00a01a1d2a0d4419fc993a1b5fc495a0df2a393d30b02b19d4feb57856f"
+    },
+    "forecast": {
+      "forecast_sha256": "9e82e2cea1cc6e3b4f48459306781ad4f7a77acaf0196cb2129adf99cdf6530f",
+      "games": 3689,
+      "slates": 486,
+      "source_rows": 77239,
+      "state_sha256": "6d1178321a0e02211ed920869936309cf6f53af89dae2f56025ebe5244f44ca3"
+    },
+    "grid_crps": {
+      "0.0": 0.8787089201856965,
+      "0.5": 0.87682909204685,
+      "1.0": 0.8755066189599505
+    },
+    "ledger": {
+      "abstentions": 8269,
+      "games": 3689,
+      "named": 104123,
+      "named_without_played_stat": 28959,
+      "played_outcomes": 77239,
+      "played_without_distribution": 6193
+    },
+    "rows": 71046,
+    "selection_season_end_years": [
+      2014,
+      2015,
+      2016
+    ],
+    "setting": 1.0
+  },
+  "points": {
+    "early_inputs": {
+      "2014": "31ffeb48996e76b2ab8c9cfa312d75ec712b68a3d58254f306b9ed312c717243",
+      "2015": "93282a27fc6f7992cb34ff8c67959fdee3785c86cd7e73576a907a32ecf01fa6",
+      "2016": "9f7fab4b6579acddd3cb6fab3fa4a1f79de10d5378e9bf3d512af7f12421800f"
+    },
+    "forecast": {
+      "forecast_sha256": "4ee221710dac2f796efca327c5463b4e9ad0d277882fa432dc0f78bb4ba6bbc9",
+      "games": 3689,
+      "slates": 486,
+      "source_rows": 77239,
+      "state_sha256": "4fe36ebfe87bb2cdeb1806dc75d239ab0af21f3491160867f2910db470888e01"
+    },
+    "grid_crps": {
+      "0.5": 3.3001381496910014,
+      "1.0": 3.2521027463178274,
+      "1.5": 3.2284164290777086
+    },
+    "ledger": {
+      "abstentions": 8269,
+      "games": 3689,
+      "named": 104123,
+      "named_without_played_stat": 28959,
+      "played_outcomes": 77239,
+      "played_without_distribution": 6193
+    },
+    "rows": 71046,
+    "selection_season_end_years": [
+      2014,
+      2015,
+      2016
+    ],
+    "setting": 1.5
+  },
+  "rebounds": {
+    "early_inputs": {
+      "2014": "e07746d7ecc8bcf84bc18cd292d0b17beda421a760651c4a4fc0fe83a70f7437",
+      "2015": "6bf9b52201fffaeff560b328e46678b30c7aa27f0acbb69122ea56b0c6d07835",
+      "2016": "cf4535dd5043987433db545d2b4fb55fbcfcb3c9a3e174e34d49f1af3d1bbc79"
+    },
+    "forecast": {
+      "forecast_sha256": "552691b93adb87ab6731a33f48f0687758cd6009314b69cddd41df19ac84051f",
+      "games": 3689,
+      "slates": 486,
+      "source_rows": 77239,
+      "state_sha256": "0c3c3228f0a681c653b340997bc6cdd3097e3821e2e81c65457fef2fe0d74def"
+    },
+    "grid_crps": {
+      "0.0": 1.4355185869704747,
+      "0.5": 1.4335359844775122,
+      "1.0": 1.4316977216903193
+    },
+    "ledger": {
+      "abstentions": 8317,
+      "games": 3689,
+      "named": 104123,
+      "named_without_played_stat": 28959,
+      "played_outcomes": 77239,
+      "played_without_distribution": 6241
+    },
+    "rows": 70998,
+    "selection_season_end_years": [
+      2014,
+      2015,
+      2016
+    ],
+    "setting": 1.0
+  }
+}
