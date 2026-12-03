@@ -44,3 +44,26 @@ def test_locked_overlay_keeps_abstentions_and_frozen_controls(tmp_path):
     assert transfer[3:5] == [.3, .25]
     assert transfer[-1] == pytest.approx(.45)
     assert abstained[-1] is None
+
+
+def test_feature_freeze_withholds_former_club_until_second_toronto_date(tmp_path):
+    from research.nba_ws2.appearance_transfer import freeze
+
+    source, output = tmp_path / "appearance.gz", tmp_path / "transfer.gz"
+    days = ("2016-11-01", "2016-11-02", "2016-11-03")
+    games = []
+    with gzip.open(source, "wt") as stream:
+        stream.write(json.dumps({"kind": "manifest", "inputs": {}}) + "\n")
+        for i, day in enumerate(days):
+            boxes = {("ATL", "v"): 25.} if i == 0 else {("BOS", "v"): 20.}
+            games.append((day, str(i), ("ATL", "BOS"), 2017, boxes))
+            forecasts = [] if i == 0 else [["BOS", "v", "unknown", [], .3, .25]]
+            stream.write(json.dumps({"kind": "game", "event": str(i), "day": day,
+                                     "season": 2017, "state_sha256": str(i),
+                                     "forecasts": forecasts}) + "\n")
+    freeze(games, source, source_hash(source), output)
+    with gzip.open(output, "rt") as stream:
+        _, _, on_d_plus_one, on_d_plus_two = list(map(json.loads, stream))
+    assert on_d_plus_one["forecasts"][0][2] == "no_prior_positive"
+    assert on_d_plus_two["forecasts"][0][2] == "recent_former_club"
+    assert on_d_plus_two["forecasts"][0][-2:] == [1, 1]
