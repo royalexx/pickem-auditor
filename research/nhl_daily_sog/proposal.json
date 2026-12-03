@@ -1,0 +1,12 @@
+{
+  "status": "proposed_disabled",
+  "activate": false,
+  "scope": "NHL shots on goal daily research sidecar",
+  "hosted_dependency": "4df20e5097b6671221f9030d4629478e5bbbc99d",
+  "empirical_reference": "PA-V25-FINAL-BOX-EMPIRICAL-1",
+  "challenger": "nhl_sog_empirical_gamma_poisson_80_20_v1",
+  "selection_commit": "41e69f8489309edc28b452d1b31c6c39b141717a",
+  "minimum_explicit_played_games": 5,
+  "new_source_requests": 0,
+  "ranking": "disabled"
+}
