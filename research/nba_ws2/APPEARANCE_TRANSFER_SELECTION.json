@@ -1,0 +1,52 @@
+{
+  "eligible_labeled_rows": 271,
+  "feature_sha256": "7a2a69f614c2fcac9a0dd8f988005b7734ce9c268ce20f667d4aab7f09f85650",
+  "grid_brier": {
+    "0.0": 0.2783508931748564,
+    "0.25": 0.2602631277412177,
+    "0.5": 0.2628595601238406,
+    "0.75": 0.28614019032272514
+  },
+  "ledger": {
+    "established": {
+      "DNP": 15114,
+      "missing_same_team_box": 5396,
+      "named": 95740,
+      "not_in_transfer_scope": 95740,
+      "played": 74822,
+      "unknown_same_team_box": 408
+    },
+    "no_prior_positive": {
+      "DNP": 311,
+      "missing_same_team_box": 201,
+      "named": 712,
+      "played": 191,
+      "transfer_abstention": 712,
+      "unknown_same_team_box": 9
+    },
+    "outside_frozen_proxy": {
+      "DNP": 1031,
+      "played": 2101,
+      "unresolved": 40
+    },
+    "recent_former_club": {
+      "DNP": 147,
+      "missing_same_team_box": 118,
+      "named": 391,
+      "played": 124,
+      "unknown_same_team_box": 2
+    },
+    "stale_former_club": {
+      "DNP": 1,
+      "named": 2,
+      "played": 1,
+      "transfer_abstention": 2
+    }
+  },
+  "season_end_years": [
+    2014,
+    2015,
+    2016
+  ],
+  "weight": 0.25
+}
