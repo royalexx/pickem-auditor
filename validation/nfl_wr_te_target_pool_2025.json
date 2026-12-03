@@ -1,0 +1,230 @@
+{
+  "above_p90": {
+    "control": 0.10746513535684987,
+    "infinite_pool_losses": 0,
+    "pool": 0.1542247744052502
+  },
+  "advance": false,
+  "bias": {
+    "control": 0.09257588187038661,
+    "infinite_pool_losses": 0,
+    "intervals": {
+      "date": {
+        "clusters": 63,
+        "lower_95": -0.6342410278759839,
+        "replicates": 1000,
+        "status": "descriptive_bootstrap_not_a_promotion_test",
+        "upper_95": -0.555397861488449
+      },
+      "week": {
+        "clusters": 15,
+        "lower_95": -0.6465508508706957,
+        "replicates": 1000,
+        "status": "descriptive_bootstrap_not_a_promotion_test",
+        "upper_95": -0.5480735561489644
+      }
+    },
+    "paired_delta": -0.5888713767791991,
+    "pool": -0.4962954949088124
+  },
+  "coverage": {
+    "insufficient_prior_played_player_games": 1073,
+    "insufficient_prior_team_games": 450,
+    "no_observed_played_target": 765,
+    "observed_played_outside_prior_pool": 409,
+    "outside_pool_without_played_target": 64,
+    "paired_observed_played": 2438
+  },
+  "crps": {
+    "control": 1.3068940114091097,
+    "infinite_pool_losses": 0,
+    "intervals": {
+      "date": {
+        "clusters": 63,
+        "lower_95": -0.01619748235028072,
+        "replicates": 1000,
+        "status": "descriptive_bootstrap_not_a_promotion_test",
+        "upper_95": 0.03293978218244238
+      },
+      "week": {
+        "clusters": 15,
+        "lower_95": -0.014768301162238722,
+        "replicates": 1000,
+        "status": "descriptive_bootstrap_not_a_promotion_test",
+        "upper_95": 0.030617464033320434
+      }
+    },
+    "paired_delta": 0.007446357935503266,
+    "pool": 1.314340369344613
+  },
+  "inputs_sha256": {
+    "games.csv": "6d93ff5e1cc28b56657ccf74d167de0c63bb461dd1b178b349a2ce7fdcd0fcfb",
+    "players.csv": "c07ef2620cd55c00f72921146d171025de587649202eaaf5b4c50d01db48fd61",
+    "snap_counts_2025.csv": "3fc2deb0e9ad86d34d4578cb80bb21c95253e088ee22ca028adf46f7485eff1f",
+    "stats_player_week_2025.csv": "f7b117394e1435efd368e31ed8a83fe14188c4f96d886b0e8930d986bb75bc1b",
+    "stats_team_week_2025.csv": "f27f6ae1d97cd606b34f25e653b3e1f590c61b8c4b3a7b4e120fe51e82467064"
+  },
+  "log_loss": {
+    "control": 2.197967349726084,
+    "infinite_pool_losses": 0,
+    "intervals": {
+      "date": {
+        "clusters": 63,
+        "lower_95": 0.015394131606250055,
+        "replicates": 1000,
+        "status": "descriptive_bootstrap_not_a_promotion_test",
+        "upper_95": 0.0629274688235664
+      },
+      "week": {
+        "clusters": 15,
+        "lower_95": 0.016299890672029773,
+        "replicates": 1000,
+        "status": "descriptive_bootstrap_not_a_promotion_test",
+        "upper_95": 0.06039754047398397
+      }
+    },
+    "paired_delta": 0.03770127811981459,
+    "pool": 2.2356686278458984
+  },
+  "observed_zero_rate": 0.08654634946677604,
+  "observed_zeros": 211,
+  "outside_support": {
+    "control": 0.0,
+    "infinite_pool_losses": 0,
+    "pool": 0.0
+  },
+  "p_zero": {
+    "control": 0.10791737823660491,
+    "infinite_pool_losses": 0,
+    "pool": 0.1344358907013711
+  },
+  "pairs": 2438,
+  "team_games": {
+    "insufficient_prior_team_games": 96,
+    "scheduled_team_games": 544
+  },
+  "weekly": {
+    "2025-01": {
+      "observed_played_outside_prior_pool": 212,
+      "outside_pool_without_played_target": 13
+    },
+    "2025-02": {
+      "insufficient_prior_team_games": 212,
+      "observed_played_outside_prior_pool": 26,
+      "outside_pool_without_played_target": 9
+    },
+    "2025-03": {
+      "insufficient_prior_team_games": 238,
+      "observed_played_outside_prior_pool": 15,
+      "outside_pool_without_played_target": 6
+    },
+    "2025-04": {
+      "insufficient_prior_played_player_games": 91,
+      "no_observed_played_target": 20,
+      "observed_played_outside_prior_pool": 17,
+      "outside_pool_without_played_target": 7,
+      "paired_observed_played": 142
+    },
+    "2025-05": {
+      "insufficient_prior_played_player_games": 60,
+      "no_observed_played_target": 37,
+      "observed_played_outside_prior_pool": 16,
+      "paired_observed_played": 140
+    },
+    "2025-06": {
+      "insufficient_prior_played_player_games": 62,
+      "no_observed_played_target": 45,
+      "observed_played_outside_prior_pool": 11,
+      "outside_pool_without_played_target": 5,
+      "paired_observed_played": 160
+    },
+    "2025-07": {
+      "insufficient_prior_played_player_games": 64,
+      "no_observed_played_target": 44,
+      "observed_played_outside_prior_pool": 8,
+      "outside_pool_without_played_target": 4,
+      "paired_observed_played": 170
+    },
+    "2025-08": {
+      "insufficient_prior_played_player_games": 59,
+      "no_observed_played_target": 49,
+      "observed_played_outside_prior_pool": 8,
+      "paired_observed_played": 143
+    },
+    "2025-09": {
+      "insufficient_prior_played_player_games": 65,
+      "no_observed_played_target": 47,
+      "observed_played_outside_prior_pool": 11,
+      "outside_pool_without_played_target": 1,
+      "paired_observed_played": 158
+    },
+    "2025-10": {
+      "insufficient_prior_played_player_games": 67,
+      "no_observed_played_target": 51,
+      "observed_played_outside_prior_pool": 9,
+      "outside_pool_without_played_target": 2,
+      "paired_observed_played": 158
+    },
+    "2025-11": {
+      "insufficient_prior_played_player_games": 73,
+      "no_observed_played_target": 58,
+      "observed_played_outside_prior_pool": 12,
+      "outside_pool_without_played_target": 4,
+      "paired_observed_played": 165
+    },
+    "2025-12": {
+      "insufficient_prior_played_player_games": 66,
+      "no_observed_played_target": 55,
+      "observed_played_outside_prior_pool": 9,
+      "outside_pool_without_played_target": 3,
+      "paired_observed_played": 157
+    },
+    "2025-13": {
+      "insufficient_prior_played_player_games": 81,
+      "no_observed_played_target": 59,
+      "observed_played_outside_prior_pool": 7,
+      "outside_pool_without_played_target": 2,
+      "paired_observed_played": 179
+    },
+    "2025-14": {
+      "insufficient_prior_played_player_games": 76,
+      "no_observed_played_target": 48,
+      "observed_played_outside_prior_pool": 11,
+      "outside_pool_without_played_target": 2,
+      "paired_observed_played": 159
+    },
+    "2025-15": {
+      "insufficient_prior_played_player_games": 83,
+      "no_observed_played_target": 65,
+      "observed_played_outside_prior_pool": 9,
+      "outside_pool_without_played_target": 1,
+      "paired_observed_played": 173
+    },
+    "2025-16": {
+      "insufficient_prior_played_player_games": 80,
+      "no_observed_played_target": 54,
+      "observed_played_outside_prior_pool": 11,
+      "outside_pool_without_played_target": 1,
+      "paired_observed_played": 186
+    },
+    "2025-17": {
+      "insufficient_prior_played_player_games": 78,
+      "no_observed_played_target": 62,
+      "observed_played_outside_prior_pool": 6,
+      "outside_pool_without_played_target": 2,
+      "paired_observed_played": 176
+    },
+    "2025-18": {
+      "insufficient_prior_played_player_games": 68,
+      "no_observed_played_target": 71,
+      "observed_played_outside_prior_pool": 11,
+      "outside_pool_without_played_target": 2,
+      "paired_observed_played": 172
+    }
+  },
+  "zero_brier": {
+    "control": 0.05785883756550114,
+    "infinite_pool_losses": 0,
+    "pool": 0.061636871349390436
+  }
+}
