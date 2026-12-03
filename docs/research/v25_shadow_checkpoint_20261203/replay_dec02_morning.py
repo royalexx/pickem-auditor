@@ -10,7 +10,7 @@ from statistics import fmean
 from scripts.v25_shadow_reconcile import row_key, verified_seal, verify_dispatch, read_official_final
 from v2 import freeze_pipeline as core
 from v2.hosted_audit_evidence import Evidence
-from v2.hosted_score_audit import replay_score, reported_score_matches
+from v2.hosted_score_audit import verified_support_gap
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
@@ -102,14 +102,19 @@ for plan in bundle["plans"]:
         forecasts = [row for row in packet["result"]["rows"] if row["status"] == "FORECAST"]
         assert len(forecasts) == len(grade_rows) and {row_key(row) for row in forecasts} == set(grade_rows)
         scores = []
+        gaps = {cause: Counter() for cause in ("below_support", "above_support", "internal_zero_mass")}
         for forecast in forecasts:
             ident = row_key(forecast)
             if ident in actuals:
-                score = replay_score(forecast, actuals[ident])
-                assert reported_score_matches(grade_rows[ident], score)
+                score, gap = verified_support_gap(forecast, grade_rows[ident], actuals[ident])
                 scores.append(score)
+                if gap is not None:
+                    cause, signed_gap = gap
+                    gaps[cause][signed_gap] += 1
         finite = [score["log_loss"] for score in scores if not score["infinite_log_loss"]]
         event_report["score_replay"] = {
+            "infinite_log_loss_by_cause": {cause: {"count": sum(counts.values()), "signed_gap_counts": dict(counts)}
+                                           for cause, counts in gaps.items()},
             "scores_verified": len(scores), "no_explicit_played_stat": len(forecasts)-len(scores),
             "outside_support": len(scores)-len(finite), "finite_log_loss_rows": len(finite),
             "mean_crps": round(fmean(score["crps"] for score in scores), 12),

@@ -130,6 +130,25 @@
       "inner_grade_sha256": "cc4a09ce60570252ba5f4e252e8f92f9b7c149d531dec9595d4afd6e9960d99b",
       "score_replay": {
         "finite_log_loss_rows": 21,
+        "infinite_log_loss_by_cause": {
+          "above_support": {
+            "count": 0,
+            "signed_gap_counts": {}
+          },
+          "below_support": {
+            "count": 2,
+            "signed_gap_counts": {
+              "-2": 1,
+              "-1": 1
+            }
+          },
+          "internal_zero_mass": {
+            "count": 3,
+            "signed_gap_counts": {
+              "1": 3
+            }
+          }
+        },
         "mean_crps": 0.601153846154,
         "mean_finite_log_loss": 1.000521329019,
         "no_explicit_played_stat": 4,
@@ -159,6 +178,24 @@
       "inner_grade_sha256": "21e85c4df03952a303436a3544b89f5484d59cd2eac08947dc48ad0540584810",
       "score_replay": {
         "finite_log_loss_rows": 23,
+        "infinite_log_loss_by_cause": {
+          "above_support": {
+            "count": 0,
+            "signed_gap_counts": {}
+          },
+          "below_support": {
+            "count": 4,
+            "signed_gap_counts": {
+              "-1": 4
+            }
+          },
+          "internal_zero_mass": {
+            "count": 3,
+            "signed_gap_counts": {
+              "1": 3
+            }
+          }
+        },
         "mean_crps": 0.678212962963,
         "mean_finite_log_loss": 1.08980865176,
         "no_explicit_played_stat": 2,

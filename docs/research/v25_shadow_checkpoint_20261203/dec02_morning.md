@@ -30,3 +30,17 @@ python -m pytest -q tests/test_v25_shadow_reconcile.py tests/test_v25_deadline_h
 The aggregate replay completed. The inventory and strict audit exited 1 on the bounded copy. The inventory independently verified three collector raw FINALs and 14 normalized receipts. The strict reconciliation credited zero full-lineage scores. The readback is under P0R-05/08 and P1-03. The exact-boundary P1.5-06 planner remains pinned separately. [P1.5-06 correction](https://github.com/royalexx/pickem-auditor/commit/8f7bdf86383754f0f2679e8abd072e454c5b92b8)
 
 The focused command passed 63 tests and eight subtests. The replay code used pre-checkpoint revision `8f7bdf86383754f0f2679e8abd072e454c5b92b8`.
+
+## P1.5-04 empirical support diagnostic
+
+The same replay now classifies the 12 infinite log losses within the 56 scored rows. The other 44 scored rows had finite log loss. Six further sealed rows had no explicit played statistic.
+
+| Game | Scored | Unresolved | Below support | Above support | Internal zero mass | Signed gap frequencies |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 2026020445 | 26 | 4 | 2 | 0 | 3 | −2 × 1, −1 × 1, +1 × 3 |
+| 2026020446 | 30 | 2 | 4 | 0 | 3 | −1 × 4, +1 × 3 |
+| Total | 56 | 6 | 6 | 0 | 6 | −2 × 1, −1 × 5, +1 × 6 |
+
+The signed gap is the observed shot count minus its nearest count with positive forecast mass. Ties use the lower support point. The two-game result describes this frozen sample and supplies no basis for tuning or selecting a model. The earlier grade-envelope limitation still applies.
+
+Reproduce with the same archived replay command above. The independent two-point reference, adverse grade tests and existing reconciliation tests ran with `python -m pytest -q tests/test_v25_hosted_support_gap.py tests/test_v25_shadow_reconcile.py`.

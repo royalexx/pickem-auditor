@@ -45,3 +45,23 @@ def reported_score_matches(grade_row, scores):
                 reported, expected, rel_tol=1e-12, abs_tol=1e-12):
             return False
     return True
+
+
+def verified_support_gap(forecast, grade, official_actual):
+    """Classify zero-mass outcomes after the caller verifies receipt lineage."""
+    require(grade.get("status") == "SCORED" and type(official_actual) is int
+            and type(grade.get("actual")) is int and grade["actual"] == official_actual,
+            "UNVERIFIED_GRADED_ACTUAL")
+    scores = replay_score(forecast, official_actual)
+    require(reported_score_matches(grade, scores), "UNVERIFIED_GRADE_SCORE")
+    if not scores["infinite_log_loss"]:
+        return scores, None
+    support = [value for value, _ in forecast["histogram"]]
+    nearest = min(support, key=lambda value: (abs(official_actual - value), value))
+    if official_actual < min(support):
+        cause = "below_support"
+    elif official_actual > max(support):
+        cause = "above_support"
+    else:
+        cause = "internal_zero_mass"
+    return scores, (cause, official_actual - nearest)
