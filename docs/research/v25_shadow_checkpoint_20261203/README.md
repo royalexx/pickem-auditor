@@ -32,6 +32,8 @@ The hosted coordinator notebook is `1d5e062bd3a64a8db441069f971a046d`, project `
 | [1b2bcee](https://github.com/royalexx/pickem-auditor/commit/1b2bcee9a3261ffd26734a671bc9e7657c7df919) | Require claim → original scoreboard → stage ordering for grade eligibility | Actual unmodified hosted writer staged and sealed one forecast in each of two NFL clock-negative fixtures. Offline audit rejected both. 21 tests and 5 subtests passed. |
 | [b7fea2e](https://github.com/royalexx/pickem-auditor/commit/b7fea2e990307e523fae4976592a4678b6a5b8bb) | Isolated candidate change to hosted dispatch. Explicit abstention on either bad clock. Preserves historical sealed rows and reasons when reading | Focused 37 tests + 5 subtests. Wider 233 tests + 93 subtests. Offline only; active notebook stays at its own deployed revision. |
 
+The first evidence/matrix checkpoint is [79f4e4e](https://github.com/royalexx/pickem-auditor/commit/79f4e4ecb07a63cd6362a2790a0167f257f29832). Follow-up [1f51983](https://github.com/royalexx/pickem-auditor/commit/1f5198378427de522d0c5afceb9e6dc99c806bc2) adds the [offline grade/source handoff](grade_source_handoff.md). The audit/retention file passed 26 tests and 5 subtests; the wider final verification passed 237 tests and 93 subtests.
+
 The checkpoint commit is identifiable without a self-referential hash using `git log -1 --format=%H -- docs/research/v25_shadow_checkpoint_20261203`. Rollback of the proposed code is to omit these commits from any integration. All evidence files are append-only in the hosted path; the audit reads a separate copy and emits JSON on stdout. No schedule, deployment, grading job, training, model parameter or production configuration was changed.
 
 ## Reproduce
@@ -61,7 +63,7 @@ The original runs and checks were independently retrieved, and the two complete 
 
 ## Next ready items
 
-1. **Shared Phase 0R, P0R-05/P0R-08.** Test an offline source-retention handoff on synthetic completed archives. Specify the exact final-receipt bytes, canonical reference, publication order and retry/conflict rules needed before a grade report becomes visible. Prove failure between the source write and grade write is recoverable. An active grader change goes to the existing owner for separate review.
+1. **Shared Phase 0R, P0R-05/P0R-08.** Inventory the prior Toronto date's completed morning run and archived grade references read-only. Compare which exact FINAL source references are accessible independently, preserving unavailable and oversized reads. Apply the new retention exporter only if a genuine closed original backup exists. No fresh provider fetch can recover an original grade receipt.
 2. **Shared Phase 1, P1-03/P1-04.** Replay the existing CRPS and finite/infinite log-loss fields for exact official-grade matches using an independent discrete-distribution implementation and counterexamples. Keep scored zero and unsupported observations distinct. This work can proceed on fixtures while waiting for an authorized full-size original readback.
 
 When the originals become readable, run the CLI on both oversized seals and complete original grades and final sources, preserve the original files, and publish a new dated evidence packet. No scheduler rerun or reconstruction of an old seal is needed. A separate Sol Light follow-up can verify checkpoint links, commands and the owner matrix. NFL Phase 1.5, original NBA P5 and NHL registered SOG remain with their existing owners.
