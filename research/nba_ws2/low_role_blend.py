@@ -25,8 +25,12 @@ def blend_cdfs(m0, m2, prior_mean10):
 
 def cdf_grid(means, variances, p, q):
     shapes = np.asarray([MinuteLaw(m, v, p, q).shape() for m, v in zip(means, variances)])
+    return beta_cdf_grid(shapes, MinuteLaw(24, 64, p, q).ot_components())
+
+
+def beta_cdf_grid(shapes, components):
     cdf = np.zeros((len(shapes), len(GRID)))
-    for length, mass in MinuteLaw(24, 64, p, q).ot_components():
+    for length, mass in components:
         cdf += mass * betainc(shapes[:, 0, None], shapes[:, 1, None], np.minimum(GRID / length, 1))
     return cdf
 
@@ -52,7 +56,7 @@ def interval(frame, delta, key):
     return np.quantile(estimates, [.025, .975]).tolist()
 
 
-def evaluate(archive, model_path):
+def load_archive(archive, model_path):
     for path, expected in ((archive, ARCHIVE_SHA), (model_path, MODEL_SHA)):
         if sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"unexpected archived bytes: {path}")
@@ -63,6 +67,11 @@ def evaluate(archive, model_path):
             or not (data.last_observation_date < data.game_date).all()
             or not (model["training_cutoff_at"][:10] < data.game_date).all()):
         raise ValueError("invalid frozen cohort chronology")
+    return data, model
+
+
+def evaluate(archive, model_path):
+    data, model = load_archive(archive, model_path)
     for start in range(0, len(data), 512):
         batch = data.iloc[start:start + 512]
         actual = batch.workload.to_numpy()
