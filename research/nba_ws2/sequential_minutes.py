@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.special import betainc
 
 from v2.nba_opportunity import MinuteLaw, MinutesModel, causal_features, position_group, role
-from .low_role_blend import beta_cdf_grid, scores
+from .low_role_blend import GRID, beta_cdf_grid, scores
 from .prior_assist_pool import FRANCHISES
 from .run_experiment import fit, overtime_training
 from .sequential_count_adapter import available_day, game_batches
@@ -142,6 +142,20 @@ def rounded_bin_mass(shapes, actual, components):
     return values[:, 1] - values[:, 0]
 
 
+def fast_beta_cdf_grid(shapes, components):
+    """Evaluate regulation exactly and interpolate only the OT contributions."""
+    step = 1 / 16
+    points = int(48 / step)
+    base = betainc(shapes[:, 0, None], shapes[:, 1, None], np.arange(points + 1) / points)
+    result = components[0][1] * base[:, np.minimum((GRID / step).astype(int), points)]
+    for length, mass in components[1:]:
+        index = np.minimum(GRID * (points / length), points)
+        lower = index.astype(int)
+        upper = np.minimum(lower + 1, points)
+        result += mass * (base[:, lower] + (index - lower) * (base[:, upper] - base[:, lower]))
+    return result
+
+
 def score(root, artifact):
     rows, manifest = input_rows(root, "points", range(2017, 2027))
     actual = defaultdict(dict)
@@ -171,11 +185,11 @@ def score(root, artifact):
         y = np.asarray([item[0] for item in part])
         shapes = np.asarray([item[1] for item in part])
         low = np.asarray([item[2] for item in part])
-        m0, m1, m2 = [beta_cdf_grid(shapes[:, i], components) for i in range(3)]
+        m0, m1, m2 = [fast_beta_cdf_grid(shapes[:, i], components) for i in range(3)]
         blend = m2.copy()
         blend[low] = (m0[low] + m2[low]) / 2
         widened = m2.copy()
-        widened[low] = beta_cdf_grid(.75 * shapes[low, 2], components)
+        widened[low] = fast_beta_cdf_grid(.75 * shapes[low, 2], components)
         p0, p1, p2 = [rounded_bin_mass(shapes[:, i], y, components) for i in range(3)]
         blend_mass, widened_mass = p2.copy(), p2.copy()
         blend_mass[low] = (p0[low] + p2[low]) / 2
