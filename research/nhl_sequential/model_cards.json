@@ -1,0 +1,114 @@
+{
+  "blocks_empirical": {
+    "card": {
+      "history": "Same team and F/D group, at least five of the last eight.",
+      "opponent": "Comparable candidate admission; no adjustment to histogram.",
+      "opportunity": "Recent counts implicitly average past exposure.",
+      "outcomes": "Official explicit skater blocks conditional on play.",
+      "tradeoffs": "Finite empirical support.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  },
+  "blocks_gamma_poisson": {
+    "card": {
+      "history": "Same personal history and pooled off-player position rates with fixed shrinkage.",
+      "opponent": "Earlier team block volume and opponent SOG plus shots blocked by opponents.",
+      "opportunity": "Prior TOI median multiplied by earlier matchup-volume proxy.",
+      "outcomes": "Official explicit skater blocks conditional on play.",
+      "tradeoffs": "Coherent positive support; opportunity measure omits missed attempts.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  },
+  "blocks_opponent_neutral": {
+    "card": {
+      "history": "Same prior personal and positional count/exposure data.",
+      "opponent": "Replaces the opponent multiplier with one.",
+      "opportunity": "Same TOI projection and team context.",
+      "outcomes": "Official explicit skater blocks conditional on play.",
+      "tradeoffs": "Tests whether the modeled opponent contribution helps.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  },
+  "blocks_same_mean_poisson": {
+    "card": {
+      "history": "Same prior features as the Gamma\u2013Poisson.",
+      "opponent": "Same team and opponent adjustment.",
+      "opportunity": "Exact Gamma\u2013Poisson predictive mean.",
+      "outcomes": "Official explicit skater blocks conditional on play.",
+      "tradeoffs": "Separates count dispersion from mean changes.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  },
+  "goalie_joint_history_and_matchup": {
+    "card": {
+      "history": "Earlier verified starter count, shot and save histories required.",
+      "opponent": "Matchup variant adjusts the on-ice shot rate with earlier team and opposing volume.",
+      "opportunity": "Prior starter TOI and projected on-ice shots.",
+      "outcomes": "Starter-conditional joint shots faced and saves, with saves bounded by shots.",
+      "tradeoffs": "Warehouse lacks historical starter labels and shots faced; the 2026 pilot is outside the period.",
+      "updates": "Parked; no sequential updates or fitted parameters."
+    },
+    "reason": "Warehouse lacks historical starter labels and shots faced; the 2026 pilot is outside the period.",
+    "status": "blocked"
+  },
+  "goalie_start_or_appearance": {
+    "card": {
+      "history": "Complete prior dated starter and relief/appearance records required.",
+      "opponent": "No validated opponent feature.",
+      "opportunity": "A starter or appearance model would require pregame eligible goalies and learning from known participation.",
+      "outcomes": "Marginal start/appearance probabilities separate from starter-conditional count forecasts.",
+      "tradeoffs": "Missing and confirmed nonparticipation are indistinguishable in the warehouse.",
+      "updates": "Parked; no sequential updates or fitted parameters."
+    },
+    "reason": "Missing and confirmed nonparticipation are indistinguishable in the warehouse.",
+    "status": "blocked"
+  },
+  "hits_position": {
+    "card": {
+      "history": "Recent personal counts and position-pooled five pseudo-games.",
+      "opponent": "No separate opponent or arena factor.",
+      "opportunity": "Exposure per played game.",
+      "outcomes": "Official explicit skater hits conditional on play.",
+      "tradeoffs": "Less detailed workload representation; positive count tail.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  },
+  "hits_prior_toi": {
+    "card": {
+      "history": "Prior TOI and position-pooled minutes with same count shape as baseline.",
+      "opponent": "No separate opponent or arena factor.",
+      "opportunity": "Mixture over recent prior personal TOI.",
+      "outcomes": "Official explicit skater hits conditional on play.",
+      "tradeoffs": "Preserved as no-go reference; archive lacks historical arena IDs.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "negative_shadow"
+  },
+  "sog_90_10": {
+    "card": {
+      "history": "Same histogram; 90% empirical and 10% Gamma\u2013Poisson with fixed half-count and half-game prior.",
+      "opponent": "No separate opponent factor.",
+      "opportunity": "Retains the baseline's implicit workload.",
+      "outcomes": "Official full-game SOG conditional on played with explicit stat.",
+      "tradeoffs": "Positive full-count support, potentially worse loss within empirical support.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  },
+  "sog_empirical": {
+    "card": {
+      "history": "Same-team count history and Phase 5 own/peer eligibility.",
+      "opponent": "No separate opponent factor.",
+      "opportunity": "The recent count histogram implicitly averages workload.",
+      "outcomes": "Official full-game SOG conditional on played with explicit stat.",
+      "tradeoffs": "Finite empirical support can assign zero mass.",
+      "updates": "In-season expanding or fixed recent-window state, updated only from finals after the Toronto embargo."
+    },
+    "status": "research"
+  }
+}

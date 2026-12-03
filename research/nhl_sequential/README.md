@@ -46,3 +46,37 @@ and a separately joined final count. Log masses use analytical count
 laws. CRPS sums through 127 and rejects any omitted tail bound >1e-9.
 `report.py` aggregates paired score differences by game and Toronto date.
 No held-out rule was changed after pilot results.
+
+The shared v1 runner at `37f38279` accepts the finite SOG and blocks
+comparators through `research.nhl_sequential.shared_finite`; supply the
+eligible history histogram as `nhl_empirical_histogram` with its true
+availability bound. Update the NHL state upstream from the full prior
+observation population. Shared v1 updates see only outcomes matched to
+previous candidates, which cannot create cold-start or currently omitted
+player histories. Shared v1 also cannot represent these complete
+infinite-support challengers. The archive exercise therefore preserves
+their native law parameters outside the shared v1 lock format.
+
+The laws were frozen before this replay, but model-development history
+overlaps these archived seasons. Interpret this as a diagnostic comparison,
+with no claim of independent unseen test evidence.
+
+## Reproduction
+
+Extract the four files per available year at the pinned revision. Run the
+NHL-specific archive exercise and then summarize its evidence.
+
+```sh
+for year in 2018 2019 2020 2021 2022 2023 2024 2025; do
+  python -m research.nhl_sequential.archive_exercise "$WAREHOUSE_NHL" "$OUTPUT" "$year"
+done
+python -m research.nhl_sequential.report "$OUTPUT"
+```
+
+Each season output stores forecast-only daily gzip files, a manifest
+of their canonical content hashes, and state snapshots every 30 slates
+and at the final forecast origin. Restore a snapshot with `NHLState.restore`
+and ingest only archive days whose release follows the snapshot's watermark
+and precedes or equals the next cutoff. The native scorer reads saved
+forecast bytes before joining outcomes. Game and date block uncertainty
+uses 1,000 row-weighted percentile bootstrap samples with seed 782.

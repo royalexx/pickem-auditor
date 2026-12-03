@@ -39,3 +39,16 @@ def test_scoring_against_scipy(law, ref):
     expected_crps = sum((ref.sf(k)-(k < 4))**2 for k in range(250))
     assert (crps, loss, zero, upper) == pytest.approx(
         (expected_crps, -ref.logpmf(4), ref.pmf(0), ref.sf(2)))
+
+
+def test_shared_finite_callback_preserves_zero_and_abstention():
+    from research.nhl_sequential.shared_finite import predict, update
+
+    features = {"nhl_empirical_histogram": {"value": [[0, 2], [3, 3]], "observed_at": "2025-03-08T00:00:00Z"}}
+    rows = [{"id": "shots", "stat": "shots on goal", "features": features},
+            {"id": "blocks", "stat": "blocked shots", "features": {}}]
+    assert predict({}, {"candidates": rows}) == {
+        "shots": {"mass": [[0, 2], [3, 3]]},
+        "blocks": {"abstain": "NO_ELIGIBLE_NHL_EMPIRICAL_HISTORY"},
+    }
+    assert update({}, [{"outcome": {"actual": 9}}]) == {}
