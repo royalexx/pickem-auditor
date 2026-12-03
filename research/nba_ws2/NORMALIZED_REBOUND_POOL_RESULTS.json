@@ -1,0 +1,67 @@
+{
+  "evidence": "DEVELOPMENT_PRIOR_GAME_ROSTER_PROXY",
+  "ledger": {
+    "target_played_rows": 26275,
+    "target_franchise_games": 1231,
+    "forecast_games": 1231,
+    "scaled_games": 847,
+    "named_forecasts": 25043,
+    "named_without_matched_played_row": 3686,
+    "target_outside_named_forecasts": 4874,
+    "non_franchise_target_rows": 44
+  },
+  "rows": 21357,
+  "games": 1231,
+  "dates": 164,
+  "observed_zero": 0.08156576298169219,
+  "observed_tail12": 0.0464952942829049,
+  "residual_share_mean": 0.0735440516742345,
+  "all_named_mean_drift": {
+    "mean": -0.275880943336977,
+    "min": -3.6909394735758854,
+    "changed": 17930
+  },
+  "matched_mean_drift": {
+    "mean": -0.2872215246679216,
+    "min": -3.6909394735758854,
+    "changed": 15253
+  },
+  "models": {
+    "frozen": {
+      "crps": 1.4561435748277158,
+      "zero_predicted": 0.07022261855283318,
+      "zero_brier": 0.06829235532616952,
+      "coverage90": 0.8779322938614974,
+      "width90": 6.700566558973638,
+      "tail12_predicted": 0.04526143678002832,
+      "tail12_brier": 0.03449321184547883,
+      "infinite_log_loss": 0,
+      "log_loss": 2.3489546063681623
+    },
+    "normalized": {
+      "crps": 1.4503908724815509,
+      "zero_predicted": 0.07855391315231744,
+      "zero_brier": 0.0683671948753987,
+      "coverage90": 0.8745142107973967,
+      "width90": 6.464625181439341,
+      "tail12_predicted": 0.035522466442176645,
+      "tail12_brier": 0.03445762326907417,
+      "infinite_log_loss": 0,
+      "log_loss": 2.353985038448501
+    }
+  },
+  "paired_crps": {
+    "delta": -0.005752702346164849,
+    "date_ci95": [
+      -0.010211511262992207,
+      -0.0016140849894266099
+    ]
+  },
+  "common_finite_log_loss": {
+    "rows": 21357,
+    "means": {
+      "frozen": 2.3489546063681623,
+      "normalized": 2.353985038448501
+    }
+  }
+}
