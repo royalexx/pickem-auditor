@@ -1,0 +1,7 @@
+# NBA assists shape contrast
+
+Locked before this contrast. Preserve both laws and date-ordered cohort from 51d7427. For each matched appearance add a complete Poisson with rate equal to the arithmetic mean of that row's five assist-pool component rates. The difference between the pool and same-mean Poisson measures the effect of mixing at identical expectation. The difference between same-mean and recent-rate Poisson measures the changed mean within the same family.
+
+Run one descriptive contrast on the previously viewed 2024–25 archive. No demonstrably unused chronological cohort has been established. Retain all attempted and excluded rows. Primary metric is paired count CRPS, with 2,000 paired archive-date block draws at seed 20261203 and game-block sensitivity. Secondary metrics are log loss with explicit infinities and common-finite comparisons, predicted/observed frequencies and Brier for zero and at least eight assists, and inclusive central 90% coverage and width.
+
+For any untouched evaluation, lock all three laws, metrics, and a complete new cohort with original dated pregame features before labels are disclosed. A favorable shape result requires the upper date-block 95% bound for pool minus same-mean Poisson CRPS below zero, with zero and eight-plus Brier each degrading by no more than 0.002, coverage moving toward 90% or deviating by no more than one extra percentage point, and width increasing by no more than 0.25 assists. No interim looks, weight selection or automatic promotion.
