@@ -1,0 +1,463 @@
+{
+  "available_ranked_contracts": 0,
+  "evidence": "retrospective_development_reconstructed_availability",
+  "focused_tests_passed": 30,
+  "markets": {
+    "assists": {
+      "arms": {
+        "early_tuned": {
+          "coverage90": 0.9274245919849611,
+          "crps": 0.9477963827935968,
+          "infinite_log_loss": 0,
+          "log_loss": 1.8190168924812247,
+          "observed_tail": 0.053849440314449284,
+          "observed_zero": 0.24734256173630692,
+          "rows": 234060,
+          "tail_brier": 0.03802616674622281,
+          "tail_probability": 0.057015372807171914,
+          "width90": 4.710044433051355,
+          "zero_brier": 0.1557943910733359,
+          "zero_probability": 0.23927034944184053
+        },
+        "prior_pool": {
+          "coverage90": 0.9274245919849611,
+          "crps": 0.9477963827935968,
+          "infinite_log_loss": 0,
+          "log_loss": 1.8190168924812247,
+          "observed_tail": 0.053849440314449284,
+          "observed_zero": 0.24734256173630692,
+          "rows": 234060,
+          "tail_brier": 0.03802616674622281,
+          "tail_probability": 0.057015372807171914,
+          "width90": 4.710044433051355,
+          "zero_brier": 0.1557943910733359,
+          "zero_probability": 0.23927034944184053
+        },
+        "same_mean_poisson": {
+          "coverage90": 0.9197684354439033,
+          "crps": 0.9509320187862657,
+          "infinite_log_loss": 0,
+          "log_loss": 1.8301338819423574,
+          "observed_tail": 0.053849440314449284,
+          "observed_zero": 0.24734256173630692,
+          "rows": 234060,
+          "tail_brier": 0.03819791702156069,
+          "tail_probability": 0.05513954310099886,
+          "width90": 4.518418354268136,
+          "zero_brier": 0.15612761739016387,
+          "zero_probability": 0.2342995372795194
+        },
+        "workload_poisson": {
+          "coverage90": 0.9063188925916432,
+          "crps": 0.9603071893582243,
+          "infinite_log_loss": 1878,
+          "log_loss": null,
+          "observed_tail": 0.053849440314449284,
+          "observed_zero": 0.24734256173630692,
+          "rows": 234060,
+          "tail_brier": 0.03844865401919326,
+          "tail_probability": 0.05569316852548365,
+          "width90": 4.383504229684696,
+          "zero_brier": 0.16041856428936122,
+          "zero_probability": 0.2629458443230058
+        }
+      },
+      "ledger": {
+        "abstentions": 35767,
+        "games": 11977,
+        "named": 372420,
+        "named_without_played_stat": 125589,
+        "played_outcomes": 254131,
+        "played_without_distribution": 20071
+      },
+      "pairs": {
+        "early_tuned__vs__prior_pool": {
+          "common_finite_log_loss_challenger": 1.8190168924812251,
+          "common_finite_log_loss_reference": 1.8190168924812251,
+          "common_finite_log_loss_rows": 234060,
+          "crps_delta": 0.0,
+          "date_block_ci95": [
+            0.0,
+            0.0
+          ],
+          "dates": 1574,
+          "game_losses": 0,
+          "game_ties": 11765,
+          "game_wins": 0,
+          "games": 11765,
+          "rows": 234060
+        },
+        "early_tuned__vs__same_mean_poisson": {
+          "common_finite_log_loss_challenger": 1.8190168924812251,
+          "common_finite_log_loss_reference": 1.8301338819423578,
+          "common_finite_log_loss_rows": 234060,
+          "crps_delta": -0.0031356359926685944,
+          "date_block_ci95": [
+            -0.003279722983294007,
+            -0.0029977431013040088
+          ],
+          "dates": 1574,
+          "game_losses": 3991,
+          "game_ties": 0,
+          "game_wins": 7774,
+          "games": 11765,
+          "rows": 234060
+        },
+        "prior_pool__vs__same_mean_poisson": {
+          "common_finite_log_loss_challenger": 1.8190168924812251,
+          "common_finite_log_loss_reference": 1.8301338819423578,
+          "common_finite_log_loss_rows": 234060,
+          "crps_delta": -0.0031356359926685944,
+          "date_block_ci95": [
+            -0.003279722983294007,
+            -0.0029977431013040088
+          ],
+          "dates": 1574,
+          "game_losses": 3991,
+          "game_ties": 0,
+          "game_wins": 7774,
+          "games": 11765,
+          "rows": 234060
+        }
+      },
+      "prior_forecast_sha256": "adcb5acf30d2201fd88ffec86d93514a505afbf74a2cd7df1964d34cfb3156e8",
+      "selected_forecast_sha256": "9c4e7327117e95cbbe739c6c447cb580531d50f872f80b477674e841fbd42d75",
+      "tail_threshold": 8
+    },
+    "points": {
+      "arms": {
+        "crossed_moment_control": {
+          "coverage90": 0.7872678175496717,
+          "crps": 3.4740398986256986,
+          "infinite_log_loss": 311,
+          "log_loss": null,
+          "observed_tail": 0.07947045578072831,
+          "observed_zero": 0.09442589573034484,
+          "rows": 231822,
+          "tail_brier": 0.05488811013230178,
+          "tail_probability": 0.07512983391196876,
+          "width90": 14.038447602039495,
+          "zero_brier": 0.07830388500572594,
+          "zero_probability": 0.04700161479742333
+        },
+        "early_tuned": {
+          "coverage90": 0.8210245236264205,
+          "crps": 3.4404035154999613,
+          "infinite_log_loss": 311,
+          "log_loss": null,
+          "observed_tail": 0.0787917627958643,
+          "observed_zero": 0.09650089720584465,
+          "rows": 234060,
+          "tail_brier": 0.054124354471285954,
+          "tail_probability": 0.07929509890589127,
+          "width90": 15.33597368196189,
+          "zero_brier": 0.07823310823552174,
+          "zero_probability": 0.06033807753004358
+        },
+        "matched_moment_nb": {
+          "coverage90": 0.7853200034179271,
+          "crps": 3.4667581874713194,
+          "infinite_log_loss": 311,
+          "log_loss": null,
+          "observed_tail": 0.0787917627958643,
+          "observed_zero": 0.09650089720584465,
+          "rows": 234060,
+          "tail_brier": 0.05440979199289471,
+          "tail_probability": 0.07424391955467603,
+          "width90": 13.927048620011963,
+          "zero_brier": 0.07957493878395715,
+          "zero_probability": 0.04956219006108035
+        },
+        "prior_paired": {
+          "coverage90": 0.7896864051952491,
+          "crps": 3.4641947402791082,
+          "infinite_log_loss": 311,
+          "log_loss": null,
+          "observed_tail": 0.0787917627958643,
+          "observed_zero": 0.09650089720584465,
+          "rows": 234060,
+          "tail_brier": 0.054501121859469454,
+          "tail_probability": 0.07421095359088882,
+          "width90": 13.960347774075023,
+          "zero_brier": 0.0786588148001012,
+          "zero_probability": 0.05593977135495569
+        },
+        "recent_mean_poisson": {
+          "coverage90": 0.6455139707767239,
+          "crps": 3.6301951284843463,
+          "infinite_log_loss": 311,
+          "log_loss": null,
+          "observed_tail": 0.0787917627958643,
+          "observed_zero": 0.09650089720584465,
+          "rows": 234060,
+          "tail_brier": 0.056237314149585355,
+          "tail_probability": 0.06330126037742297,
+          "width90": 10.0778432880458,
+          "zero_brier": 0.08529704375090787,
+          "zero_probability": 0.027017846114199873
+        }
+      },
+      "ledger": {
+        "abstentions": 35767,
+        "games": 11977,
+        "named": 372420,
+        "named_without_played_stat": 125589,
+        "played_outcomes": 254131,
+        "played_without_distribution": 20071
+      },
+      "pairs": {
+        "crossed_moment_control__vs__prior_paired": {
+          "common_finite_log_loss_challenger": 3.343359819593424,
+          "common_finite_log_loss_reference": 3.3719382078297255,
+          "common_finite_log_loss_rows": 231511,
+          "crps_delta": 0.0009621893953354915,
+          "date_block_ci95": [
+            0.0005764155984814523,
+            0.001363628008128636
+          ],
+          "dates": 1574,
+          "game_losses": 6313,
+          "game_ties": 0,
+          "game_wins": 5452,
+          "games": 11765,
+          "rows": 231822
+        },
+        "early_tuned__vs__matched_moment_nb": {
+          "common_finite_log_loss_challenger": 3.2339908385856693,
+          "common_finite_log_loss_reference": 3.3098559837403876,
+          "common_finite_log_loss_rows": 233749,
+          "crps_delta": -0.02635467197135421,
+          "date_block_ci95": [
+            -0.027029026725088185,
+            -0.02572379374324509
+          ],
+          "dates": 1574,
+          "game_losses": 2560,
+          "game_ties": 0,
+          "game_wins": 9205,
+          "games": 11765,
+          "rows": 234060
+        },
+        "prior_paired__vs__matched_moment_nb": {
+          "common_finite_log_loss_challenger": 3.366667128326247,
+          "common_finite_log_loss_reference": 3.3098559837403876,
+          "common_finite_log_loss_rows": 233749,
+          "crps_delta": -0.002563447192209764,
+          "date_block_ci95": [
+            -0.003172476933918203,
+            -0.00199362034047874
+          ],
+          "dates": 1574,
+          "game_losses": 5208,
+          "game_ties": 0,
+          "game_wins": 6557,
+          "games": 11765,
+          "rows": 234060
+        }
+      },
+      "prior_forecast_sha256": "65faa37d75d00ee145878785d2e33a49397fce5d472db590ec8d2756e06786d8",
+      "selected_forecast_sha256": "214398fe900ef52be4addee9d9afc13baf33ddc266a84f32757fe28bb4183f58",
+      "tail_threshold": 25
+    },
+    "rebounds": {
+      "arms": {
+        "early_tuned": {
+          "coverage90": 0.8796151445986031,
+          "crps": 1.4245047269084783,
+          "infinite_log_loss": 0,
+          "log_loss": 2.320884887893273,
+          "observed_tail": 0.04269569751835799,
+          "observed_zero": 0.09586763436172305,
+          "rows": 233958,
+          "tail_brier": 0.031950576905198584,
+          "tail_probability": 0.04287618335529277,
+          "width90": 6.532916164439771,
+          "zero_brier": 0.07785265781298512,
+          "zero_probability": 0.08208395345252677
+        },
+        "normalized_pool": {
+          "coverage90": 0.8770704805536039,
+          "crps": 1.4386674717894639,
+          "infinite_log_loss": 0,
+          "log_loss": 2.3428432338556067,
+          "observed_tail": 0.045307552381594014,
+          "observed_zero": 0.0777663352614508,
+          "rows": 207802,
+          "tail_brier": 0.03348843597953541,
+          "tail_probability": 0.035881324358465874,
+          "width90": 6.471150422036361,
+          "zero_brier": 0.06645619241042201,
+          "zero_probability": 0.07720975524017219
+        },
+        "prior_pool": {
+          "coverage90": 0.8796151445986031,
+          "crps": 1.4245047269084783,
+          "infinite_log_loss": 0,
+          "log_loss": 2.320884887893273,
+          "observed_tail": 0.04269569751835799,
+          "observed_zero": 0.09586763436172305,
+          "rows": 233958,
+          "tail_brier": 0.031950576905198584,
+          "tail_probability": 0.04287618335529277,
+          "width90": 6.532916164439771,
+          "zero_brier": 0.07785265781298512,
+          "zero_probability": 0.08208395345252677
+        },
+        "role_adjusted_pool": {
+          "coverage90": 0.8729223010365637,
+          "crps": 1.4515373825954037,
+          "infinite_log_loss": 0,
+          "log_loss": 2.3601255061198394,
+          "observed_tail": 0.045307552381594014,
+          "observed_zero": 0.0777663352614508,
+          "rows": 207802,
+          "tail_brier": 0.03382995552752097,
+          "tail_probability": 0.04011110748095044,
+          "width90": 6.443893706509081,
+          "zero_brier": 0.06680839709813959,
+          "zero_probability": 0.08337669825663002
+        },
+        "same_mean_poisson": {
+          "coverage90": 0.8729002641499757,
+          "crps": 1.4279990528467763,
+          "infinite_log_loss": 0,
+          "log_loss": 2.3327257257554437,
+          "observed_tail": 0.04269569751835799,
+          "observed_zero": 0.09586763436172305,
+          "rows": 233958,
+          "tail_brier": 0.03203577129922129,
+          "tail_probability": 0.04174394189961882,
+          "width90": 6.37997845767189,
+          "zero_brier": 0.07791680650412929,
+          "zero_probability": 0.08071201443020873
+        },
+        "workload_poisson": {
+          "coverage90": 0.8626676582976431,
+          "crps": 1.4503137413829414,
+          "infinite_log_loss": 299,
+          "log_loss": null,
+          "observed_tail": 0.04269569751835799,
+          "observed_zero": 0.09586763436172305,
+          "rows": 233958,
+          "tail_brier": 0.03240191921880459,
+          "tail_probability": 0.04239508296754649,
+          "width90": 6.255481753135178,
+          "zero_brier": 0.08043965458626638,
+          "zero_probability": 0.0975386050037797
+        }
+      },
+      "ledger": {
+        "abstentions": 35871,
+        "games": 11977,
+        "named": 372420,
+        "named_without_played_stat": 125589,
+        "played_outcomes": 254131,
+        "played_without_distribution": 20173
+      },
+      "pairs": {
+        "early_tuned__vs__prior_pool": {
+          "common_finite_log_loss_challenger": 2.320884887893272,
+          "common_finite_log_loss_reference": 2.320884887893272,
+          "common_finite_log_loss_rows": 233958,
+          "crps_delta": 0.0,
+          "date_block_ci95": [
+            0.0,
+            0.0
+          ],
+          "dates": 1573,
+          "game_losses": 0,
+          "game_ties": 11752,
+          "game_wins": 0,
+          "games": 11752,
+          "rows": 233958
+        },
+        "early_tuned__vs__same_mean_poisson": {
+          "common_finite_log_loss_challenger": 2.320884887893272,
+          "common_finite_log_loss_reference": 2.3327257257554437,
+          "common_finite_log_loss_rows": 233958,
+          "crps_delta": -0.0034943259382986327,
+          "date_block_ci95": [
+            -0.003583596651285274,
+            -0.0034042271126971096
+          ],
+          "dates": 1573,
+          "game_losses": 2346,
+          "game_ties": 0,
+          "game_wins": 9406,
+          "games": 11752,
+          "rows": 233958
+        },
+        "normalized_pool__vs__prior_pool": {
+          "common_finite_log_loss_challenger": 2.3428432338556053,
+          "common_finite_log_loss_reference": 2.3379998895756473,
+          "common_finite_log_loss_rows": 207802,
+          "crps_delta": -0.006279720381946547,
+          "date_block_ci95": [
+            -0.007472679206850579,
+            -0.0050205895288948236
+          ],
+          "dates": 1573,
+          "game_losses": 3814,
+          "game_ties": 3263,
+          "game_wins": 4675,
+          "games": 11752,
+          "rows": 207802
+        },
+        "prior_pool__vs__same_mean_poisson": {
+          "common_finite_log_loss_challenger": 2.320884887893272,
+          "common_finite_log_loss_reference": 2.3327257257554437,
+          "common_finite_log_loss_rows": 233958,
+          "crps_delta": -0.0034943259382986327,
+          "date_block_ci95": [
+            -0.003583596651285274,
+            -0.0034042271126971096
+          ],
+          "dates": 1573,
+          "game_losses": 2346,
+          "game_ties": 0,
+          "game_wins": 9406,
+          "games": 11752,
+          "rows": 233958
+        },
+        "role_adjusted_pool__vs__normalized_pool": {
+          "common_finite_log_loss_challenger": 2.3601255061198394,
+          "common_finite_log_loss_reference": 2.3428432338556053,
+          "common_finite_log_loss_rows": 207802,
+          "crps_delta": 0.012869910805940316,
+          "date_block_ci95": [
+            0.012007060801715807,
+            0.013884065568061809
+          ],
+          "dates": 1573,
+          "game_losses": 7081,
+          "game_ties": 0,
+          "game_wins": 4671,
+          "games": 11752,
+          "rows": 207802
+        }
+      },
+      "prior_forecast_sha256": "7619a50844abd8240085bd8ac25583ec0d3a6e78cbe2f44c61cd8c6abb29b6f0",
+      "selected_forecast_sha256": "4cca27426565bc1561d1852a428b28f162b8c2af28c307c509421e4e63da01e0",
+      "tail_threshold": 12
+    }
+  },
+  "preregistration_commit": "9ef2c5a48f7c4ce2fdb188e48835f4a405565b39",
+  "prior_decade_commit": "4c1fe10fc034c7cc844fa2f9d6fc570596a2167c",
+  "retry": "JSON game counts converted to native integers. All three selected forecast SHA-256 digests were identical to the original attempt.",
+  "score_code_commit": "6f16f7be17ed88c1b3197a03f92d3ad1eedb3a47",
+  "selection_commit": "9117499472be0129513bb54fcde693a612d2b52b",
+  "selection_sha256": "621c848d62b6231d81a9d204aa51f71e3210f0ac19d83a9f0f4297541bc5df8e",
+  "test_calendar_games_without_played_box": 2,
+  "test_season_end_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ]
+}
