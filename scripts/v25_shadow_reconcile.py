@@ -8,60 +8,13 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
-import hashlib
 import json
 from pathlib import Path
 import re
 
 from scripts.v25_freeze_pipeline import SPORTS, day_value
 from v2 import freeze_pipeline as core, freeze_sources as source
-
-
-class Gap(ValueError):
-    """A missing or contradictory piece of evidence."""
-
-
-def require(condition, reason):
-    if not condition:
-        raise Gap(reason)
-
-
-def unique_fields(pairs):
-    result = {}
-    for key, value in pairs:
-        require(key not in result, "DUPLICATE_JSON_KEY")
-        result[key] = value
-    return result
-
-
-class Evidence:
-    def __init__(self, root):
-        self.root = root.resolve()
-        self.files = {}
-
-    def read(self, relative, expected=None):
-        path = self.root / relative
-        require(path.resolve().is_relative_to(self.root), "ARCHIVE_PATH_ESCAPE")
-        try:
-            raw = path.read_bytes()
-        except FileNotFoundError:
-            raise Gap(f"MISSING_RECEIPT {relative}") from None
-        file_hash = hashlib.sha256(raw).hexdigest()
-        old = self.files.setdefault(str(relative), file_hash)
-        require(old == file_hash, f"RECEIPT_CHANGED {relative}")
-        data = json.loads(raw, object_pairs_hook=unique_fields)
-        body = data["body"]
-        digest = core.digest(body)
-        require(data["sha256"] == digest and expected in (None, digest),
-                f"RECEIPT_HASH_MISMATCH {relative}")
-        return body
-
-
-ERRORS = (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError)
-
-
-def fail_reason(exc):
-    return str(exc) if isinstance(exc, Gap) else f"INVALID_RECEIPT {type(exc).__name__}: {exc}"
+from v2.hosted_audit_evidence import ERRORS, Evidence, fail_reason, require
 
 
 def row_key(row):
@@ -185,8 +138,8 @@ def reconcile_event(evidence, bundle, plan, event, packet, grades, grade_error):
                 row, = candidates
                 actual = actuals.get(key)
                 if actual is None:
-                    issue = "NO_EXPLICIT_PLAYED_STAT" if row["status"] == "NO_EXPLICIT_PLAYED_STAT" else "UNSUPPORTED_GRADE_ACTUAL"
-                elif row["status"] != "SCORED" or type(row.get("actual")) is not int or row["actual"] != actual:
+                    issue = "NO_EXPLICIT_PLAYED_STAT" if row.get("status") == "NO_EXPLICIT_PLAYED_STAT" else "UNSUPPORTED_GRADE_ACTUAL"
+                elif row.get("status") != "SCORED" or type(row.get("actual")) is not int or row["actual"] != actual:
                     issue = "GRADE_ACTUAL_MISMATCH"
         entry = {"forecast_index": index, "identity": key, "status": issue or "OFFICIALLY_GRADED"}
         if not issue:
@@ -215,6 +168,23 @@ def audit_scope(evidence, bundle, plan):
     return out
 
 
+def unexpected_receipts(evidence, day, sport, plans):
+    keys = {plan["key"].replace(":", "_") for plan in plans}
+    seals = {key + suffix for key in keys for suffix in (".json", ".check.json")}
+    unexpected = []
+    for directory in (Path("seals"), Path("grades") / day):
+        folder = evidence.root / directory
+        require(folder.resolve().is_relative_to(evidence.root), "ARCHIVE_PATH_ESCAPE")
+        for path in folder.glob(f"{day}_{sport}_*.json"):
+            if directory == Path("seals"):
+                expected = path.name in seals
+            else:
+                expected = path.stem.rpartition("-")[0] in keys
+            if not expected:
+                unexpected.append(str(directory / path.name))
+    return sorted(unexpected)
+
+
 def audit_sport(evidence, bundle, day, sport):
     plans = [p for p in bundle["plans"] if p["sport"] == sport]
     summary = {"status": "BLOCKED", "issues": [], "scopes": [], "known_sealed_forecasts": 0,
@@ -234,8 +204,13 @@ def audit_sport(evidence, bundle, day, sport):
         summary["planned_events"] = len(events)
         summary["canceled_events"] = schedule["canceled"]
         summary["events_with_unknown_seals"] = len(events)
+        unexpected = unexpected_receipts(evidence, day, sport, plans)
+        if unexpected:
+            summary["unexpected_paths"] = unexpected
+            summary["issues"].append("UNPLANNED_RECEIPTS")
         if not events:
-            summary["status"] = "NO_PLANNED_EVENTS"
+            if not unexpected:
+                summary["status"] = "NO_PLANNED_EVENTS"
             return summary
         for plan in plans:
             scope = audit_scope(evidence, bundle, plan)
@@ -246,7 +221,7 @@ def audit_sport(evidence, bundle, day, sport):
                     summary["known_sealed_forecasts"] += item["sealed_forecasts"]
                     summary["known_unresolved"] += item["unresolved"]
                     summary["officially_graded"] += item["officially_graded"]
-        complete = (not summary["events_with_unknown_seals"] and not summary["known_unresolved"]
+        complete = (not summary["issues"] and not summary["events_with_unknown_seals"] and not summary["known_unresolved"]
                     and all(not s["issues"] and all(not e["issues"] for e in s["events"]) for s in summary["scopes"]))
         if complete and summary["officially_graded"]:
             summary["status"] = "MATCHED"
@@ -281,11 +256,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--day", required=True)
+    parser.add_argument("--close-run", type=Path, action="append", default=[],
+                        help="exported Deepnote get_run block snapshot (repeat per finalizer run)")
+    parser.add_argument("--coordinator-notebook", help="expected notebook ID for the exported runs")
     args = parser.parse_args()
+    if bool(args.close_run) != bool(args.coordinator_notebook):
+        parser.error("supply both --close-run and --coordinator-notebook")
     try:
         report = reconcile(args.root, args.day)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.close_run:
+        from scripts.v25_close_run_evidence import compare_runs
+        report["close_outputs"] = compare_runs(args.root, args.day, report, args.close_run, args.coordinator_notebook)
+        if not report["close_outputs"]["complete"]:
+            report["gate"] = "BLOCKED"
     print(json.dumps(report, sort_keys=True, allow_nan=False))
     return int(report["gate"] != "MATCHED")
 

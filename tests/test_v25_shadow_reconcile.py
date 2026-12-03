@@ -7,8 +7,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from uuid import uuid4
 
 from scripts import v25_deadline_hosted as hosted, v25_shadow_reconcile as audit
+from scripts.v25_close_run_evidence import compare_runs
 from v2 import freeze_pipeline as core, freeze_sources as source
 from test_v25_freeze_pipeline import DAY, TIP, event, espn_event
 
@@ -187,3 +189,65 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(run.returncode, 1)
         self.assertEqual(json.loads(run.stdout)["gate"], "BLOCKED")
         self.assertFalse((self.root / "missing").exists())
+
+    def close_run(self):
+        check = self.archive.get(f"seals/{self.key}.check.json")
+        output = {"status": "SEALED", "readback": check, "receipt_path": f"seals/{self.key}.json",
+                  "events": {"FORECAST": 1}, "rows": {"FORECAST": 2}}
+        line = {"day": DAY, "results": {"seal:" + self.plan["key"]: output}}
+        run = {"runId": str(uuid4()), "notebookId": "coordinator", "status": "success",
+               "createdAt": self.plan["seal_at"], "completedAt": self.plan["deadline"],
+               "snapshotBlocks": [{"id": "fixture-block", "outputs": [
+                   {"output_type": "stream", "name": "stdout", "text": json.dumps(line)}]}]}
+        return run, line, output
+
+    def compare(self, run, *, repeats=1):
+        path = self.root / "run.json"
+        path.write_text(json.dumps(run))
+        return compare_runs(self.root, DAY, audit.reconcile(self.root, DAY), [path] * repeats, "coordinator")
+
+    def test_exported_close_count_and_recount_are_disjoint(self):
+        run, _, _ = self.close_run()
+        result = self.compare(run)
+        self.assertTrue(result["complete"])
+        scope = result["scopes"][self.plan["key"]]
+        self.assertEqual((scope["seal_body_recounted"], scope["finalizer_output_only"]), (2, 0))
+        (self.root / f"seals/{self.key}.json").unlink()
+        scope = self.compare(run)["scopes"][self.plan["key"]]
+        self.assertEqual((scope["seal_body_recounted"], scope["finalizer_output_only"]), (0, 2))
+        self.assertEqual(self.sport()["officially_graded"], 0)
+
+    def test_changed_counts_conflict_with_readable_body(self):
+        run, line, output = self.close_run()
+        output["rows"]["FORECAST"] = 3
+        run["snapshotBlocks"][0]["outputs"][0]["text"] = json.dumps(line)
+        result = self.compare(run)
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["issues"][0]["reason"], "CLOSE_BODY_COUNT_MISMATCH")
+
+    def test_duplicate_snapshot_and_truncated_export_fail_closed(self):
+        run, _, _ = self.close_run()
+        self.assertEqual(self.compare(run, repeats=2)["issues"][0]["reason"], "AMBIGUOUS_CLOSE_OUTPUT")
+        run["snapshotBlocks"][0]["outputHead"] = "fragment"
+        self.assertEqual(self.compare(run)["issues"][0]["reason"], "TRUNCATED_SNAPSHOT")
+
+    def test_other_notebook_and_impossible_run_clock_are_rejected(self):
+        run, _, _ = self.close_run()
+        run["createdAt"] = self.plan["deadline"]
+        self.assertEqual(self.compare(run)["issues"][0]["reason"], "CLOSE_TIME_MISMATCH")
+        run["notebookId"] = "different-notebook"
+        self.assertEqual(self.compare(run)["issues"][0]["reason"], "WRONG_RUN_OR_STATUS")
+
+    def test_unplanned_nfl_receipt_is_visible_on_empty_day(self):
+        self.archive.put(f"seals/{DAY}_NFL_401999999.check.json", {"on_time": True})
+        nfl = audit.reconcile(self.root, DAY)["sports"]["NFL"]
+        self.assertEqual(nfl["status"], "BLOCKED")
+        self.assertIn("UNPLANNED_RECEIPTS", nfl["issues"])
+        self.assertEqual(nfl["unexpected_paths"], [f"seals/{DAY}_NFL_401999999.check.json"])
+
+    def test_missing_row_status_retains_sibling_grade(self):
+        self.original_final()
+        del self.grade["events"][self.eid]["rows"][0]["status"]
+        self.update_grade()
+        sport = self.sport()
+        self.assertEqual((sport["known_unresolved"], sport["officially_graded"]), (1, 1))
