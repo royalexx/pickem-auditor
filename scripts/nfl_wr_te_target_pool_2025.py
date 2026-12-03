@@ -84,7 +84,7 @@ def summarize(rows):
     return output
 
 
-def evaluate(root):
+def load_recorded(root):
     schedule = sorted((g for g in games(root) if g["season"] == 2025), key=lambda g: g["kickoff"])
     team_stats = index(load(root, "stats_team_week_2025.csv"), lambda r: (r["game_id"], r["team"]))
     stats = defaultdict(dict)
@@ -111,6 +111,11 @@ def evaluate(root):
             receivers[p] = played_target(r, int(snap["offense_snaps"]) if snap and snap["offense_snaps"] else None)
         recorded[team_game] = pool, receivers
 
+    return schedule, recorded, snap_rows, links
+
+
+def evaluate(root):
+    schedule, recorded, _, _ = load_recorded(root)
     ledger, paired, game_counts = [], [], Counter()
     for g in schedule:
         team_game = g["event_id"], g["team_id"]
