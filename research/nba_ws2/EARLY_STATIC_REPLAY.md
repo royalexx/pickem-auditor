@@ -23,4 +23,25 @@ python -m research.nba_ws2.sequential_minutes forecast ROOT /tmp/expanded.minute
 python -m research.nba_ws2.sequential_minutes score ROOT /tmp/expanded.minutes.gz
 ```
 
-Minutes models use the original played-conditional scaled beta and geometric overtime family, with OT parameter inference from initialization-only team-minute sums as in the original experiment. The 0.75-concentration and rejected 50/50 law apply only to the original prior-mean-below-14 group. Use static source hashes, exact-date embargo, game keys and the state hash chain to reproduce a checkpoint. The replay keeps raw data, fitted parameters and private forecast files out of Git. Selection confidence is unrated for every forecast. The shared full-law runner would still need aligned per-game scheduling inputs for the later warehouse and the missing outcome gaps represented explicitly.
+Minutes models use the original played-conditional scaled beta and geometric overtime family, with OT parameter inference from initialization-only team-minute sums as in the original experiment. The 0.75-concentration and rejected 50/50 law apply only to the original prior-mean-below-14 group. Use static source hashes, exact-date embargo, game keys and the state hash chain to reproduce a checkpoint. The replay keeps raw data, fitted parameters and private forecast files out of Git. Selection confidence is unrated for every forecast. The shared full-law runner at `e5d1a3deea339cbdcb8ea48ca5cf4f17da7e8c84` handles the discrete laws. A shared lock still needs aligned later-season schedule inputs and explicit missing-outcome records. Its integer count outcome interface cannot represent continuous played minutes. The local replay preserves the native minutes laws and avoids a duplicate count score.
+
+## Expanded test
+
+All four forecast streams cover 11,977 games spanning 2016–17 through 2025–26. The player-box outcomes for two additional scheduled test games were missing. Each count scorer saw 254,131 played outcomes before model-specific matching. The three forecast and checkpoint pairs and the minutes forecast stream passed SHA-256 readback.
+
+| Count comparison | Matched appearances | Reference CRPS | Challenger CRPS |
+| --- | ---: | ---: | ---: |
+| Assists, same-mean Poisson vs. prior pool | 234,060 | 0.95093 | 0.94780 |
+| Rebounds, standalone vs. normalized pool | 207,802 | 1.44495 | 1.43867 |
+| Rebounds, normalized vs. role-adjusted pool | 207,802 | 1.43867 | 1.45154 |
+| Points, matched-moment NB vs. paired mixture | 234,060 | 3.46676 | 3.46419 |
+
+The same-mean assist log loss was 1.83013 versus 1.81902 for the pool. Normalized rebound log loss rose from 2.33800 to 2.34284 on matched outcomes, and the role adjustment raised it again to 2.36013. Both points reference arms have structural infinite loss on some observations. The small paired-points CRPS gain leaves the simpler NB as the research reference.
+
+The 3,000-row 2015–16 validation slice selected Ridge α=100. CRPS for α=100 and α=300 was 3.62897 and 3.62925 respectively. The fixed refit used 72,695 eligible appearances from the three initialization seasons.
+
+The final minutes scorer retains the original quarter-minute integration grid, computes the regulation CDF directly, and interpolates overtime contributions on a 1/16-minute scaled grid. On 366 reference laws chosen as the first matched appearance in every 97th game across the frozen archive, the maximum CRPS difference from direct CDF evaluation was 0.00001605 minutes and the mean absolute difference was 0.00000073 minutes. The change is confined to metric computation. Rounded-bin log loss uses direct CDF evaluations and the original one-minute observation bin convention.
+
+Minutes scoring matched 241,367 played appearances, of which 42,423 met the frozen pregame low-role definition. M2 improved overall CRPS versus M0 from 3.92712 to 3.53234, and improved rounded-bin log loss from 3.40165 to 3.24560. Fixed dispersion raised low-role coverage from 88.43% to 92.82% at a cost of 0.01515 CRPS and 2.66 minutes of interval width. The rejected blend worsened overall CRPS to 3.57330. M2 remains the research reference. These are historical development results under reconstructed clocks.
+
+Eleven focused tests and seven subtests passed. [Expanded metrics, denominators, input hashes, and verified forecast/state hashes](NBA_EXPANDED_REPLAY_RESULTS.json)
