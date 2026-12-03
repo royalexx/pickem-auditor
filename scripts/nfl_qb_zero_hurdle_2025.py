@@ -12,6 +12,11 @@ from scripts.phase15_diagnostics import bootstrap_interval, mean
 from v2.contracts import utc
 
 
+def zero_probability(group, totals, zeros):
+    pooled = (zeros.total() + .5) / (totals.total() + 1)
+    return (zeros[group] + 12 * pooled) / (totals[group] + 12)
+
+
 def zero_forecasts(rows):
     # Keep the realization queue separate from the pregame forecast clock.
     known = sorted((utc(r["kickoff_at"], "kickoff") + LAG, i, r["continuity"], r["actual"] == 0)
@@ -26,8 +31,7 @@ def zero_forecasts(rows):
             zeros[group] += int(is_zero)
             position += 1
         group = row["continuity"]
-        pooled = (zeros.total() + .5) / (totals.total() + 1)
-        yield i, (zeros[group] + 12 * pooled) / (totals[group] + 12), totals[group], position
+        yield i, zero_probability(group, totals, zeros), totals[group], position
 
 
 def summarize(rows):
