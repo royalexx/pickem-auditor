@@ -21,6 +21,10 @@ def _key(row):
     return tuple(row[k] for k in ("sport","event_id","player_id","stat_key",
                                    "period","input_freeze_at"))
 
+def _verify_event_start(rows):
+    starts = {_utc(row["event_start_at"]) for row in rows}
+    _need(len(starts) == 1, "PIPELINE_EVENT_START_DISAGREEMENT")
+
 def verify_complete_pipeline_evidence(rows, *, require_outcomes=True):
     if not rows:
         raise ScoreError("NO_COMPLETE_PIPELINE_EVIDENCE")
@@ -45,6 +49,7 @@ def verify_complete_pipeline_evidence(rows, *, require_outcomes=True):
         full_pmf(row["distribution"],observed=row.get("actual"))
         group[key][p]=row
     for matches in group.values():
+        _verify_event_start(matches.values())
         actuals={m.get("actual") for m in matches.values()}
         _need(len(actuals)==1,"PIPELINE_OFFICIAL_OUTCOME_DISAGREEMENT")
     return group
@@ -71,6 +76,7 @@ def mix_complete_pipelines(matched,weights):
         _need(_key(matched[name])==_key(first),"PIPELINE_MATCHING_FAILED")
         _need(matched[name].get("original_verified") is True,
               "PIPELINE_ORIGINAL_FORECAST_UNVERIFIED")
+    _verify_event_start(matched[name] for name in names)
     d=_mix([matched[n]["distribution"] for n in names],[weights[n] for n in names])
     return {"distribution":d,"pipeline_weights":weights,
             "same_game_scenario_bank_independence_claim":False}
@@ -131,13 +137,11 @@ def fit_chronological_weights(rows, *, policy, cutoff_at, names=None, min_dates=
     _need(policy in ("W2","W3"),"LEARNED_WEIGHT_POLICY_UNREGISTERED")
     names=sorted(names or PIPELINES)
     _need(len(names)>=2 and set(names)<=PIPELINES,"INVALID_PIPELINE_SET")
-    _need(_utc(cutoff_at),"INVALID_CUTOFF")
-    pairs=matched_pipeline_rows(rows,names)
-    usable=[]
-    for x in pairs:
-        first=x[names[0]]
-        if _utc(first["official_available_at"])<=_utc(cutoff_at):
-            usable.append(x)
+    cutoff = _utc(cutoff_at)
+    pairs = matched_pipeline_rows(rows, names)
+    # A complete pair becomes usable only after all selected outcome receipts arrive.
+    usable = [pair for pair in pairs
+              if all(_utc(pair[name]["official_available_at"]) <= cutoff for name in names)]
     dates={local_slate_date(x[names[0]]["event_start_at"],
          original_date=x[names[0]].get("original_local_slate_date"),
          original_date_verified=x[names[0]].get("original_local_slate_date_verified") is True)
