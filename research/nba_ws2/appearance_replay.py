@@ -47,8 +47,8 @@ def evidence(row):
     return minutes if flag == "false" and 0 < minutes <= 65 else None
 
 
-def season_data(box, calendar, season):
-    games, ledger = {}, Counter()
+def season_data(box, calendar, season, exclusions):
+    games = {}
     for row in calendar:
         sides = {row["home_id"]: row["home_abbreviation"], row["away_id"]: row["away_abbreviation"]}
         event = row["game_id"]
@@ -56,7 +56,7 @@ def season_data(box, calendar, season):
                 or event in CUP_FINAL_IDS):
             continue
         if row["status_type_name"] == "STATUS_POSTPONED":
-            ledger["postponed_calendar_rows"] += 1
+            exclusions["postponed_calendar_rows"] += 1
             continue
         start = datetime.fromisoformat(row["date"])
         if (start.utcoffset() is None or len(set(sides.values())) != 2 or event in games
@@ -70,31 +70,31 @@ def season_data(box, calendar, season):
         _, sides, labels = games[event]
         player = row["athlete_id"]
         team = sides.get(row["team_id"])
-        if (team is None or not player.isdigit() or row["season"] != str(season)
+        if (team is None or row["season"] != str(season)
                 or row["season_type"] != "2" or (team, player) in labels):
             raise ValueError("box row identity conflicts with final schedule")
+        if not player.isdigit():
+            exclusions["unidentified_box_rows"] += 1
+            continue
         labels[team, player] = evidence(row)
-    ledger["calendar_games"] = len(games)
     for event, (day, sides, labels) in games.items():
-        ledger["calendar_games_without_box"] += not labels
-        ledger["raw_unknown_box_rows"] += sum(value is None for value in labels.values())
-        ledger["raw_played_box_rows"] += sum(value is not None and value > 0 for value in labels.values())
-        ledger["raw_dnp_box_rows"] += sum(value == 0 for value in labels.values())
+        if len(labels) != len({player for _, player in labels}):
+            raise ValueError("player identity listed on both sides of one game")
         yield day, event, tuple(sorted(sides.values())), labels
 
 
 def load(root, manifest):
-    result, counts = [], {}
+    result, exclusions = [], {}
     for year in YEARS:
         names = [f"{stem}_{year}.csv" for stem in ("player_box", "nba_schedule")]
         sources = [read(root / name, manifest[name]["sha256"]) for name in names]
-        games = list(season_data(*sources, year))
-        for day, event, teams, labels in games:
+        counts = Counter()
+        for day, event, teams, labels in season_data(*sources, year, counts):
             result.append((day, event, teams, year, labels))
-        counts[year] = len(games)
+        exclusions[year] = dict(counts)
     if len({event for _, event, *_ in result}) != len(result):
         raise ValueError("duplicate game across NBA seasons")
-    return sorted(result), counts
+    return sorted(result), exclusions
 
 
 def logit(p):
@@ -244,18 +244,24 @@ def score(games, manifest, artifact, expected):
             ledger["calendar_games"] += 1
             ledger["games_without_box"] += not labels
             named = set()
+            listed = {player for _, player in labels}
             for team, player, role, x, p0, p1 in forecast["forecasts"]:
                 key = team, player
                 named.add(key)
                 ledger["named_candidates"] += 1
                 value = labels.get(key)
                 if value is None:
-                    ledger["explicit_box_row_unknown" if key in labels else "missing_candidate_box_row"] += 1
+                    if key in labels:
+                        ledger["explicit_box_row_unknown"] += 1
+                    elif player in listed:
+                        ledger["candidate_box_on_other_team"] += 1
+                    else:
+                        ledger["missing_candidate_box_row"] += 1
                     continue
                 ledger["matched_played" if value > 0 else "matched_dnp"] += 1
                 scored_row = (day, int(value > 0), p0, p1)
-                by_year[season].append(scored_row)
                 if season >= EVAL_FIRST:
+                    by_year[season].append(scored_row)
                     matched["all"].append(scored_row)
                     matched["team_b2b" if x[1] else "team_other_rest"].append(scored_row)
                     matched[f"role_{role}"].append(scored_row)
@@ -279,9 +285,10 @@ def main():
     parser.add_argument("--forecast-sha256")
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_bytes())
-    games, _ = load(args.root, manifest)
+    games, exclusions = load(args.root, manifest)
     result = freeze(games, manifest, args.artifact) if args.phase == "forecast" else score(
         games, manifest, args.artifact, args.forecast_sha256)
+    result["source_exclusions"] = exclusions
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 
 
