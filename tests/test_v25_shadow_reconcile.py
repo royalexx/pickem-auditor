@@ -251,3 +251,34 @@ class ReconciliationTests(unittest.TestCase):
         self.update_grade()
         sport = self.sport()
         self.assertEqual((sport["known_unresolved"], sport["officially_graded"]), (1, 1))
+
+    def test_actual_hosted_nfl_dispatch_stages_claim_clock_violations(self):
+        for skew in (-1, 1):
+            with self.subTest(skew=skew), tempfile.TemporaryDirectory() as tmp:
+                at = TIP - timedelta(hours=2)
+                plan, = core.plans(DAY, "NFL", [self.game], {}, at)
+                def fetch(url):
+                    self.assertEqual(url, source.board_url("NFL", DAY))
+                    return source.source(url, json.dumps({"events": [espn_event(self.game)]}).encode(),
+                                         at + timedelta(seconds=skew))
+                archive = hosted.Archive(tmp, clock=lambda: at, fetch=fetch)
+                history = []
+                for i in range(4):
+                    start = at - timedelta(days=i + 1)
+                    history.append({"sport": "NFL", "event": event(str(401800000 + i), start),
+                                    "rows": [{"player": "42", "team": "PHI", "stat": "rush attempts", "value": i}],
+                                    "source": {"observed_at": core.stamp(start + timedelta(hours=2)), "sha256": "fixture"}})
+                model = core.parameters(history, at)
+                ref = archive.put(f"models/{core.digest(model)}.json", model)
+                bundle = {"day": DAY, "plans": [plan], "model": ref, "sports": {
+                    s: {"status": "VERIFIED", "events": int(s == "NFL"), "canceled": 0} for s in audit.SPORTS}}
+                archive.put(f"days/{DAY}.json", bundle)
+                at = core.instant(plan["opens_at"]) + timedelta(minutes=1)
+                self.assertEqual(hosted.dispatch(archive, plan, ref), {"FORECAST": 1})
+                at = core.instant(plan["seal_at"])
+                self.assertEqual(hosted.finalize(archive, plan)["rows"], {"FORECAST": 1})
+                result = audit.reconcile(Path(tmp), DAY)["sports"]["NFL"]
+                row = result["scopes"][0]["events"][0]
+                self.assertEqual(row["sealed_forecasts"], 1)
+                self.assertEqual(row["dispatch_lineage"], "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW")
+                self.assertEqual((row["officially_graded"], row["unresolved"]), (0, 1))

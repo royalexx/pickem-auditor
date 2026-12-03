@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import re
 
-from scripts.v25_freeze_pipeline import SPORTS, day_value
+from scripts.v25_freeze_pipeline import CANCELED, SPORTS, UPCOMING, day_value
 from v2 import freeze_pipeline as core, freeze_sources as source
 from v2.hosted_audit_evidence import ERRORS, Evidence, fail_reason, require
 
@@ -73,6 +73,26 @@ def official_actuals(evidence, sport, event, grade):
     return {row_key(row): row["value"] for row in final["rows"]}
 
 
+def verify_dispatch(evidence, plan, event, packet):
+    key = plan["key"].replace(":", "_")
+    claim = evidence.read(f"claims/{key}.json")
+    require(claim["plan"] == core.digest(plan), "CLAIM_PLAN_MISMATCH")
+    link = packet["result"]["recheck"]
+    ref = link["ref"]
+    require(isinstance(ref, str) and re.fullmatch(r"[0-9a-f]{64}", ref), "INVALID_SCOREBOARD_REFERENCE")
+    board = evidence.read(f"sources/{ref}.json", ref)
+    require(board["observed_at"] == link["observed_at"] and board["sha256"] == link["sha256"],
+            "SCOREBOARD_LINK_MISMATCH")
+    require(core.instant(plan["opens_at"]) <= core.instant(claim["started_at"])
+            <= core.instant(board["observed_at"]) <= core.instant(packet["at"]), "SCOREBOARD_OUTSIDE_CLAIM_STAGE_WINDOW")
+    active = {e["id"]: e for e in source.all_events(plan["sport"], plan["day"], board) if e["status"] not in CANCELED}
+    expected = plan["events"] if plan["sport"] == "NBA" else [event]
+    if plan["sport"] == "NBA":
+        require(set(active) == {e["id"] for e in expected}, "SCOREBOARD_SLATE_MISMATCH")
+    require(all(e["id"] in active and active[e["id"]]["status"] in UPCOMING and core.same_event(e, active[e["id"]])
+                for e in expected), "SCOREBOARD_EVENT_MISMATCH")
+
+
 def reconcile_event(evidence, bundle, plan, event, packet, grades, grade_error):
     forecasts = []
     out = {"event": event["id"], "issues": [], "sealed_forecasts": None,
@@ -100,6 +120,13 @@ def reconcile_event(evidence, bundle, plan, event, packet, grades, grade_error):
 
     actuals, by_identity = {}, defaultdict(list)
     reason = grade_error
+    if forecasts:
+        try:
+            verify_dispatch(evidence, plan, event, packet)
+            out["dispatch_lineage"] = "VERIFIED"
+        except ERRORS as exc:
+            reason = fail_reason(exc)
+            out["dispatch_lineage"] = reason
     try:
         if not reason:
             item = grades.get(event["id"])
