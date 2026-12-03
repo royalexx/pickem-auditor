@@ -1,0 +1,276 @@
+{
+  "coverage": {
+    "2016": {
+      "joint_forecasts": 46660,
+      "missing_both_laws": 5414,
+      "only_blocks_law": 570,
+      "only_sog_law": 105,
+      "paired": 39076,
+      "unique_candidates": 52749,
+      "unmatched_or_misaligned_outcome": 7584
+    },
+    "2017": {
+      "joint_forecasts": 29853,
+      "missing_both_laws": 5264,
+      "only_blocks_law": 18775,
+      "only_sog_law": 156,
+      "paired": 24945,
+      "unique_candidates": 54048,
+      "unmatched_or_misaligned_outcome": 4908
+    },
+    "2018": {
+      "joint_forecasts": 11689,
+      "missing_both_laws": 5513,
+      "only_blocks_law": 36802,
+      "only_sog_law": 270,
+      "paired": 9763,
+      "unique_candidates": 54274,
+      "unmatched_or_misaligned_outcome": 1926
+    },
+    "2019": {
+      "joint_forecasts": 31906,
+      "missing_both_laws": 5262,
+      "only_blocks_law": 8561,
+      "only_sog_law": 220,
+      "paired": 26772,
+      "unique_candidates": 45949,
+      "unmatched_or_misaligned_outcome": 5134
+    },
+    "2020": {
+      "joint_forecasts": 23401,
+      "missing_both_laws": 5807,
+      "only_blocks_law": 9021,
+      "only_sog_law": 194,
+      "paired": 19181,
+      "unique_candidates": 38423,
+      "unmatched_or_misaligned_outcome": 4220
+    },
+    "2021": {
+      "joint_forecasts": 14669,
+      "missing_both_laws": 6428,
+      "only_blocks_law": 36503,
+      "only_sog_law": 168,
+      "paired": 12112,
+      "unique_candidates": 57768,
+      "unmatched_or_misaligned_outcome": 2557
+    },
+    "2022": {
+      "joint_forecasts": 28518,
+      "missing_both_laws": 5801,
+      "only_blocks_law": 21007,
+      "only_sog_law": 274,
+      "paired": 23859,
+      "unique_candidates": 55600,
+      "unmatched_or_misaligned_outcome": 4659
+    },
+    "2023": {
+      "joint_forecasts": 30616,
+      "missing_both_laws": 5510,
+      "only_blocks_law": 19224,
+      "only_sog_law": 163,
+      "paired": 26172,
+      "unique_candidates": 55513,
+      "unmatched_or_misaligned_outcome": 4444
+    },
+    "2024": {
+      "joint_forecasts": 48549,
+      "missing_both_laws": 5517,
+      "only_blocks_law": 633,
+      "only_sog_law": 227,
+      "paired": 41463,
+      "unique_candidates": 54926,
+      "unmatched_or_misaligned_outcome": 7086
+    },
+    "2025": {
+      "joint_forecasts": 40199,
+      "missing_both_laws": 5723,
+      "only_blocks_law": 9451,
+      "only_sog_law": 154,
+      "paired": 33786,
+      "unique_candidates": 55527,
+      "unmatched_or_misaligned_outcome": 6413
+    }
+  },
+  "inputs": {
+    "2016": {
+      "forecast_manifest": "cceb55024849c98bd091ed12b54ebc237c82f476853dd74b202ce8351987dffd",
+      "sources": {
+        "blocked shots": "d72179de07620f26a2265f03a9183fe1e31e1ed19289a6c80174885e47046c26",
+        "shots on goal": "3f2d834cfe72959e4e7c06dc390eb76af7c071d6d8f8bd9f741d78a009d55102"
+      }
+    },
+    "2017": {
+      "forecast_manifest": "620a0fceadf43df9d92957d8d1d35147c87a5e5b971c2c9282c8f0f033adadd6",
+      "sources": {
+        "blocked shots": "e5709fc66ee28226f0fb2a51fb86182858e0af2a2d09d2f7df31b0da0a30ce30",
+        "shots on goal": "84c844f54a7f1e24c613ed76735580ce0e402e12c8a007c154fff06c0046fa0c"
+      }
+    },
+    "2018": {
+      "forecast_manifest": "8dd6084d36a6a35de840fedf82362a047de05c6ac4f1baea7642ebb12e2255ed",
+      "sources": {
+        "blocked shots": "5c5dd907e06718e442bf9824ca3145e4b25963c81083d3efde1a6f8ff5099237",
+        "shots on goal": "7362b2104545b886777efd161acbbd9264a57e8979163b01c22b9791aac90168"
+      }
+    },
+    "2019": {
+      "forecast_manifest": "924e2c5a496fd5b6922d7fd854a5cc6a0f968cff3ed12edb48585b342caf907e",
+      "sources": {
+        "blocked shots": "66f99d1df12a8d4aa7dc7657b798b8d0763ec88f59a949f7690e1a3f8fee1913",
+        "shots on goal": "037d565c82bbe17e45445f737362b5316085e641484a515d4f9034cdc6dac0f6"
+      }
+    },
+    "2020": {
+      "forecast_manifest": "80132e716e9b191fb9c210d9f70e019125f98061021e6056a0bf9c93cc2c7414",
+      "sources": {
+        "blocked shots": "0a19542a1dc7ab03be398c79fd36cfdd2fef986d1cd5652983f219224b75d129",
+        "shots on goal": "e0e41438cb9442e641b71d921843b6e76e5107d383bc83229f3faea933ec1316"
+      }
+    },
+    "2021": {
+      "forecast_manifest": "22bdd3e46d42713983710eb026a1b19c9eeecf0e9f3ca4dd7867abd36a21adc1",
+      "sources": {
+        "blocked shots": "1dc10c55f9c0092c7430b020996ef29829f780c705402271dd1e9ce1b493ad41",
+        "shots on goal": "df56b7935d47f4fca1fb162f3d5b64f66645a1d1a8b0f0614f9488d28b24ea87"
+      }
+    },
+    "2022": {
+      "forecast_manifest": "2e2570c240f85d415625c854fa642b449324a079233640fee6e00db47beab38f",
+      "sources": {
+        "blocked shots": "5a7c58e51544193cdd769ce1a3305a3890076e0c92ca6c2d35c37b3ab71ffc30",
+        "shots on goal": "4b495df7a1e8bc9d42480a57407752c0d1fa8b9e0a3a1fe58c2ded9ab1da9875"
+      }
+    },
+    "2023": {
+      "forecast_manifest": "f1feec63362b80bd8b6d8b6185b6454b8ae8867c815f115a673207bdab069b8b",
+      "sources": {
+        "blocked shots": "108a3656bf86a373e0fbba9bbef05683655e54110c89c07af9767503accee6fc",
+        "shots on goal": "e89273f594583feb742ce13dd33968d12de580e5347add0586b7da94adfe7a84"
+      }
+    },
+    "2024": {
+      "forecast_manifest": "4afbdddbfd6d056b9df197ec6ecb41125369bec21d808c71ca5e85b21be69bb8",
+      "sources": {
+        "blocked shots": "84c19a4a00d677c2a4097a2458f73851c06a362adc4ea83a3ba054751e7dc81a",
+        "shots on goal": "24016d5f311d16607ad4f4764e934dbe30ca96fca55aed63eec0bae1b81458db"
+      }
+    },
+    "2025": {
+      "forecast_manifest": "b8507f52708473efa0746eddb800475a6bf69b7d789470be084d4875405d9dbc",
+      "sources": {
+        "blocked shots": "75f9d92b987631c15269dd79c5f275e7a152513b1f5874101b84e4dd46884210",
+        "shots on goal": "53c5078266316f70d2be6436ceaee362ddbb155e76b5ad3f0fd5dc9a73426984"
+      }
+    }
+  },
+  "manifest_sha256": "05e77bc38e8a8aba37de9923583b4de9a563d8ac700de1ad183d90ee8ea8583e",
+  "observed_anchors": [
+    0.1125116186816734,
+    0.04720198810713688,
+    0.1424771223782615
+  ],
+  "pairs": 257129,
+  "predicted_anchors": {
+    "dependence": [
+      0.1175704399257267,
+      0.050470010854178446,
+      0.14622999316999935
+    ],
+    "independence": [
+      0.11789499146134842,
+      0.05067259646429716,
+      0.1464182435486404
+    ]
+  },
+  "scores": {
+    "both_upper_brier": {
+      "date_95": [
+        -9.873350432319224e-06,
+        -8.490287243910395e-06
+      ],
+      "date_clusters": 1406,
+      "dependence": 0.04400193036070424,
+      "difference": -9.154458520476286e-06,
+      "game_95": [
+        -9.81137913482001e-06,
+        -8.565483111307371e-06
+      ],
+      "game_clusters": 10147,
+      "independence": 0.044011084819224715
+    },
+    "both_zero_brier": {
+      "date_95": [
+        -1.8123003979203075e-05,
+        -1.6111065415558917e-05
+      ],
+      "date_clusters": 1406,
+      "dependence": 0.09885890087792784,
+      "difference": -1.715561281541942e-05,
+      "game_95": [
+        -1.821519709153004e-05,
+        -1.6182314284880003e-05
+      ],
+      "game_clusters": 10147,
+      "independence": 0.09887605649074327
+    },
+    "combo_crps": {
+      "date_95": [
+        4.170553993690059e-05,
+        4.635348941579951e-05
+      ],
+      "date_clusters": 1406,
+      "dependence": 0.954276553512374,
+      "difference": 4.3980908178189555e-05,
+      "game_95": [
+        4.127968756734072e-05,
+        4.630751782965753e-05
+      ],
+      "game_clusters": 10147,
+      "independence": 0.9542325726041957
+    },
+    "joint_log_loss": {
+      "date_95": [
+        -2.7560911460863826e-05,
+        4.220693742018445e-07
+      ],
+      "date_clusters": 1406,
+      "dependence": 3.05251151039962,
+      "difference": -1.3693861528193642e-05,
+      "game_95": [
+        -2.678227775955594e-05,
+        -1.5373286023810055e-06
+      ],
+      "game_clusters": 10147,
+      "independence": 3.052525204261148
+    },
+    "sum_upper_brier": {
+      "date_95": [
+        4.327648937813101e-06,
+        5.783999046643859e-06
+      ],
+      "date_clusters": 1406,
+      "dependence": 0.11645014278542597,
+      "difference": 5.018879180399418e-06,
+      "game_95": [
+        4.294318340641514e-06,
+        5.70810390861128e-06
+      ],
+      "game_clusters": 10147,
+      "independence": 0.11644512390624556
+    }
+  },
+  "selection_sha256": "564e33a4bd3bf09b4c31d0121e8c123228e00099dfccbb7dd63f14c3ed829b30",
+  "theta": -0.010719347872914248,
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ]
+}
