@@ -124,3 +124,23 @@ daily attachment remains disabled.
 The Dec. 3 New Jersey–Ottawa event 2026020449 stays missing from the
 separate evening pilot under its rejected read. This proposal neither
 reopens that read nor applies to that trial.
+
+The aggregate verifies the original pregame schedule recheck and
+recomputes the fixed NHL worker window from the confirmed fixture.
+It compares the preserved sidecar to the exact pinned 80/20 model
+and its sealed input rows in memory. There is no reissuance. It then
+resolves the ordinary grade's exact final-source reference and checks
+its event, body hash and graded counts. Fixed output fields and
+validated numeric ranges keep candidate identifiers out of the
+aggregate.
+
+The existing hosted grader at 4df20e5 writes the report, but its
+fresh source receipt can reside only in the temporary grading
+journal. A collector may already have written a source envelope to
+the shared archive. Its reference can differ if the observation
+clock differs. The attachment requires the **exact** envelope
+named by the grade. Missing reference data blocks the aggregation,
+with no alternate lookup, fetch or archive write. The local fixture
+publishes that exact envelope through ordinary collection before
+grading. The real host's read-only placement and exact source
+retention remain unverified dependencies.

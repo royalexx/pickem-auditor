@@ -27,7 +27,7 @@ def oversized(tmp_path):
     def fetch(url):
         calls.append(url)
         if url == source.board_url("NHL",day):
-            document = {"games":[fixture]}
+            document = {"games":[{**fixture,"gameState":"FINAL"} if at > start else fixture]}
         else:
             assert url == source.box_url("NHL",game["id"])
             document = {**fixture,"gameState":"FINAL","playerByGameStats":{"homeTeam":{
@@ -54,6 +54,8 @@ def oversized(tmp_path):
     key = hosted.name(plan)
     assert archive.path(f"seals/{key}.json").stat().st_size > 65536
     at = start+timedelta(hours=4)
+    # The ordinary collector publishes the source envelope which the grade references.
+    hosted.collect(archive,day,"NHL")
     summary = hosted.grade(archive,[plan],day)[plan["key"]]
     grade_ref = summary["report_sha256"]
     assert summary["rows"] == {"SCORED":60,"NO_EXPLICIT_PLAYED_STAT":4}
@@ -107,3 +109,85 @@ def test_content_addressed_wrong_final_source_rejected(oversized):
     archive.put(f"grades/{plan['day']}/{key}-{wrong}.json",grade)
     with pytest.raises(ValueError,match="No source-bound official final"):
         encoded_summary(archive,plan["key"],wrong)
+
+
+def rewrite(archive,path,body):
+    archive.path(path).write_text(core.canonical({"sha256":core.digest(body),"body":body})+"\n")
+
+
+@pytest.mark.parametrize(("field", "error"), [
+    ("model","Unexpected pinned"),
+    ("law","Frozen paired laws"),
+    ("coverage","Frozen paired laws"),
+])
+def test_rehashed_sidecar_cannot_change_model_pair_law_or_export_extra_key(oversized, field, error):
+    archive,plan,ref,_ = oversized
+    prefix = f"research/nhl-sog-80-20/{hosted.name(plan)}"
+    sidecar = archive.get(prefix+".json")
+    if field == "model":
+        sidecar["model"]["model"] = "WRONG"
+        sidecar["model_sha256"] = core.digest(sidecar["model"])
+    elif field == "law":
+        sidecar["pairs"][0]["challenger"]["weights"] = [.9,.1]
+    else:
+        sidecar["coverage"]["player-row-42"] = 1
+    rewrite(archive,prefix+".json",sidecar)
+    ready = archive.get(prefix+".ready.json")
+    ready["sha256"] = core.digest(sidecar)
+    rewrite(archive,prefix+".ready.json",ready)
+    with pytest.raises(ValueError,match=error):
+        encoded_summary(archive,plan["key"],ref)
+
+
+def test_rehash_does_not_extend_canonical_cutoff(oversized):
+    archive,plan,ref,_ = oversized
+    key = hosted.name(plan)
+    cutoff = core.instant(plan["deadline"])
+    seal = archive.get(f"seals/{key}.json")
+    seal["plan"]["deadline"] = core.stamp(cutoff+timedelta(minutes=5))
+    seal["plan_sha256"] = core.digest(seal["plan"])
+    stage = seal["events"]["2025020687"]
+    stage["plan_sha256"] = seal["plan_sha256"]
+    rewrite(archive,f"seals/{key}.json",seal)
+    checked = archive.get(f"seals/{key}.check.json")
+    checked["sha256"] = core.digest(seal)
+    rewrite(archive,f"seals/{key}.check.json",checked)
+    prefix = f"research/nhl-sog-80-20/{key}"
+    sidecar = archive.get(prefix+".json")
+    sidecar["empirical_seal_sha256"] = core.digest(seal)
+    sidecar["frozen_at"] = core.stamp(cutoff+timedelta(microseconds=1))
+    rewrite(archive,prefix+".json",sidecar)
+    rewrite(archive,prefix+".ready.json",{"sha256":core.digest(sidecar),"read_at":sidecar["frozen_at"]})
+    with pytest.raises(ValueError,match="canonical NHL worker clocks"):
+        encoded_summary(archive,plan["key"],ref)
+
+
+@pytest.mark.parametrize("mismatch", ["ref_sha","event","missing_ref"])
+def test_claimed_final_url_cannot_replace_exact_addressed_source(oversized,mismatch):
+    archive,plan,ref,_ = oversized
+    key = hosted.name(plan)
+    grade = archive.get(f"grades/{plan['day']}/{key}-{ref}.json")
+    item = grade["events"]["2025020687"]["final_source"]
+    original = archive.get(f"sources/{item['ref']}.json")
+    if mismatch == "missing_ref":
+        item["ref"] = "0"*64
+    else:
+        payload = source.decode(original)
+        payload["id"] += 1
+        wrong = source.source(item["url"],json.dumps(payload).encode(),core.instant(item["observed_at"]))
+        item["ref"] = archive.put(f"sources/{core.digest(wrong)}.json",wrong)
+        if mismatch == "event":
+            item["sha256"] = wrong["sha256"]
+    ref = core.digest(grade)
+    archive.put(f"grades/{plan['day']}/{key}-{ref}.json",grade)
+    with pytest.raises(ValueError,match="source|content reference|official final event"):
+        encoded_summary(archive,plan["key"],ref)
+
+
+@pytest.mark.parametrize("bad", [True, -1, float("inf"), "4"])
+def test_aggregate_rejects_invalid_count_scalars(bad):
+    from research.nhl_daily_sog.local_summary import bounded_results
+
+    result = {"coverage":{"forecast_pairs":4,"paired":bad,"ranked":0},"summary":{}}
+    with pytest.raises(ValueError,match="coverage count"):
+        bounded_results(result,4)
