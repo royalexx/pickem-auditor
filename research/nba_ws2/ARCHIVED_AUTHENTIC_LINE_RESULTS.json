@@ -1,0 +1,87 @@
+{
+  "assist_team_raw_final_count_histogram_upper_bound": {
+    "0": 2,
+    "1": 1,
+    "2": 3,
+    "3": 1
+  },
+  "common_freeze_at": "2026-11-11T21:09:20.332640+00:00",
+  "complete_prior_assist_pool_teams": 0,
+  "disposition": "ABSTAIN_ORIGINAL_VETO_AND_UNAVAILABLE_MODEL_INPUTS",
+  "earliest_candidate_start": "2026-11-12T00:00:00+00:00",
+  "eligible_forecasts": 0,
+  "evidence": "offline_forecast_side_admissibility_only",
+  "input_sha256": {
+    "earlier": [
+      "435dc438488a47922e3c77d7f07589213be60a4a7f14317f0824d5b334a5cd1d",
+      "5b0c0478f7092db87e92de72adef412cc68a83077ef7e64f8756e90022e1bd50",
+      "5befde89d198d4a011dbffb2abe31a9a84fbef2c5ece926067bb44f14d436d5c",
+      "8661effeedfec04a9a0eb4cb73b57b5e3e125af5097bcd9c7fb1e2066f7e3458",
+      "8884b489ea9178afe03af713d01cce962346144a1ad150f64ef753f462eb9dcd",
+      "8da8775ca2fb04227e9536a065dbcaaf8458f508f1e27a884b22853fe1781701",
+      "b7d8ce3e2aacbc82351e4ba1f76549cad6168cb24e569eaac75a51449de342db",
+      "e3a2f836cfcc8b148f0c89df983d35ce96cfcbba80f6a3db1699fc10f8a39a7b"
+    ],
+    "morning": "f42d2093e02e4563de31806bfaf75ce8fcf63b2f6e3804a65368522681ae98c7",
+    "pregame": "671f4c5fabc5b1df44be4b4c72959fecb252f5ab01ddc1d434b5f02418787951"
+  },
+  "morning_quote_arrays": {
+    "market_quote_archive": 0,
+    "source_quotes": 0
+  },
+  "original_row_freeze_range": [
+    "2026-11-11T21:04:50.618701+00:00",
+    "2026-11-11T21:05:04.129502+00:00"
+  ],
+  "per_stat": {
+    "assists": {
+      "all_books_timestamped_capture_matched": 9,
+      "all_sides_export_flag": 24,
+      "all_sides_prior_unsupported": 24,
+      "any_archived_event_context": 0,
+      "both_sides_quote_receipt_verified": 24,
+      "bound_to_pregame_export": 24,
+      "contracts": 24,
+      "exported_side_rows": 48,
+      "games": 5,
+      "one_over_one_under": 24,
+      "original_availability_veto": 24,
+      "original_hard_or_data_veto": 24
+    },
+    "points": {
+      "all_books_timestamped_capture_matched": 21,
+      "all_sides_export_flag": 36,
+      "all_sides_prior_unsupported": 36,
+      "any_archived_event_context": 0,
+      "both_sides_quote_receipt_verified": 36,
+      "bound_to_pregame_export": 36,
+      "contracts": 36,
+      "exported_side_rows": 72,
+      "games": 5,
+      "one_over_one_under": 36,
+      "original_availability_veto": 36,
+      "original_hard_or_data_veto": 36
+    },
+    "rebounds": {
+      "all_books_timestamped_capture_matched": 15,
+      "all_sides_export_flag": 33,
+      "all_sides_prior_unsupported": 33,
+      "any_archived_event_context": 0,
+      "both_sides_quote_receipt_verified": 33,
+      "bound_to_pregame_export": 33,
+      "contracts": 33,
+      "exported_side_rows": 66,
+      "games": 5,
+      "one_over_one_under": 33,
+      "original_availability_veto": 33,
+      "original_hard_or_data_veto": 33
+    }
+  },
+  "precutoff_archived_nba_final_id_upper_bound": 39,
+  "pregame_quote_capture_observed_at": [
+    "2026-11-11T21:02:14Z"
+  ],
+  "scored_contracts": 0,
+  "target_actuals_opened": false,
+  "toronto_date": "2026-11-11"
+}
