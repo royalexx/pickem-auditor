@@ -2,23 +2,25 @@
 
 Phase 1/1.5 research under PA-V25-MASTER-2026-11-09 v1.1, on the
 existing Git archive at `f39219c8e8d535b4f7a7c9247c50924fe4aae776`.
-The morning scope comes from settlement reference lines and bookmaker
-lists. The pregame export separately preserves original collector
-quote bytes, per-row bindings and a pregame collector quote snapshot.
-All 86 contracts match one or more listed bookmakers on exact
+The pinned pregame export alone defines the 87-contract universe,
+including the original reference lines, event identities and schedule.
+It preserves original collector quote bytes, per-row bindings and a
+pregame collector quote snapshot. All 87 contracts match one or more listed bookmakers on exact
 provider namespace/event, time, player name, team/opponent, stat,
 line, two-sided prices and collector retrieval time. The afternoon
 binding verifies the underlying quote digest. These clocks establish
 collector possession and archive capture. They do not authenticate
 provider publication time or demonstrate an offer remained open.
-The 172 exported source-certified side flags are recorded separately.
+The 174 pregame and 172 morning source-certified side flags are
+reported separately from these clock and content checks.
 
 One common cutoff is 18:00 Toronto on November 11, 60 minutes before
 the earliest archived pregame fixture. The collector quote snapshot
 was observed at 21:02:14 UTC, before this 23:00 UTC cutoff. The
-forecast stage checks the pregame clocks and uses no target final,
-minutes or availability status as a model feature. It preserves
-`STATUS_NOT_VERIFIED` and its data veto on all 86 contracts.
+forecast stage checks the enclosing snapshot clock separately from the
+individual quote clocks. It never opens the target morning export.
+The forecast preserves `STATUS_NOT_VERIFIED` and its data veto on all
+87 contracts.
 The original model was never upgraded retrospectively.
 
 ## Conditional comparison
@@ -29,12 +31,16 @@ We kept only entries independently joined to an explicit, played,
 earlier official game by game/player identity, date, team and count.
 Earlier morning exports have capture clocks. Older normalized boxes
 have pre-cutoff Git checkpoints and independently matched pregame
-usage. Earlier same-team joins verified at least five games for
+usage. Repeated official game IDs invalidate the prior usage before
+the five-game requirement is applied. Earlier same-team joins verified at least five games for
 60 contracts. None had eight verified games, and the exact historical
 peer eligibility screen was not reconstructed. This is a conditional
 retrospective on the verified subset of usable histories.
 
-After locking the forecast file, scoring crosswalks provider games
+After checking the forecast lock digest, scoring joins the target
+morning export on the original line and fixture identity. Missing or
+mismatched settlements cannot remove rows from the lock and receive no
+score. Scoring crosswalks provider games
 to official finals by exact start and home/away teams. It matches the
 same player and team with explicit positive played TOI and SOG.
 TOI only distinguishes a played outcome at scoring. Integer lines
@@ -43,9 +49,12 @@ contract counts once with summed multiclass Brier and log loss.
 
 | Scope | Count |
 | --- | ---: |
-| Exported, matched to pregame collector quote bytes | 86 contracts, six games |
+| Pregame universe matched to collector quote bytes | 87 contracts, six games |
 | Strict eligibility after the availability veto | 0 |
-| Fewer than five matched independent prior counts | 26 |
+| Fewer than five matched independent prior counts | 27 |
+| Exact morning intersection with pregame universe | 86 |
+| Pregame contract absent from morning (also had insufficient history) | 1 |
+| Scorable forecasts locked before morning was read | 60 |
 | Conditional proper-score pairs | 60 contracts, five games |
 
 Empirical Brier was 0.590037 and 80/20 Brier was 0.581704. Mean log
@@ -64,8 +73,6 @@ python -m research.nhl_authentic_line.replay score "$PRIVATE_LOCK" --lock-sha256
 python -m pytest -q tests/test_nhl_authentic_line.py
 ```
 
-Only redacted aggregate and digests are published. The next no-launch
-step is an offline fixture comparison on a separate archived slate
-with original availability clearance and complete timestamped
-same-team history. Preserve raw quote bindings and paired
-denominators. [Aggregate](result.json)
+Only the redacted aggregate and digests are published. Original
+availability clearance and sufficient timestamped history remain
+prerequisites for a strict comparison. [Aggregate](result.json)

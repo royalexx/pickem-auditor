@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import base64
 import gzip
 from hashlib import sha256
@@ -55,8 +55,22 @@ def normalize_player(value):
     return re.sub(r"\s+(?:jr|sr|ii|iii|iv)$","",re.sub(r"[^a-z0-9]+"," ",text).strip())
 
 
+def player_game(row):
+    return row["event_id"], row["player_id"], row["team"]
+
+
 def contract(row):
-    return row["event_id"],row["player_id"],row["team"],str(Decimal(str(row["reference_line"])).normalize())
+    line = Decimal(str(row["reference_line"]))
+    if not line.is_finite() or line < 0 or (2 * line) % 1:
+        raise ValueError("Unsupported original count line")
+    return (*player_game(row), str(line.normalize()))
+
+
+def morning_contract(row):
+    try:
+        return contract(row)
+    except (KeyError, InvalidOperation, ValueError):
+        return None
 
 
 def scope(row):
@@ -148,40 +162,86 @@ def probabilities(history,line):
     return [empirical,[.8*a+.2*b for a,b in zip(empirical,tail)]]
 
 
-def prepare(lock):
-    morning,morning_digest = load(MORNING)
-    pre,pre_digest = load(AFTERNOON)
-    rows = defaultdict(list)
-    for row in morning["settlements"]:
-        if scope(row):
-            rows[contract(row)].append(row)
-    originals = {(contract(row),row["side"]):row for row in pre["forecasts"] if scope(row)}
-    cutoff = min(instant(originals[key,side]["event_start"]) for key in rows for side in ("over","under"))-timedelta(hours=1)
+def pregame_universe(pre):
+    grouped = defaultdict(dict)
+    fixtures = {}
+    for row in pre["forecasts"]:
+        if not scope(row):
+            continue
+        key, side = contract(row), row["side"]
+        if side not in ("over", "under") or side in grouped[key]:
+            raise ValueError("Duplicate or invalid pregame side")
+        grouped[key][side] = row
+        event = (row["event_id_namespace"], instant(row["event_start"]), row["home_team"], row["away_team"])
+        if fixtures.setdefault(key[0], event) != event:
+            raise ValueError("Conflicting original pregame fixture")
+    if not grouped or any(set(sides) != {"over","under"} for sides in grouped.values()):
+        raise ValueError("Incomplete pregame paired universe")
+    quote_fixtures = defaultdict(set)
+    for quote in pre["source_quotes"]:
+        if scope(quote) and quote["event_id"] in fixtures:
+            quote_fixtures[quote["event_id"]].add((
+                quote["event_id_namespace"], instant(quote["event_start"]),
+                frozenset((quote["team"],quote["opponent"])),
+            ))
+    for event_id, (namespace,start,home,away) in fixtures.items():
+        if (namespace,start,frozenset((home,away))) not in quote_fixtures[event_id]:
+            raise ValueError("Pregame quote schedule does not bind the original fixture")
+    cutoff = min(event[1] for event in fixtures.values())-timedelta(hours=1)
     if instant(pre["captured_at_utc"]) >= cutoff:
         raise ValueError("Pregame export after common cutoff")
+    return grouped, fixtures, cutoff
+
+
+def captured_quotes(archive, cutoff):
+    if instant(archive["observed_at"]) >= cutoff:
+        raise ValueError("Enclosing collector snapshot is not pre-cutoff")
+    return {quote_key(q) for q in archive["quotes"]
+            if scope(q) and instant(q["archive_observed_at"]) < cutoff and instant(q["market_updated_at"]) < cutoff}
+
+
+def prior_counts(observations, key, official):
+    ids = [str(row["id"]) for row in observations]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate prior official game")
+    recent = sorted(observations,key=lambda row:(row["date"],str(row["id"])),reverse=True)[:8]
+    return [
+        obs["value"] for obs in recent
+        if obs["date"] < DAY and 0 < obs["workload"] <= 65
+        and official.get((str(obs["id"]),key[1])) == (obs["date"],key[2],obs["value"])
+    ]
+
+
+def prepare(lock):
+    pre,pre_digest = load(AFTERNOON)
+    rows, fixtures, cutoff = pregame_universe(pre)
     lookup = {item["path"]:item for item in pre["phase0_source_input_archive"]}
-    archive = pre["market_quote_archive"][0]
-    captured = {quote_key(q) for q in archive["quotes"]
-                if scope(q) and instant(q["archive_observed_at"]) <= cutoff and instant(q["market_updated_at"]) <= cutoff}
+    archive, = pre["market_quote_archive"]
+    captured = captured_quotes(archive, cutoff)
     official, history_sources = official_history(cutoff)
-    coverage = Counter(contracts=len(rows), exported_games=len({key[0] for key in rows}))
+    coverage = Counter(pregame_contracts=len(rows), pregame_games=len(fixtures))
+    universe = []
     quote_cache = {}
     forecasts = []
-    for key, settled in rows.items():
-        if len(settled)!=2 or {row["side"] for row in settled}!={"over","under"}:
-            raise ValueError("Original sides do not form one contract")
-        original = [originals[key,side] for side in ("over","under")]
-        coverage["exported_certified_sides"] += sum(r["phase0r_original_source_certified"] is True for r in settled)
-        if any(r["inputs"]["availability_issue"] != "STATUS_NOT_VERIFIED" or r["inputs"]["data_veto"]!="yes"
-               for r in original+settled):
-            raise ValueError("Unexpected availability scope")
+    for key, sides in sorted(rows.items()):
+        original = [sides["over"],sides["under"]]
+        row = original[0]
+        entry = {"key":key,"namespace":row["event_id_namespace"],"start":row["event_start"],
+                 "home":row["home_team"],"away":row["away_team"],"line":row["reference_line"],
+                 "availability":"STATUS_NOT_VERIFIED"}
+        universe.append(entry)
+        coverage["pregame_exported_certified_sides"] += sum(
+            item["phase0r_original_source_certified"] is True for item in original)
+        if any(item["inputs"]["availability_issue"] != entry["availability"] or item["inputs"]["data_veto"]!="yes"
+               for item in original):
+            raise ValueError("Unexpected pregame availability scope")
         coverage["availability_vetoed_contracts"] += 1
         if any(instant(r["input_freeze_at"]) >= cutoff or instant(r["forecast_at"]) >= cutoff for r in original):
             coverage["late_original"] += 1
             continue
         books = original[0]["market"]
         if any(r["reference_line"] != original[0]["reference_line"] or r["market"]["books"]!=books["books"]
-               for r in settled+original):
+               for r in original):
             coverage["disagreeing_books"] += 1
             continue
         raw = receipt(original[0],"original_book_quotes",lookup,cutoff)
@@ -196,7 +256,7 @@ def prepare(lock):
                 if scope(q) and instant(q["retrieved_at"]) <= cutoff:
                     by_key[quote_key(q)].add(instant(q["retrieved_at"]))
             quote_cache[ref] = by_key
-        if not has_book_match(settled[0],quote_cache[ref],captured,cutoff):
+        if not has_book_match(row,quote_cache[ref],captured,cutoff):
             coverage["quote_not_matched"] += 1
             continue
         coverage["collector_receipt_line_contracts"] += 1
@@ -209,30 +269,58 @@ def prepare(lock):
             raise ValueError("Wrong original historical usage")
         if instant(doc["retrieved_at"]) > cutoff:
             raise ValueError("Post-cutoff history retrieval")
-        recent = sorted(doc["observations"],key=lambda row:(row["date"],row["id"]),reverse=True)[:8]
-        valid = []
-        for obs in recent:
-            if obs["date"] >= DAY or not 0 < obs["workload"] <= 65:
-                continue
-            if official.get((obs["id"],key[1])) == (obs["date"],key[2],obs["value"]):
-                valid.append(obs["value"])
+        try:
+            valid = prior_counts(doc["observations"], key, official)
+        except ValueError:
+            coverage["duplicate_prior_game"] += 1
+            continue
         if len(valid)<5:
             coverage["thin_verified_same_team_history"] += 1
             continue
-        coverage["all_recent_eight_verified"] += len(valid)==len(recent)==8
-        forecasts.append({"key":key,"start":original[0]["event_start"],"home":original[0]["home_team"],
-                          "away":original[0]["away_team"],"line":original[0]["reference_line"],
-                          "probabilities":probabilities(valid,original[0]["reference_line"]),
-                          "verified_prior_games":len(valid),"quote_source_sha256":ref,
-                          "availability":"STATUS_NOT_VERIFIED"})
-    evidence = dict(pin=PIN,morning_sha256=morning_digest,pregame_sha256=pre_digest,cutoff=cutoff.isoformat(),
+        coverage["all_recent_eight_verified"] += len(valid)==8
+        forecasts.append({**entry,"probabilities":probabilities(valid,entry["line"]),
+                          "verified_prior_games":len(valid),"quote_source_sha256":ref})
+    evidence = dict(pin=PIN,pregame_sha256=pre_digest,cutoff=cutoff.isoformat(),
                     history_inputs=history_sources,quote_archive_observed_at=archive["observed_at"],
                     quote_archive_sha256=archive["snapshot_sha256"],coverage=coverage,
-                    forecasts=forecasts,scope="collector_clock_conditional_retrospective")
+                    forecasts=forecasts,universe=universe,scope="collector_clock_conditional_retrospective")
     if lock.exists():
         raise ValueError("Forecast lock already exists")
     digest = write(lock,evidence)
     return {"lock_sha256":digest,"coverage":coverage,"cutoff":cutoff.isoformat(),"locked":len(forecasts)}
+
+
+def scoreable_morning(universe, settlements, coverage):
+    groups = defaultdict(list)
+    for row in settlements:
+        if scope(row):
+            groups[player_game(row)].append(row)
+    morning_keys = {morning_contract(row) for rows in groups.values() for row in rows} - {None}
+    coverage["morning_exported_contracts"] = len(morning_keys)
+    coverage["morning_only_contracts"] = len(morning_keys - {tuple(row["key"]) for row in universe})
+    coverage["morning_exported_certified_sides"] = sum(
+        row["phase0r_original_source_certified"] is True for rows in groups.values() for row in rows)
+    admitted = set()
+    for row in universe:
+        key = tuple(row["key"])
+        matched = groups.get(key[:3], ())
+        if not matched:
+            coverage["morning_unavailable_contract"] += 1
+            continue
+        if (len(matched) != 2 or {other["side"] for other in matched} != {"over","under"}
+                or any(morning_contract(other)!=key or other["event_id_namespace"] != row["namespace"]
+                       or instant(other["event_start"]) != instant(row["start"])
+                       or (other["home_team"],other["away_team"]) != (row["home"],row["away"])
+                       for other in matched)):
+            coverage["morning_mismatched_contract"] += 1
+            continue
+        if any(other["inputs"]["availability_issue"] != row["availability"]
+               or other["inputs"]["data_veto"] != "yes" for other in matched):
+            coverage["morning_availability_conflict"] += 1
+            continue
+        admitted.add(key)
+    coverage["morning_exact_contracts"] = len(admitted)
+    return admitted
 
 
 def score(lock, expected_digest):
@@ -241,8 +329,10 @@ def score(lock, expected_digest):
         raise ValueError("Private forecast lock digest mismatch")
     evidence = json.loads(raw)
     morning, digest = load(MORNING)
-    if evidence["pin"] != PIN or digest != evidence["morning_sha256"]:
+    if evidence["pin"] != PIN:
         raise ValueError("Target archive differs from forecast scope")
+    coverage = Counter(evidence["coverage"])
+    admitted = scoreable_morning(evidence["universe"], morning["settlements"], coverage)
     finals = {}
     for box in morning["raw_completed_game_sources"]["NHL"]:
         if box["gameDate"] != DAY:
@@ -253,13 +343,16 @@ def score(lock, expected_digest):
             raise ValueError("Ambiguous official fixture")
         finals[key] = str(box["id"]),nhl_stat_rows(box,expected_teams={home,away})
     records, games = [],set()
-    coverage = Counter(evidence["coverage"])
     seen = set()
     for row in evidence["forecasts"]:
         key = tuple(row["key"])
         if key in seen or row["availability"]!="STATUS_NOT_VERIFIED":
             raise ValueError("Duplicate contract or changed availability veto")
         seen.add(key)
+        if key not in admitted:
+            coverage["locked_without_matching_morning"] += 1
+            continue
+        coverage["locked_morning_intersection"] += 1
         final = finals.get((instant(row["start"]),row["home"],row["away"]))
         played = None if final is None else final[1].get(key[1])
         if played is None or played["team"] != key[2]:
