@@ -78,3 +78,49 @@ window opening cannot enter the pair. Morning comparison considers
 only row grades inside a `FINAL` event. The test suite exercises these
 guards using otherwise valid content hashes and the normal hosted
 fixture. This remains a disabled proposal.
+
+## Archive-local boundary for large receipts
+
+The hosted runner's `--root` and `Archive.get` operate on local
+filesystem JSON envelopes. The normal finalizer writes the empirical
+seal and its readback, the opt-in sidecar freezes separately, and the
+ordinary morning grader writes a digest-addressed report. The
+[hosted ADR](../../docs/architecture_decisions/ADR-20261201-v25-hosted-orchestration.md)
+documents the private authoritative archive root. That documents the
+ordinary runner's placement. This branch has no evidence that a
+separate detached attachment is enabled or authorized to see that
+root, and does not attempt to obtain that access.
+
+For a future authorized daily host that already has the archive
+mounted read-only, call the bounded CLI on that host. The inputs are an
+already-frozen sidecar plus its ordinary sealed forecast and normal
+morning grade. The command has no fallback, archive write, source
+fetch, connector read, or historical issuance path.
+
+```sh
+python -m research.nhl_daily_sog.local_summary "$ARCHIVE_ROOT" "$NHL_PLAN_KEY" "$OFFICIAL_GRADE_SHA256"
+```
+
+Only the aggregate crosses the process boundary. It binds the event,
+original full seal and final-source digests, immutable deadline and
+freeze clock, ordinary grade and sidecar/model digests, matched
+denominators, and score summary. Output is capped at 4,096 bytes.
+A mismatched fixture, content digest, or post-cutoff seal or sidecar
+readback produces a failure. No individual forecast or grade rows
+are exported.
+
+A fresh synthetic hosted run used the ordinary dispatch, finalize,
+existing `freeze_archive` and normal grading path for 64 forecasts.
+Its empirical seal was 166,987 bytes. The archive-local invocation
+returned 1,278 bytes, with 60 paired outcomes and four unmatched.
+The local test verifies no writes or additional source requests and
+checks late and mismatched inputs. This proves the code path on a
+local archive fixture. It does not prove mounted access from the
+intended detached host or authorize a change to a notebook, mount
+or schedule. Until the host owner provides an authorized archive-local
+invocation with read-only access to those ordinary artifacts, the
+daily attachment remains disabled.
+
+The Dec. 3 New Jersey–Ottawa event 2026020449 stays missing from the
+separate evening pilot under its rejected read. This proposal neither
+reopens that read nor applies to that trial.
