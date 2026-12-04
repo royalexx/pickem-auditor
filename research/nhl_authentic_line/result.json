@@ -1,0 +1,40 @@
+{
+  "common_finite_pairs": 60,
+  "coverage": {
+    "all_recent_eight_verified": 0,
+    "availability_vetoed_contracts": 86,
+    "collector_receipt_line_contracts": 86,
+    "contracts": 86,
+    "exported_certified_sides": 172,
+    "exported_games": 6,
+    "paired": 60,
+    "strict_eligible": 0,
+    "thin_verified_same_team_history": 26
+  },
+  "cutoff": "2026-11-11T23:00:00+00:00",
+  "cutoff_toronto": "2026-11-11T18:00:00-05:00",
+  "games": 5,
+  "history_artifacts": 55,
+  "history_manifest_sha256": "29537c5fdec4cd63bcaa4ee3ae72ee42c098260d072e25d8e9e0ec03bd959daa",
+  "lock_sha256": "915cb7d0f156d2ee9ae97e58d62a927cf88bccb9cc0660958bd6d5bae8d1ad1d",
+  "models": {
+    "80_20": {
+      "brier": 0.5817041679603273,
+      "common_finite_log_loss": 0.7877225816506126,
+      "infinite_log_loss_count": 0,
+      "log_loss": 0.7877225816506126
+    },
+    "empirical": {
+      "brier": 0.5900370370370371,
+      "common_finite_log_loss": 0.8009552193696573,
+      "infinite_log_loss_count": 0,
+      "log_loss": 0.8009552193696573
+    }
+  },
+  "morning_sha256": "518170529e90a443605d84f7b4f0b48001ce4b7a3030d2820b88b2fa03a0408c",
+  "pin": "f39219c8e8d535b4f7a7c9247c50924fe4aae776",
+  "pregame_sha256": "f25749ca44fb2d873c0129cf1998ed1fe35f1e7bff52d48dfb09682e0778a5c1",
+  "quote_archive_observed_at": "2026-11-11T21:02:14Z",
+  "quote_archive_sha256": "6dfe4ed1ad883c7041a2132b7dc135a4063b965eaf110a51a5aef3abaf5cc2b1",
+  "scope": "collector_clock_conditional_retrospective"
+}
